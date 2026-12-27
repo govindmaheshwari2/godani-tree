@@ -342,51 +342,49 @@ async function copy(t,say){try{await navigator.clipboard.writeText(t);say('Copie
 /* ---------- pages ---------- */
 const city={};P.forEach(q=>{const[a,b]=cityOf(q.pl);if(a){(city[a]??={l:[],f:[]}).l.push(q.i);if(b)(city[b]??={l:[],f:[]}).f.push(q.i)}});
 const cities=Object.keys(city).sort((a,b)=>city[b].l.length+city[b].f.length-city[a].l.length-city[a].f.length||(a<b?-1:1));
-const me=P.find(q=>q.n==='Govind')?.i??P.length-1;
-const st={line:me,a:me,b:P.find(q=>q.n==='Nikhil')?.i??1,mode:'one',sh:'book',one:me,from:null,depth:99,top:false,city:'Aligarh',many:[]};
-st.from=P[P[me].p].p;
+/* nobody is filled in until the reader chooses */
+const st={line:null,a:null,b:null,mode:'one',sh:'book',one:null,from:null,depth:99,top:false,city:null,many:[]};
 const L=[];
 L.push({id:'cover',t:'Cover',h:()=>`<svg class="q" aria-hidden="true"><defs><pattern id="qp" width="68" height="68" patternUnits="userSpaceOnUse"><g fill="none" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="9 7.99"><path stroke="#5e070d" d="M0 2 68 70M68 2 0 70"/><path stroke="#fff0c9" d="M0 0 68 68M68 0 0 68"/></g><circle cx="34" cy="34" r="4" fill="#ffd84a"/></pattern></defs><rect width="100%" height="100%" fill="url(#qp)"/></svg>
 <div class="lab"><h1 lang="hi">गोदानी वंशावली</h1><b>Godani Vanshavali</b><p>${P.length.toLocaleString('en-IN')} names across ${MAXG} generations, all from Govindji</p><button class="go" data-go="contents">Find your tree</button><button class="sh" data-go="share">Share with family</button></div>`});
-/* the reader's own tree: remembered on this device */
-let own=null;try{const o=JSON.parse(localStorage.getItem('godani-own'));if(P[o])own=o}catch(_){}
-let root=own;
+/* the tree being looked at */
+let own=null,root=null;try{localStorage.removeItem('godani-own')}catch(_){}
 const topOf=i=>{let t=i;for(let n=0;n<3&&P[t].p>=0&&P[P[t].p].c<=60;n++)t=P[t].p;return t};
-function openTree(i,from){own=i;root=from??topOf(i);st.line=st.a=st.one=i;st.from=root;st.depth=99;st.mode='one';go('tree')}
-const mine=i=>{try{localStorage.setItem('godani-own',i)}catch(_){}openTree(i)};
-L.push({id:'contents',t:'Find your tree',h:()=>`<h2>Find your tree</h2><div id="fp"></div>${own!=null?`<div class="bar"><button class="go" data-own="${own}">Open ${esc(P[own].n)}'s tree</button></div>`:''}
+function openTree(i,from){own=i;root=from??topOf(i);go('tree')}
+L.push({id:'contents',t:'Find your tree',h:()=>`<h2>Find your tree</h2><div id="fp"></div>
 <h3>Get your own tree</h3><div class="bar"><button class="go" data-go="extract">Extract a tree</button></div>
 <h3>More</h3><div class="bar">${[['roots','The first generations'],['line','Your line'],['related','How are we related?'],['share','Share with family'],['update','Add or update a member'],['cities','Cities'],['numbers','Family in numbers'],['index','Name index']].map(x=>`<button class="go alt" data-go="${x[0]}">${x[1]}</button>`).join('')}</div>`,
- on:e=>picker($('#fp',e),'fname','Type your name',mine)});
-L.push({id:'tree',t:'Family tree',h:()=>own==null?`<h2>Find your tree</h2><div id="tp"></div>`:`<h2>${esc(P[own].n)}'s family tree</h2><div class="two"><div id="tp"></div><div><label for="tfrom">Start the tree from</label><select id="tfrom">${up(own).map((i,d)=>`<option value="${i}" ${i===root?'selected':''}>${esc(P[i].n)}${d?`, ${d===1?'one generation':d+' generations'} up`:''}</option>`).join('')}</select></div></div>${tools(`<button class="go alt" data-sp="${own}">Share</button><button class="go alt" data-go="extract">Extract a tree</button>`,root)}<div class="fam"></div>`,
- on:e=>{picker($('#tp',e),'tname',own==null?'Type your name':'Person',mine,own??undefined);if(own==null)return;$('#tfrom',e).onchange=v=>openTree(own,+v.target.value);family(e,root,null,own)}});
+ on:e=>picker($('#fp',e),'fname','Type your name',i=>openTree(i))});
+L.push({id:'tree',t:'Family tree',h:()=>own==null?`<h2>Find your tree</h2><div id="tp"></div>`:`<h2>${esc(P[own].n)}'s family tree</h2><div class="two"><div id="tp"></div><div><label for="tfrom">Start the tree from</label><select id="tfrom">${up(own).map((i,d)=>`<option value="${i}" ${i===root?'selected':''}>${esc(P[i].n)}${d?`, ${d===1?'one generation':d+' generations'} up`:''}</option>`).join('')}</select></div></div>${tools(`<button class="go alt" data-sp="${own}">Share</button><button class="go alt" data-xt>Extract a tree</button>`,root)}<div class="fam"></div>`,
+ on:e=>{picker($('#tp',e),'tname',own==null?'Type your name':'Person',i=>openTree(i),own??undefined);if(own==null)return;$('#tfrom',e).onchange=v=>openTree(own,+v.target.value);family(e,root,null,own)}});
 L.push({id:'roots',t:'The first generations',h:()=>`<h2>From Govindji to the branches</h2><p>Govindji had two sons, Akheraj and Tharudas. Tap a red name to open that branch.</p>${tools('<button class="go alt" data-pdf="all">PDF of the whole family</button>','roots')}<div class="fam"></div>`,on:e=>family(e,0,new Set(H))});
-L.push({id:'line',t:'Your line',h:()=>`<h2>Your line from Govindji</h2><div class="ex"><div><div id="lp"></div><div class="bar"><button class="go" id="lcopy">Copy as text</button><button class="go alt" id="lex">Save as image</button></div><p class="msg" role="status"></p></div><div id="lout"></div></div>`,
- on:e=>{const r=()=>{const a=up(st.line).reverse();$('#lout',e).innerHTML=`<ol class="des">${a.map(i=>`<li><small>${ord(P[i].g)} generation</small>${nm(i)}</li>`).join('')}</ol>`};
- picker($('#lp',e),'lname','Whose line?',i=>{st.line=i;r()},st.line);r();const X=()=>({root:0,set:new Set(up(st.line))}),say=m=>$('.msg',e).textContent=m;
+L.push({id:'line',t:'Your line',h:()=>`<h2>Your line from Govindji</h2><div class="ex"><div><div id="lp"></div><div class="bar" id="lbar"><button class="go" id="lcopy">Copy as text</button><button class="go alt" id="lex">Save as image</button></div><p class="msg" role="status"></p></div><div id="lout"></div></div>`,
+ on:e=>{const r=()=>{$('#lbar',e).hidden=st.line==null;if(st.line==null)return;const a=up(st.line).reverse();$('#lout',e).innerHTML=`<ol class="des">${a.map(i=>`<li><small>${ord(P[i].g)} generation</small>${nm(i)}</li>`).join('')}</ol>`};
+ picker($('#lp',e),'lname','Whose line?',i=>{st.line=i;r()},st.line??undefined);r();const X=()=>({root:0,set:new Set(up(st.line))}),say=m=>$('.msg',e).textContent=m;
  $('#lcopy',e).onclick=()=>copy(asText(X(),'Line of '+P[st.line].n),say);
  $('#lex',e).onclick=()=>{st.mode='many';st.many=[0,st.line];go('extract')}}});
 L.push({id:'related',t:'How are we related?',h:()=>`<h2>How are we related?</h2><div class="pair"><div id="ra"></div><div id="rb"></div></div><div id="rout"></div>`,
- on:e=>{const r=()=>{const x=relate(st.a,st.b),A=[...x.A].reverse(),B=[...x.B].reverse(),g=P[x.c].g,n=Math.max(A.length,B.length);
+ on:e=>{const r=()=>{if(st.a==null||st.b==null)return;const x=relate(st.a,st.b),A=[...x.A].reverse(),B=[...x.B].reverse(),g=P[x.c].g,n=Math.max(A.length,B.length);
   const box=(i,c='')=>`<button class="bx ${c}${i===st.a||i===st.b?' me':''}" data-p="${i}">${esc(label(i))}${under2(i).map(t=>`<small>${esc(t)}</small>`).join('')}</button>`,cell=i=>i==null?'<div></div>':`<div class="side">${box(i)}</div>`;
   const lo=A.length>1?25:50,hi=B.length>1?75:50;
  $('#rout',e).innerHTML=`<p class="ans">${esc(x.t)}</p>${st.a===st.b?'':`<p>Nearest shared ancestor: <b>${esc(P[x.c].n)}</b>, ${ord(P[x.c].g)} generation.</p><div class="cmp"><small class="g0">${ord(g)}</small><div class="both">${box(x.c,'top')}</div><div class="split" style="margin-left:${lo}%;width:${hi-lo}%"></div>${Array.from({length:n-1},(_,j)=>`<small>${ord(g+j+1)}</small>${cell(A[j+1])}${cell(B[j+1])}`).join('')}</div>`}`};
  picker($('#ra',e),'na','First person',i=>{st.a=i;r()},st.a);picker($('#rb',e),'nb','Second person',i=>{st.b=i;r()},st.b);r()}});
 L.push({id:'extract',t:'Extract a tree',h:()=>`<h2>Extract a tree</h2><div class="ex"><div>
 <fieldset><legend class="msg" style="color:inherit;padding:0 0 6px">Extract by</legend>${[['one','One family'],['city','City'],['many','Chosen people']].map(m=>`<label><input type="radio" name="mode" id="m-${m[0]}" value="${m[0]}" ${st.mode===m[0]?'checked':''}><span>${m[1]}</span></label>`).join('')}</fieldset><div id="opt"></div></div>
-<div><div class="pic" tabindex="0" aria-label="Preview of the extracted tree"><canvas></canvas></div><div class="bar"><button class="go" data-s="pdf">Save PDF</button><button class="go alt" data-s="png">Save image</button><button class="go alt" data-s="web">Save as webpage</button><button class="go alt" data-s="copy">Copy as text</button><button class="go alt" data-s="csv">Save for Excel</button><button class="go alt" data-s="ged">Save GEDCOM</button></div><p class="msg" role="status"></p><p>For printing, save the PDF. GEDCOM is for family tree software.</p></div></div>`,
+<div id="xout"><div class="pic" tabindex="0" aria-label="Preview of the extracted tree"><canvas></canvas></div><div class="bar"><button class="go" data-s="pdf">Save PDF</button><button class="go alt" data-s="png">Save image</button><button class="go alt" data-s="web">Save as webpage</button><button class="go alt" data-s="copy">Copy as text</button><button class="go alt" data-s="csv">Save for Excel</button><button class="go alt" data-s="ged">Save GEDCOM</button></div><p class="msg" role="status"></p><p>For printing, save the PDF. GEDCOM is for family tree software.</p></div></div>`,
  on:e=>{let X,title;const o=$('#opt',e),say=m=>$$('.msg',e).pop().textContent=m;
- const r=()=>{say('');
+ const r=()=>{say('');const none=st.mode==='one'?st.from==null:st.mode==='city'?!st.city:!st.many.length;$('#xout',e).hidden=none;if(none)return;
   if(st.mode==='one'){X=below(st.from,st.depth);title='Family of '+P[st.from].n;if(st.top){up(st.from).forEach(i=>X.set.add(i));X.root=0}}
   else if(st.mode==='city'){const c=city[st.city];X=join([...c.l,...c.f]);title='Godani family of '+st.city}
-  else{X=join(st.many.length?st.many:[0]);title=st.many.length===2&&st.many[0]===0?'Line of '+P[st.many[1]].n:'Godani family: '+(st.many.length>4?st.many.length+' people':st.many.map(i=>P[i].n).join(', ')||'Govindji')}
+  else{X=join(st.many);title=st.many.length===2&&st.many[0]===0?'Line of '+P[st.many[1]].n:'Godani family: '+(st.many.length>4?st.many.length+' people':st.many.map(i=>P[i].n).join(', '))}
   const mid=draw($('canvas',e),X,title),pic=$('.pic',e);pic.scrollLeft=mid-pic.clientWidth/2;};
  const opts=()=>{
-  if(st.mode==='one'){o.innerHTML=`<div id="op"></div><label for="ofrom">Start the tree from</label><select id="ofrom">${up(st.one).map((i,d)=>`<option value="${i}" ${i===st.from?'selected':''}>${esc(P[i].n)}${d?`, ${d===1?'one generation':d+' generations'} up`:''}</option>`).join('')}</select><label for="odep">Generations to include</label><select id="odep"></select><label class="ck"><input type="checkbox" id="otop" ${st.top?'checked':''}>Add the line up to Govindji</label>`;
+  if(st.mode==='one'&&st.one==null){o.innerHTML='<div id="op"></div>';picker($('#op',o),'opn','Person',i=>{st.one=st.from=i;st.depth=99;opts();r()})}
+  else if(st.mode==='one'){o.innerHTML=`<div id="op"></div><label for="ofrom">Start the tree from</label><select id="ofrom">${up(st.one).map((i,d)=>`<option value="${i}" ${i===st.from?'selected':''}>${esc(P[i].n)}${d?`, ${d===1?'one generation':d+' generations'} up`:''}</option>`).join('')}</select><label for="odep">Generations to include</label><select id="odep"></select><label class="ck"><input type="checkbox" id="otop" ${st.top?'checked':''}>Add the line up to Govindji</label>`;
    const dep=()=>{const m=Math.max(...under(st.from).map(i=>P[i].g))-P[st.from].g+1;$('#odep',o).innerHTML=`<option value="99">All ${m}</option>`+Array.from({length:m-1},(_,j)=>`<option value="${j+1}" ${st.depth===j+1?'selected':''}>${j+1}</option>`).join('');if(st.depth>=m)st.depth=99};dep();
    picker($('#op',o),'opn','Person',i=>{st.one=st.from=i;st.depth=99;opts();r()},st.one);
    $('#ofrom',o).onchange=v=>{st.from=+v.target.value;dep();r()};$('#odep',o).onchange=v=>{st.depth=+v.target.value;r()};$('#otop',o).onchange=v=>{st.top=v.target.checked;r()}}
-  else if(st.mode==='city'){o.innerHTML=`<label for="ocity">City</label><select id="ocity">${[...cities].sort().map(c=>`<option ${c===st.city?'selected':''}>${esc(c)}</option>`).join('')}</select><p>Everyone who lives there or comes from there.</p>`;$('select',o).onchange=v=>{st.city=v.target.value;r()}}
+  else if(st.mode==='city'){o.innerHTML=`<label for="ocity">City</label><select id="ocity">${st.city?'':'<option value="">Choose a city</option>'}${[...cities].sort().map(c=>`<option ${c===st.city?'selected':''}>${esc(c)}</option>`).join('')}</select><p>Everyone who lives there or comes from there.</p>`;$('select',o).onchange=v=>{st.city=v.target.value||null;r()}}
   else{const f=()=>{o.innerHTML=`<div id="om"></div><div>${st.many.map(i=>`<div class="sel"><span><b>${esc(P[i].n)}</b>, ${esc(sub(P[i]))}</span><button data-rm="${i}">Remove</button></div>`).join('')||'<p>Add two or more people to join them in one tree.</p>'}</div>`;
    picker($('#om',o),'omn','Add a person',i=>{if(!st.many.includes(i))st.many.push(i);f();r()});$$('[data-rm]',o).forEach(b=>b.onclick=()=>{st.many=st.many.filter(i=>i!==+b.dataset.rm);f();r()})};f()}};
  $$('[name=mode]',e).forEach(b=>b.onchange=()=>{st.mode=b.value;opts();r()});opts();r();document.fonts?.load('32px "Yatra One"').then(()=>document.fonts.load('600 16px Mukta')).then(r).catch(()=>{});
@@ -396,8 +394,8 @@ L.push({id:'extract',t:'Extract a tree',h:()=>`<h2>Extract a tree</h2><div class
   else if(k==='csv')save(f+'.csv',new Blob([asCsv(X)],{type:'text/csv'}),say);else save(f+'.ged',new Blob([asGed(X)],{type:'text/plain'}),say)})}});
 /* additions and fixes wait in this browser until they are sent */
 const REL=['Son','Daughter','Wife'],FIX=['Name','City','Father','Children or siblings','Something else'];
-const fx={mode:'add',p:me,rel:'Son',what:'Name',name:'',born:'',city:'',right:'',by:'',list:[]};
-try{const o=JSON.parse(localStorage.getItem('godani-fixes')||'{}');for(const k in fx)if(typeof o[k]===typeof fx[k])fx[k]=o[k];if(!P[fx.p])fx.p=me;if(!Array.isArray(fx.list))fx.list=[]}catch(_){}
+const fx={mode:'add',p:null,rel:'Son',what:'Name',name:'',born:'',city:'',right:'',by:'',list:[]};
+try{const o=JSON.parse(localStorage.getItem('godani-fixes')||'{}');for(const k in fx)if(k!=='p'&&typeof o[k]===typeof fx[k])fx[k]=o[k];if(!Array.isArray(fx.list))fx.list=[]}catch(_){}
 const keep=()=>{try{localStorage.setItem('godani-fixes',JSON.stringify(fx))}catch(_){}};
 const who=i=>`${P[i].n}, ${sub(P[i])} (no. ${i+1})`;
 const now=(i,w)=>w==='Name'?P[i].n:w==='City'?plc(P[i].pl)||'not given':w==='Father'?(P[i].p>=0?P[P[i].p].n:'none'):w==='Children or siblings'?'children '+(P[i].k.map(k=>P[k].n).join(', ')||'none'):'';
@@ -414,12 +412,12 @@ L.push({id:'update',t:'Add or update a member',h:()=>`<h2>Add or update a member
   $('#fclear',T).onclick=()=>{fx.list=[];list()};$$('[data-rf]',T).forEach(b=>b.onclick=()=>{fx.list.splice(+b.dataset.rf,1);list()})};
  const sel=(id,l,a,v)=>`<label for="${id}">${l}</label><select id="${id}">${a.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select>`;
  const inp=(k,l,x='')=>`<label for="f${k}">${l}</label><input id="f${k}" data-k="${k}" value="${esc(fx[k])}" ${x}>`;
- const form=()=>{keep();
+ const form=()=>{keep();if(fx.p==null){F.innerHTML='';return}
   F.innerHTML=(fx.mode==='add'?sel('frel','The new member is their',REL,fx.rel)+inp('name','Name of the new member')+inp('born','Birth year, if you know it','inputmode="numeric" maxlength="4"')+inp('city','City they live in')
    :sel('fwhat','What needs updating?',FIX,fx.what)+(now(fx.p,fx.what)?`<p>The book now says: <b>${esc(now(fx.p,fx.what))}</b></p>`:'')+inp('right','What should it be?'))+`<div class="bar"><button class="go">Add to my list</button></div><p class="msg" role="status"></p>`;
   $$('[data-k]',F).forEach(x=>x.oninput=()=>{fx[x.dataset.k]=x.value;keep()});
   const a=$('#frel',F),b=$('#fwhat',F);if(a)a.onchange=()=>{fx.rel=a.value;keep()};if(b)b.onchange=()=>{fx.what=b.value;form()}};
- const pick=()=>picker($('#fwho',e),'fperson',fx.mode==='add'?'Whose family are they in?':'Who would you like to update?',i=>{fx.p=i;form()},fx.p);
+ const pick=()=>picker($('#fwho',e),'fperson',fx.mode==='add'?'Whose family are they in?':'Who would you like to update?',i=>{fx.p=i;form()},fx.p??undefined);
  F.onsubmit=v=>{v.preventDefault();const add=fx.mode==='add',k=add?'name':'right',x=fx[k].trim(),m=t=>$('.msg',F).textContent=t;
   if(!x){m(add?'Enter the name of the new member.':'Enter what it should be.');$('#f'+k,F).focus();return}
   if(add&&fx.born.trim()&&!/^\d{4}$/.test(fx.born.trim())){m('Enter the birth year as four digits, such as 2022.');$('#fborn',F).focus();return}
@@ -429,14 +427,14 @@ L.push({id:'update',t:'Add or update a member',h:()=>`<h2>Add or update a member
 const link=h=>SITE+(h?'#'+h:'');
 L.push({id:'share',t:'Share with family',h:()=>`<h2>Share with family</h2>
 <fieldset><legend class="msg" style="color:inherit;padding:0 0 6px">What to share</legend>${[['book','Whole book'],['one','One person']].map(m=>`<label><input type="radio" name="sh" id="s-${m[0]}" value="${m[0]}" ${st.sh===m[0]?'checked':''}><span>${m[1]}</span></label>`).join('')}</fieldset><div id="sopt" style="max-width:480px"></div>
-<div class="note" id="smsg"></div><div class="bar"><a class="go" id="swa" target="_blank" rel="noopener">Send on WhatsApp</a><button class="go alt" id="slink">Copy link</button><button class="go alt" id="scopy">Copy message</button></div><p class="msg" role="status"></p>
+<div id="sgo"><div class="note" id="smsg"></div><div class="bar"><a class="go" id="swa" target="_blank" rel="noopener">Send on WhatsApp</a><button class="go alt" id="slink">Copy link</button><button class="go alt" id="scopy">Copy message</button></div></div><p class="msg" role="status"></p>
 <h3>Send one family as a file</h3><div class="bar"><button class="go alt" data-go="extract">Choose a tree</button></div>`,
  on:e=>{const o=$('#sopt',e),say=m=>$('p.msg',e).textContent=m;let url,text;
- const r=()=>{say('');const q=P[st.one];let h='',t=`गोदानी वंशावली, the Godani family tree. ${P.length.toLocaleString('en-IN')} names across ${MAXG} generations.`;
+ const r=()=>{say('');const none=st.sh==='one'&&st.one==null;$('#sgo',e).hidden=none;if(none)return;const q=P[st.one];let h='',t=`गोदानी वंशावली, the Godani family tree. ${P.length.toLocaleString('en-IN')} names across ${MAXG} generations.`;
   if(st.sh==='one'){h='p-'+(st.one+1);t=`Godani Vanshavali: ${q.n}, ${sub(q)}.`}
   url=link(h);text=t+'\n'+url;$('#smsg',e).textContent=text;$('#swa',e).href='https://wa.me/?text='+encodeURIComponent(text)};
  const opts=()=>{o.innerHTML='';
-  if(st.sh==='one')picker(o,'sone','Person',i=>{st.one=st.from=i;st.depth=99;r()},st.one)};
+  if(st.sh==='one')picker(o,'sone','Person',i=>{st.one=st.from=i;st.depth=99;r()},st.one??undefined)};
  $$('[name=sh]',e).forEach(b=>b.onchange=()=>{st.sh=b.value;opts();r()});opts();r();
  $('#slink',e).onclick=()=>copy(url,say);$('#scopy',e).onclick=()=>copy(text,say)}});
 L.push({id:'cities',t:'Cities',h:()=>`<h2>Where the family is</h2><p>Only ${P.filter(q=>q.pl).length} names have a city on the 2021 chart.</p><div class="two" style="margin-top:20px;align-items:start">${cities.map(c=>`<details data-c="${esc(c)}"><summary><b>${esc(c)}</b><span>${[city[c].l.length&&city[c].l.length+' there',city[c].f.length&&city[c].f.length+' from there, living elsewhere'].filter(Boolean).join(', ')}</span></summary><div class="res"></div></details>`).join('')}</div>`,
@@ -474,7 +472,7 @@ document.addEventListener('click',ev=>{
   if(d.z)el.chart?.[d.z]();
   else if(d.pdf){const m=$('.msg',el),k=d.pdf,X=k==='roots'?{root:0,set:new Set(H.flatMap(h=>up(h)))}:below(k==='all'?0:+k,99),t=k==='roots'?'From Govindji to the branches':k==='all'?'Godani family from Govindji':'Family of '+P[k].n;m.hidden=false;save(fileName(t)+'.pdf',asPdf(X,t),x=>m.textContent=x)}
   else if(d.p)person(+d.p);else if(d.go)go(d.go);else if('x' in d)dlg.close();
-  else if(d.in)openTree(+d.in);else if(d.own)openTree(+d.own);else if(d.br)openTree(+d.br,+d.br);else if(d.ex){st.mode='one';st.one=st.from=+d.ex;st.depth=99;st.top=false;go('extract')}
+  else if(d.in)openTree(+d.in);else if('xt' in d){st.mode='one';st.one=own;st.from=root;st.depth=99;st.top=false;go('extract')}else if(d.br)openTree(+d.br,+d.br);else if(d.ex){st.mode='one';st.one=st.from=+d.ex;st.depth=99;st.top=false;go('extract')}
   else if(d.xc){st.mode='city';st.city=d.xc;go('extract')}
   else if(d.ln){st.line=+d.ln;dlg.close();go('line',()=>{})}else if(d.ad){fx.p=+d.ad;dlg.close();go('update',()=>{})}else if(d.sp){st.sh='one';st.one=st.from=+d.sp;st.depth=99;dlg.close();go('share',()=>{})}else if(d.rl){st.b=+d.rl;dlg.close();go('related',()=>{})}
   else if(b.className==='tog'){const k=b.parentNode.nextElementSibling,o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);k.hidden=o}
