@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <style>[hidden]{display:none!important}</style>
 <title>Godani Vanshavali</title>
-<meta name="claude:search" content="An interactive family tree book of the Godani family, from Govindji through 16 generations. Turn the pages by branch, find a name, see a line of descent, work out how two people are related, browse by city, and extract part of the tree as a PDF, image, webpage, spreadsheet or text. On a computer each branch is a top-to-bottom chart that zooms and drags. A share page gives a link to the whole book, a chapter or one person, and a form collects new members and corrections into a message to send. Styled as a red cloth-bound ledger. Also called a vanshavali, genealogy or family tree.">
+<meta name="claude:search" content="An interactive family tree book of the Godani family, from Govindji through 16 generations. Turn the pages by branch, find a name, see a line of descent, work out how two people are related, browse by city, and extract part of the tree as a PDF, image, webpage, spreadsheet or text. On a computer each branch is a top-to-bottom chart that zooms and drags. A share page gives a link to the whole book, a chapter or one person, and a form collects new members and updates into a message to send. Styled as a red cloth-bound ledger. Also called a vanshavali, genealogy or family tree.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Yatra+One&display=swap" rel="stylesheet">
 <style>
@@ -311,7 +311,7 @@ L.push({id:'cover',t:'Cover',h:()=>`<svg class="q" aria-hidden="true"><defs><pat
 <div class="lab"><h1 lang="hi">गोदानी वंशावली</h1><b>Godani Vanshavali</b><p>${P.length.toLocaleString('en-IN')} names across ${MAXG} generations, all from Govindji</p><button class="go" data-go="contents">Open the book</button><button class="sh" data-go="share">Share with family</button></div>`});
 L.push({id:'contents',t:'Contents',h:()=>`<h2>Find your family</h2><div id="fp"></div>
 <h3>Chapters, one for each branch</h3><div class="toc two">${H.map((h,c)=>`<button data-go="ch${c+1}"><span>${c+1}</span><b>${esc(P[h].n)}</b><span>${P[h].c} names, ${esc(tops(under(h).flatMap(i=>cityOf(P[i].pl).slice(-1)),3).map(x=>x[0]).join(', '))}</span><em style="--p:${P[h].c/Math.max(...H.map(x=>P[x].c))*100}%"></em></button>`).join('')}</div>
-<h3>Other pages</h3><div class="bar">${[['roots','The first generations'],['line','Your line'],['related','How are we related?'],['extract','Extract a tree'],['share','Share with family'],['update','Add a member or send a fix'],['cities','Cities'],['numbers','Family in numbers'],['index','Name index'],['notes','Notes on the chart']].map(x=>`<button class="go alt" data-go="${x[0]}">${x[1]}</button>`).join('')}</div>`,
+<h3>Other pages</h3><div class="bar">${[['roots','The first generations'],['line','Your line'],['related','How are we related?'],['extract','Extract a tree'],['share','Share with family'],['update','Add or update a member'],['cities','Cities'],['numbers','Family in numbers'],['index','Name index']].map(x=>`<button class="go alt" data-go="${x[0]}">${x[1]}</button>`).join('')}</div>`,
  on:e=>picker($('#fp',e),'fname','Type a name',i=>{person(i);L[1].on(e)})});
 L.push({id:'roots',t:'The first generations',h:()=>`<h2>From Govindji to the branches</h2><p>Govindji had two sons on the chart, Akheraj and Tharudas. Their descendants divide into the ${H.length} branches shown in red. Tap a red name to open its chapter.</p>${tools('<button class="go alt" data-pdf="all">PDF of the whole family</button>','roots')}<div class="fam"></div>`,on:e=>family(e,0,new Set(H))});
 H.forEach((h,c)=>{const u=under(h);L.push({id:'ch'+(c+1),t:`${c+1}. ${P[h].n}`,h:()=>{const g=Math.max(...u.map(i=>P[i].g)),t=tops(u.flatMap(i=>cityOf(P[i].pl).slice(-1)),4).map(x=>x[0]);
@@ -354,13 +354,13 @@ try{const o=JSON.parse(localStorage.getItem('godani-fixes')||'{}');for(const k i
 const keep=()=>{try{localStorage.setItem('godani-fixes',JSON.stringify(fx))}catch(_){}};
 const who=i=>`${P[i].n}, ${sub(P[i])} (no. ${i+1})`;
 const now=(i,w)=>w==='Name'?P[i].n:w==='City'?plc(P[i].pl)||'not given':w==='Father'?(P[i].p>=0?P[P[i].p].n:'none'):w==='Children or siblings'?'children '+(P[i].k.map(k=>P[k].n).join(', ')||'none'):'';
-L.push({id:'update',t:'Add a member or send a fix',h:()=>`<h2>Add a member or send a fix</h2><p>Fill in one person at a time. When your list is ready, send it as one message to whoever keeps this book. Names appear in the book after they add them.</p>
-<div class="two"><div><fieldset><legend class="msg" style="color:inherit;padding:0 0 6px">What would you like to do?</legend>${[['add','Add a new member'],['fix','Fix a mistake']].map(m=>`<label><input type="radio" name="fm" id="f-${m[0]}" value="${m[0]}" ${fx.mode===m[0]?'checked':''}><span>${m[1]}</span></label>`).join('')}</fieldset>
+L.push({id:'update',t:'Add or update a member',h:()=>`<h2>Add or update a member</h2><p>Fill in one person at a time. When your list is ready, send it as one message to whoever keeps this book. Names appear in the book after they add them.</p>
+<div class="two"><div><fieldset><legend class="msg" style="color:inherit;padding:0 0 6px">What would you like to do?</legend>${[['add','Add a new member'],['fix','Update a member']].map(m=>`<label><input type="radio" name="fm" id="f-${m[0]}" value="${m[0]}" ${fx.mode===m[0]?'checked':''}><span>${m[1]}</span></label>`).join('')}</fieldset>
 <div id="fwho"></div><form id="fform" autocomplete="off"></form></div>
 <div><h3>Your list</h3><div id="flist"></div></div></div>`,
  on:e=>{const F=$('#fform',e),T=$('#flist',e);
- const text=()=>'Godani Vanshavali: additions and fixes\n'+(fx.by.trim()?'From: '+fx.by.trim()+'\n':'')+fx.list.map((t,i)=>`${i+1}. ${t}`).join('\n');
- const list=()=>{keep();if(!fx.list.length){T.innerHTML='<p>Nothing here yet. Each person or fix you add will show here, ready to send.</p>';return}
+ const text=()=>'Godani Vanshavali: additions and updates\n'+(fx.by.trim()?'From: '+fx.by.trim()+'\n':'')+fx.list.map((t,i)=>`${i+1}. ${t}`).join('\n');
+ const list=()=>{keep();if(!fx.list.length){T.innerHTML='<p>Nothing here yet. Each addition or update will show here, ready to send.</p>';return}
   T.innerHTML=`<ol class="todo">${fx.list.map((t,i)=>`<li class="sel"><span>${esc(t)}</span><button data-rf="${i}">Remove</button></li>`).join('')}</ol><label for="fby">Your name</label><input id="fby" value="${esc(fx.by)}"><div class="bar"><a class="go" id="fwa" target="_blank" rel="noopener">Send on WhatsApp</a><button class="go alt" id="fcopy">Copy message</button><button class="go alt" id="fclear">Clear list</button></div><p class="msg" role="status"></p>${KEEPER?'':'<p>WhatsApp will ask you which chat to send it to. Choose whoever sent you this book.</p>'}`;
   const u=()=>$('#fwa',T).href='https://wa.me/'+KEEPER+'?text='+encodeURIComponent(text());u();
   $('#fby',T).oninput=v=>{fx.by=v.target.value;keep();u()};$('#fcopy',T).onclick=()=>copy(text(),t=>$('.msg',T).textContent=t);
@@ -369,14 +369,14 @@ L.push({id:'update',t:'Add a member or send a fix',h:()=>`<h2>Add a member or se
  const inp=(k,l,x='')=>`<label for="f${k}">${l}</label><input id="f${k}" data-k="${k}" value="${esc(fx[k])}" ${x}>`;
  const form=()=>{keep();
   F.innerHTML=(fx.mode==='add'?sel('frel','The new member is their',REL,fx.rel)+inp('name','Name of the new member')+inp('born','Birth year, if you know it','inputmode="numeric" maxlength="4"')+inp('city','City they live in')
-   :sel('fwhat','What is wrong?',FIX,fx.what)+(now(fx.p,fx.what)?`<p>The book now says: <b>${esc(now(fx.p,fx.what))}</b></p>`:'')+inp('right','What should it be?'))+`<div class="bar"><button class="go">Add to my list</button></div><p class="msg" role="status"></p>`;
+   :sel('fwhat','What needs updating?',FIX,fx.what)+(now(fx.p,fx.what)?`<p>The book now says: <b>${esc(now(fx.p,fx.what))}</b></p>`:'')+inp('right','What should it be?'))+`<div class="bar"><button class="go">Add to my list</button></div><p class="msg" role="status"></p>`;
   $$('[data-k]',F).forEach(x=>x.oninput=()=>{fx[x.dataset.k]=x.value;keep()});
   const a=$('#frel',F),b=$('#fwhat',F);if(a)a.onchange=()=>{fx.rel=a.value;keep()};if(b)b.onchange=()=>{fx.what=b.value;form()}};
- const pick=()=>picker($('#fwho',e),'fperson',fx.mode==='add'?'Whose family are they in?':'Whose details are wrong?',i=>{fx.p=i;form()},fx.p);
+ const pick=()=>picker($('#fwho',e),'fperson',fx.mode==='add'?'Whose family are they in?':'Who would you like to update?',i=>{fx.p=i;form()},fx.p);
  F.onsubmit=v=>{v.preventDefault();const add=fx.mode==='add',k=add?'name':'right',x=fx[k].trim(),m=t=>$('.msg',F).textContent=t;
   if(!x){m(add?'Enter the name of the new member.':'Enter what it should be.');$('#f'+k,F).focus();return}
   if(add&&fx.born.trim()&&!/^\d{4}$/.test(fx.born.trim())){m('Enter the birth year as four digits, such as 2022.');$('#fborn',F).focus();return}
-  fx.list.push(add?`ADD ${x}, ${fx.rel.toLowerCase()} of ${who(fx.p)}${fx.born.trim()?'. Born '+fx.born.trim():''}${fx.city.trim()?'. Lives in '+fx.city.trim():''}`:`FIX ${fx.what.toLowerCase()} of ${who(fx.p)}. ${now(fx.p,fx.what)?'Now: '+now(fx.p,fx.what)+'. ':''}Should be: ${x}`);
+  fx.list.push(add?`ADD ${x}, ${fx.rel.toLowerCase()} of ${who(fx.p)}${fx.born.trim()?'. Born '+fx.born.trim():''}${fx.city.trim()?'. Lives in '+fx.city.trim():''}`:`UPDATE ${fx.what.toLowerCase()} of ${who(fx.p)}. ${now(fx.p,fx.what)?'Now: '+now(fx.p,fx.what)+'. ':''}Should be: ${x}`);
   fx.name=fx.born=fx.right='';form();list();m('Added to your list. Add another, or send the list.')};
  $$('[name=fm]',e).forEach(b=>b.onchange=()=>{fx.mode=b.value;pick();form()});pick();form();list()}});
 const link=h=>SITE+(h?'#'+h:'');
@@ -401,10 +401,6 @@ L.push({id:'numbers',t:'Family in numbers',h:()=>{const g=Array.from({length:MAX
  return `<h2>The ${ord(big)} generation is the largest, with ${m} names</h2><p>Later generations are smaller because many of those children are not yet born or not yet on the chart, which was drawn in 2021.</p><h3>Names in each generation</h3>${b(g.map((v,i)=>[ord(i+1),v]),m)}<div class="two"><div><h3>Most common names</h3>${b(n,n[0][1])}</div><div><h3>Where they live</h3>${b(cc,cc[0][1])}</div></div>`}});
 L.push({id:'index',t:'Name index',h:()=>`<h2>Name index</h2><div class="ltr">${[...new Set(P.map(q=>q.n.replace('Dr. ','')[0]))].sort().map(l=>`<button aria-pressed="false">${l}</button>`).join('')}</div><div class="idx"></div>`,
  on:e=>{const r=l=>{$$('.ltr button',e).forEach(b=>b.setAttribute('aria-pressed',b.textContent===l));$('.idx',e).innerHTML=P.filter(q=>q.n.replace('Dr. ','')[0]===l).sort((a,b)=>a.n<b.n?-1:a.n>b.n?1:a.g-b.g).map(q=>`<div class="res">${card(q.i)}</div>`).join('')};$('.ltr',e).onclick=v=>{const b=v.target.closest('button');if(b)r(b.textContent)};r('G')}});
-L.push({id:'notes',t:'Notes on the chart',h:()=>`<h2>Notes on the chart</h2><p>This book follows the Godani Vanshavali chart dated May 2021. Every parent and child link comes from the arrows drawn on it.</p>
-<h3>Please check these</h3><ul><li><b>(A)</b> stands beside ${P.filter(q=>q.a).length} names. The chart doesn't explain it. It may mean adopted (dattak), so the book shows it as written.</li><li>In chapter 16, Amritlal, child of Kisansingh, was drawn twice, each time with a son Nandkishore. The book joins them into one, with Nandkishore's sons Avinash and Amit together.</li><li>In chapter 4, Magniram has two sons both named Shrivallabh. They are kept as two people.</li><li>${P.filter(q=>q.e).length} lines are marked "Not Existing" on the chart. They read "line ended" here.</li></ul>
-<h3>What was changed</h3><ul><li>Phone numbers are left out.</li><li>Some place spellings were made the same, such as Bangalore, Muzaffarnagar and Piparia. Names are spelled as on the chart.</li></ul>
-<h3>What is missing</h3><p>The chart appears to follow the male line, so wives and daughters are mostly absent, as are births since 2021. You can send them to whoever keeps this book.</p><div class="bar"><button class="go alt" data-go="update">Add a member or send a fix</button></div>`});
 
 /* ---------- turning pages ---------- */
 const book=$('#book'),dlg=$('#dlg');let cur=-1,el=null;
@@ -423,7 +419,7 @@ function person(i){
   const row=(t,v)=>v?`<dt>${t}</dt><dd>${v}</dd>`:'';
   dlg.innerHTML=`<button class="x" data-x aria-label="Close">×</button><h2>${esc(q.n)}</h2><p>${ord(q.g)} generation${q.a?', marked (A) on the chart':''}${q.e?', line ended':''}</p><dl>${row('Father',q.p>=0&&b([q.p]))}${row('Siblings',b(sib))}${row('Children',b(q.k))}${row('Lives in',esc(plc(q.pl)))}${row('Family',q.c>1&&`${q.c-1} descendants`)}</dl>
 <div class="bar"><button class="go" data-in="${i}">Show in the book</button><button class="go alt" data-ex="${i}">Extract this family</button><button class="go alt" data-ln="${i}">Line from Govindji</button><button class="go alt" data-rl="${i}">How are we related?</button><button class="go alt" data-sp="${i}">Share</button></div>
-<h3>Something missing or wrong?</h3><div class="bar"><button class="go alt" data-ad="${i}">Add a family member</button><button class="go alt" data-fi="${i}">Fix a mistake</button></div>`;
+<div class="bar"><button class="go alt" data-ad="${i}">Add or update a member</button></div>`;
   if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 function reveal(i){const c=chapOf[i];go(c==null?'roots':'ch'+(c+1),e=>{if(e.chart){e.chart.show(i);return}const b=$(`.nm[data-p="${i}"]`,e);if(b){b.style.background='var(--hi)';b.scrollIntoView({block:'center'});b.focus({preventScroll:true})}})}
 document.addEventListener('click',ev=>{
@@ -433,7 +429,7 @@ document.addEventListener('click',ev=>{
   else if(d.p)person(+d.p);else if(d.go)go(d.go);else if('x' in d)dlg.close();
   else if(d.in)reveal(+d.in);else if(d.ex){st.mode='one';st.one=st.from=+d.ex;st.depth=99;st.top=false;go('extract')}
   else if(d.xc){st.mode='city';st.city=d.xc;go('extract')}
-  else if(d.ln){st.line=+d.ln;dlg.close();go('line',()=>{})}else if(d.ad||d.fi){fx.mode=d.ad?'add':'fix';fx.p=+(d.ad||d.fi);dlg.close();go('update',()=>{})}else if(d.sp){st.sh='one';st.one=st.from=+d.sp;st.depth=99;dlg.close();go('share',()=>{})}else if(d.rl){st.b=+d.rl;dlg.close();go('related',()=>{})}
+  else if(d.ln){st.line=+d.ln;dlg.close();go('line',()=>{})}else if(d.ad){fx.p=+d.ad;dlg.close();go('update',()=>{})}else if(d.sp){st.sh='one';st.one=st.from=+d.sp;st.depth=99;dlg.close();go('share',()=>{})}else if(d.rl){st.b=+d.rl;dlg.close();go('related',()=>{})}
   else if(b.className==='tog'){const k=b.parentNode.nextElementSibling,o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);k.hidden=o}
   else if('fold' in d){const shut=b.textContent.startsWith('Close');b.textContent=shut?'Open all branches':'Close all branches';if(el.chart){el.chart.fold(shut);return}$$('.tog',el).forEach((t,j)=>{const o=!shut||j===0;t.setAttribute('aria-expanded',o);t.parentNode.nextElementSibling.hidden=!o})}
 });
