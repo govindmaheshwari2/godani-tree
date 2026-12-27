@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <style>[hidden]{display:none!important}</style>
 <title>Godani Vanshavali</title>
-<meta name="claude:search" content="An interactive family tree book of the Godani family, from Govindji through 16 generations. Turn the pages by branch, find a name, see a line of descent, work out how two people are related, browse by city, and extract part of the tree as an image, webpage, spreadsheet or text. A share page gives a link to the whole book, a chapter or one person, and a form collects new members and corrections into a message to send. Styled as a red cloth-bound ledger. Also called a vanshavali, genealogy or family tree.">
+<meta name="claude:search" content="An interactive family tree book of the Godani family, from Govindji through 16 generations. Turn the pages by branch, find a name, see a line of descent, work out how two people are related, browse by city, and extract part of the tree as a PDF, image, webpage, spreadsheet or text. On a computer each branch is a top-to-bottom chart that zooms and drags. A share page gives a link to the whole book, a chapter or one person, and a form collects new members and corrections into a message to send. Styled as a red cloth-bound ledger. Also called a vanshavali, genealogy or family tree.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Yatra+One&display=swap" rel="stylesheet">
 <style>
@@ -60,8 +60,18 @@ nav :focus-visible,.lab :focus-visible{outline-color:#ffd84a}
 .nm.chap{color:var(--red);font-weight:700}
 .kids{margin-left:12px;padding-left:calc(var(--w) - 12px - 1px);border-left:2px solid var(--red)}
 .kids .kids{border-left-width:1.5px}
-.gen{display:none}
-@media(min-width:760px){:root{--w:46px}.gen{display:flex;position:sticky;top:-2px;font-size:14px;color:var(--soft);background:var(--paper);padding:4px 0 4px;margin-top:16px;z-index:1}.gen span{width:var(--w);flex:none;padding-left:7px}.gen+.tree{margin-top:0}}
+/* top-to-bottom chart, on wide screens */
+.wide{max-width:none}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 10px}.tools .z{min-width:46px;font-size:22px;padding:4px 0}
+.chart{overflow:auto;height:max(380px,calc(100dvh - 362px));border:1.5px solid var(--soft);border-radius:3px;cursor:grab;background:var(--paper);overscroll-behavior:contain}.chart.drag{cursor:grabbing;user-select:none}
+.zoom{position:relative;overflow:clip;min-width:100%}.sheet{position:absolute;left:0;top:0;transform-origin:0 0}
+.band{position:absolute;left:0;height:var(--rh);border-top:1px solid var(--fold)}.band:nth-child(even){background:color-mix(in srgb,var(--fold) 38%,#0000)}
+.sheet svg{position:absolute;left:0;top:0;pointer-events:none}.sheet path{fill:none;stroke:var(--red);stroke-width:1.6}
+.bx{position:absolute;background:var(--field);box-shadow:inset 0 0 0 1.5px var(--red);border-radius:3px;text-align:center;font-weight:600;font-size:16px;line-height:20px;padding:5px 0;white-space:nowrap}.bx:hover,.bx.hl{background:var(--hi)}
+.bx small{display:block;font-weight:400;font-size:14px;line-height:17px;color:var(--soft)}.bx.hl small{color:var(--ink)}
+.bx.top{background:var(--cloth);color:#fff3c4}.bx.chap{color:var(--red)}
+.fd{position:absolute;width:24px;height:24px;margin:-2px 0 0 -12px;display:grid;place-items:center;z-index:1}.fd i{width:16px;height:16px;border-radius:50%;background:var(--red);color:var(--paper);font:700 14px/15px system-ui;text-align:center}
+.gl{position:sticky;left:0;width:0;height:0;z-index:2}.gl span{position:absolute;left:0;white-space:nowrap;font-size:14px;line-height:1;padding:5px 8px;background:var(--fold);border-radius:0 3px 3px 0}
 .line{display:flex;flex-wrap:wrap;gap:0 6px;color:var(--soft);margin-top:10px}.line button{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--soft);min-height:32px}
 .toc button{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1.1fr);gap:4px 12px;width:100%;padding:11px 0;border-bottom:1px solid var(--fold);align-items:center}.toc button:hover{background:var(--hi)}
 .toc b{font-size:19px}.toc span{color:var(--soft);font-size:15px;line-height:1.3}
@@ -126,7 +136,63 @@ function tree(i,stop){
   const q=P[i],s=stop&&stop.has(i),k=s?[]:q.k;
   const lab=s?`<button class="nm chap" data-go="ch${chapOf[i]+1}">${esc(q.n)}<small>chapter ${chapOf[i]+1}, ${q.c} names</small></button>`:nm(i);
   return `<div class="row">${k.length?`<button class="tog" aria-expanded="true" aria-label="Show or hide the family of ${esc(q.n)}"><i></i></button>`:'<span class="dot"></span>'}${lab}</div>${k.length?`<div class="kids">${k.map(c=>tree(c,stop)).join('')}</div>`:''}`}
-const gens=(a,b)=>`<div class="gen" aria-hidden="true">${Array.from({length:b-a+1},(_,j)=>`<span>${a+j}</span>`).join('')}</div>`;
+
+/* ---------- top-to-bottom layout, shared by the page, the image and the PDF ---------- */
+const RH=92,GAP=14,wideScreen=matchMedia('(min-width:760px)');
+const label=i=>P[i].n+(P[i].a?' (A)':''),under2=i=>{const[a,b]=cityOf(P[i].pl);return a?(b?[a,'from '+b]:[a]):P[i].e?['line ended']:[]};
+/* kids(i): children to draw. size(i): {w,h}. Subtrees slide together until any row would touch; a parent sits over the middle of its children. */
+function layout(root,kids,size){
+  const g0=P[root].g,at={};
+  const go=i=>{const z=size(i),n={i,z,k:kids(i).map(go)};let L=[-z.w/2],R=[z.w/2];
+    if(n.k.length){let l=[],r=[];n.k.forEach((c,j)=>{let d=0;if(j)c.L.forEach((v,t)=>{if(r[t]!=null)d=Math.max(d,r[t]-v+GAP)});c.x=d;c.L.forEach((v,t)=>{if(l[t]==null)l[t]=v+d;r[t]=c.R[t]+d})});
+      const m=(n.k[0].x+n.k[n.k.length-1].x)/2;n.k.forEach(c=>c.x-=m);L.push(...l.map(v=>v-m));R.push(...r.map(v=>v-m))}
+    n.L=L;n.R=R;return n};
+  const t=go(root),x0=-Math.min(...t.L),W=x0+Math.max(...t.R),nodes=[];let g1=g0;
+  const put=(n,x)=>{const g=P[n.i].g;g1=Math.max(g1,g);at[n.i]={i:n.i,x,y:(g-g0)*RH,w:n.z.w,h:n.z.h,k:n.k.map(c=>c.i)};nodes.push(at[n.i]);n.k.forEach(c=>put(c,x+c.x))};put(t,x0);
+  return{at,nodes,W,H:(g1-g0+1)*RH,g0,g1}}
+/* connecting lines as [x1,y1,x2,y2] */
+function wires(T){const o=[];T.nodes.forEach(n=>{if(!n.k.length)return;const k=n.k.map(c=>T.at[c]),m=k[0].y-9;o.push([n.x,n.y+n.h,n.x,m]);if(k.length>1)o.push([k[0].x,m,k[k.length-1].x,m]);k.forEach(c=>o.push([c.x,m,c.x,c.y]))});return o}
+const pen=document.createElement('canvas').getContext('2d');
+const FB='600 16px Mukta,"Noto Sans Devanagari",sans-serif',FS='400 14px Mukta,"Noto Sans Devanagari",sans-serif';
+const inkW=(t,small)=>{pen.font=small?FS:FB;return pen.measureText(t).width};
+const sizer=(wd,h1,h2)=>i=>{const a=under2(i);return{w:Math.ceil(Math.max(50,wd(label(i),0)+18,...a.map(t=>wd(t,1)+14))),h:h1+a.length*h2}};
+
+/* the live chart: drag to move, buttons or Ctrl and wheel to zoom */
+function chart(box,root,stop){
+  const shut=new Set();let z=1,T,hl=-1;
+  const kids=i=>(stop&&stop.has(i))||shut.has(i)?[]:P[i].k,PX=70,PT=30;
+  box.innerHTML='<div class="chart" tabindex="0" role="region" aria-label="Family chart, top to bottom"><div class="zoom"><div class="sheet"></div></div></div>';
+  const v=$('.chart',box),o=$('.zoom',box),s=$('.sheet',box);
+  const size=()=>{const w=T.W+PX+30,h=T.H+PT;o.style.width=w*z+'px';o.style.height=h*z+'px';s.style.transform=`scale(${z})`};
+  const draw=()=>{T=layout(root,kids,sizer(inkW,30,17));const w=T.W+PX+30,h=T.H+PT;s.style.width=w+'px';s.style.height=h+'px';s.style.setProperty('--rh',RH+'px');
+    s.innerHTML=Array.from({length:T.g1-T.g0+1},(_,j)=>`<div class="band" style="top:${PT-14+j*RH}px;width:${Math.max(w,4000)}px"></div>`).join('')
+     +`<svg width="${w}" height="${h}" aria-hidden="true"><path d="${wires(T).map(l=>`M${l[0]+PX} ${l[1]+PT}L${l[2]+PX} ${l[3]+PT}`).join('')}"/></svg>`
+     +`<div class="gl" aria-hidden="true">${Array.from({length:T.g1-T.g0+1},(_,j)=>`<span style="top:${PT-13+j*RH}px">${ord(T.g0+j)}</span>`).join('')}</div>`
+     +T.nodes.map(n=>{const q=P[n.i],c=stop&&stop.has(n.i),st=`left:${n.x+PX-n.w/2}px;top:${n.y+PT}px;width:${n.w}px;height:${n.h}px`,cl=(n.i===root?' top':'')+(c?' chap':'')+(n.i===hl?' hl':'');
+       return `<button class="bx nm${cl}" style="${st}" ${c?`data-go="ch${chapOf[n.i]+1}" title="Chapter ${chapOf[n.i]+1}, ${q.c} names"`:`data-p="${n.i}"`}>${esc(label(n.i))}${under2(n.i).map(t=>`<small>${esc(t)}</small>`).join('')}</button>`
+        +(q.k.length&&!c&&n.i!==root?`<button class="fd" data-t="${n.i}" aria-expanded="${!shut.has(n.i)}" aria-label="Show or hide the family of ${esc(q.n)}" style="left:${n.x+PX}px;top:${n.y+PT+n.h}px"><i>${shut.has(n.i)?'+':'−'}</i></button>`:'')}).join('');size()};
+  const see=(i,top)=>{const n=T.at[i];if(!n)return;v.scrollLeft=(n.x+PX)*z-v.clientWidth/2;v.scrollTop=top?0:(n.y+PT+n.h/2)*z-v.clientHeight/2};
+  const zoom=(n,cx=v.clientWidth/2,cy=v.clientHeight/2)=>{n=Math.min(2,Math.max(.12,n));const a=(v.scrollLeft+cx)/z,b=(v.scrollTop+cy)/z;z=n;size();v.scrollLeft=a*z-cx;v.scrollTop=b*z-cy};
+  draw();see(root,1);
+  v.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const q=v.getBoundingClientRect();zoom(z*Math.exp(-e.deltaY/300),e.clientX-q.left,e.clientY-q.top)},{passive:false});
+  let d=null,moved=false;
+  v.addEventListener('pointerdown',e=>{moved=false;if(e.pointerType==='mouse'&&e.button===0)d=[e.clientX,e.clientY,v.scrollLeft,v.scrollTop]});
+  v.addEventListener('pointermove',e=>{if(!d)return;if(!(e.buttons&1)){d=null;v.classList.remove('drag');return}const x=e.clientX-d[0],y=e.clientY-d[1];if(!moved&&Math.hypot(x,y)<5)return;if(!moved){moved=true;v.setPointerCapture(e.pointerId);v.classList.add('drag')}v.scrollLeft=d[2]-x;v.scrollTop=d[3]-y});
+  const end=()=>{d=null;v.classList.remove('drag')};v.addEventListener('pointerup',end);v.addEventListener('pointercancel',end);
+  v.addEventListener('click',e=>{if(moved){moved=false;e.stopPropagation();e.preventDefault();return}
+    const b=e.target.closest('[data-t]');if(!b)return;e.stopPropagation();const i=+b.dataset.t,n=T.at[i],x=n.x*z-v.scrollLeft;shut.has(i)?shut.delete(i):shut.add(i);draw();v.scrollLeft=T.at[i].x*z-x;$(`[data-t="${i}"]`,s)?.focus({preventScroll:true})},true);
+  return{in:()=>zoom(z*1.25),out:()=>zoom(z/1.25),fit:()=>{zoom(Math.min(1,(v.clientWidth-4)/(T.W+PX+30),(v.clientHeight-4)/(T.H+PT)));see(root,1)},
+    fold:c=>{shut.clear();if(c)P[root].k.forEach(k=>under(k).forEach(i=>P[i].k.length&&shut.add(i)));draw();see(root,1)},
+    show:i=>{hl=i;draw();see(i);$(`[data-p="${i}"]`,s)?.focus({preventScroll:true})},again:()=>{draw();hl>=0?see(hl):see(root,1)}}}
+/* chart on wide screens, indented list on phones */
+function family(e,root,stop){
+  const box=$('.fam',e),bar=$('.tools',e);
+  const put=()=>{e.chart=null;const w=wideScreen.matches;$('.in',e).classList.toggle('wide',w);$$('.w',bar).forEach(b=>b.hidden=!w);const f=$('[data-fold]',bar);if(f)f.textContent='Close all branches';
+    if(w){e.chart=chart(box,root,stop);if(document.fonts&&!document.fonts.check(FB))Promise.all([document.fonts.load(FB),document.fonts.load(FS)]).then(()=>e.isConnected&&e.chart?.again()).catch(()=>{})}
+    else box.innerHTML=`<div class="tree">${tree(root,stop)}</div>`};
+  put();e.redo=put}
+wideScreen.addEventListener('change',()=>el?.redo?.());
+const tools=(x,pdf)=>`<div class="tools"><button class="go alt z w" data-z="out" aria-label="Zoom out">−</button><button class="go alt z w" data-z="in" aria-label="Zoom in">+</button><button class="go alt w" data-z="fit">See all</button>${x}<button class="go" data-pdf="${pdf}">Download PDF</button></div><p class="msg" role="status" hidden></p>`;
 const crumbs=a=>`<div class="line">${a.map(i=>`<button data-p="${i}">${esc(P[i].n)}</button>`).join('<span>›</span>')}</div>`;
 const of=q=>[q.p>=0&&P[q.p],q.p>=0&&P[q.p].p>=0&&P[P[q.p].p]].filter(Boolean).map(x=>x.n);
 const sub=q=>{const f=of(q);return (f.length?'child of '+f.join(', of '):'the first ancestor')+(q.near?`; ${q.near}`:'')};
@@ -171,30 +237,40 @@ function join(ids){ // smallest tree holding all of ids
 function below(root,depth){const set=new Set(),go=(i,d)=>{set.add(i);if(d>1)P[i].k.forEach(k=>go(k,d-1))};go(root,depth);return{root,set}}
 const kidsIn=(i,s)=>P[i].k.filter(k=>s.has(k));
 function draw(cv,X,title){
-  const RH=30,pad=28,top=112,ctx=cv.getContext('2d'),pos={},g0=P[X.root].g;let y=0,g1=g0;
-  const F=(w,s)=>`${w} ${s}px Mukta,"Noto Sans Devanagari",sans-serif`;
-  const col={};ctx.font=F(600,16);
-  const txt=i=>P[i].n+(P[i].a?' (A)':''),pt=i=>P[i].pl?plc(P[i].pl):P[i].e?'line ended':'';
-  const go=i=>{const q=P[i],k=kidsIn(i,X.set);g1=Math.max(g1,q.g);
-    ctx.font=F(600,16);let w=ctx.measureText(txt(i)).width;if(pt(i)){ctx.font=F(400,14);w+=8+ctx.measureText(pt(i)).width}
-    col[q.g]=Math.max(col[q.g]||60,w+44);
-    if(!k.length){pos[i]=y++;return}
-    k.forEach(go);pos[i]=(pos[k[0]]+pos[k[k.length-1]])/2};go(X.root);
-  const cx={};let x=pad;for(let g=g0;g<=g1;g++){cx[g]=x;x+=col[g]}
+  const T=layout(X.root,i=>kidsIn(i,X.set),sizer(inkW,30,17)),PL=74,PT=104,ctx=cv.getContext('2d');
   ctx.font='32px "Yatra One",Mukta,serif';
-  const W=Math.max(x+pad-20,ctx.measureText(title).width+pad*2,360),Hh=top+y*RH+44;
+  const W=Math.max(T.W+PL+28,ctx.measureText(title).width+56,360),Hh=PT+T.H+40,dx=PL+Math.max(0,(W-PL-28-T.W)/2);
   const sc=Math.min(2,Math.sqrt(16e6/(W*Hh)),16000/Hh,16000/W);
   cv.width=W*sc;cv.height=Hh*sc;cv.style.width=W+'px';cv.style.height=Hh+'px';ctx.scale(sc,sc);
-  ctx.fillStyle='#fff3c4';ctx.fillRect(0,0,W,Hh);ctx.fillStyle='#a8121c';ctx.fillRect(0,0,W,10);
-  ctx.textBaseline='middle';ctx.font='32px "Yatra One",Mukta,serif';ctx.fillText(title,pad,46);
-  ctx.font=F(400,14);
-  for(let g=g0;g<=g1;g++){ctx.fillStyle='#f0dc92';ctx.fillRect(cx[g]-9,74,1,Hh-74);ctx.fillStyle='#4d5080';ctx.fillText((g===g0?'Generation ':'')+g,cx[g],88)}
-  const Y=i=>top+pos[i]*RH+RH/2;ctx.strokeStyle='#a8121c';ctx.lineWidth=1.5;
-  for(const i of X.set){const q=P[i],k=kidsIn(i,X.set);if(!k.length)continue;
-    ctx.font=F(600,16);let w=ctx.measureText(txt(i)).width;if(pt(i)){ctx.font=F(400,14);w+=8+ctx.measureText(pt(i)).width}
-    const a=cx[q.g]+w+5,m=cx[q.g+1]-16;ctx.beginPath();ctx.moveTo(a,Y(i));ctx.lineTo(m,Y(i));ctx.moveTo(m,Y(k[0]));ctx.lineTo(m,Y(k[k.length-1]));k.forEach(c=>{ctx.moveTo(m,Y(c));ctx.lineTo(cx[q.g+1]-4,Y(c))});ctx.stroke()}
-  for(const i of X.set){ctx.font=F(600,16);ctx.fillStyle='#1d2358';ctx.fillText(txt(i),cx[P[i].g],Y(i));const w=ctx.measureText(txt(i)).width;if(pt(i)){ctx.font=F(400,14);ctx.fillStyle='#4d5080';ctx.fillText(pt(i),cx[P[i].g]+w+8,Y(i))}}
-  ctx.font=F(400,14);ctx.fillStyle='#4d5080';ctx.fillText('Godani Vanshavali',pad,Hh-20)}
+  ctx.fillStyle='#fff3c4';ctx.fillRect(0,0,W,Hh);
+  for(let g=T.g0;g<=T.g1;g++){const y=PT-14+(g-T.g0)*RH;if((g-T.g0)%2===0){ctx.fillStyle='#f9e8b0';ctx.fillRect(0,y,W,RH)}}
+  ctx.fillStyle='#a8121c';ctx.fillRect(0,0,W,10);
+  ctx.textBaseline='middle';ctx.font='32px "Yatra One",Mukta,serif';ctx.fillText(title,28,50);
+  ctx.font=FS;ctx.fillStyle='#4d5080';for(let g=T.g0;g<=T.g1;g++)ctx.fillText(ord(g),16,PT+15+(g-T.g0)*RH);
+  ctx.strokeStyle='#a8121c';ctx.lineWidth=1.6;ctx.beginPath();wires(T).forEach(l=>{ctx.moveTo(l[0]+dx,l[1]+PT);ctx.lineTo(l[2]+dx,l[3]+PT)});ctx.stroke();
+  ctx.textAlign='center';ctx.lineWidth=1.5;
+  T.nodes.forEach(n=>{const x=n.x+dx,y=n.y+PT,top=n.i===X.root;ctx.fillStyle=top?'#a8121c':'#fffbe8';ctx.fillRect(x-n.w/2,y,n.w,n.h);ctx.strokeRect(x-n.w/2,y,n.w,n.h);
+    ctx.font=FB;ctx.fillStyle=top?'#fff3c4':'#1d2358';ctx.fillText(label(n.i),x,y+16);ctx.font=FS;if(!top)ctx.fillStyle='#4d5080';under2(n.i).forEach((t,j)=>ctx.fillText(t,x,y+34+j*17))});
+  ctx.textAlign='start';ctx.font=FS;ctx.fillStyle='#4d5080';ctx.fillText('Godani Vanshavali',28,Hh-18);
+  return dx+T.at[X.root].x}
+/* one-page PDF drawn with real text and lines, so it stays sharp at any size. HW: Helvetica letter widths, plain then bold. */
+const HW=[[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584],[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584]];
+function asPdf(X,title){
+  const tw=(t,z,b)=>[...t].reduce((a,c)=>a+(HW[b][c.charCodeAt(0)-32]??556),0)*z/1000,wd=(t,small)=>small?tw(t,12,0):tw(t,14.5,1);
+  const T=layout(X.root,i=>kidsIn(i,X.set),sizer(wd,30,17)),PL=74,PT=104,W=Math.max(T.W+PL+28,tw(title,30,1)+56,420),Hh=PT+T.H+40,dx=PL+Math.max(0,(W-PL-28-T.W)/2),s=Math.min(.75,14000/W,14000/Hh);
+  const n=v=>+v.toFixed(2),o=[`${n(s*1e3)/1e3} 0 0 ${n(s*1e3)/1e3} 0 0 cm`],col=h=>[1,3,5].map(i=>n(parseInt(h.slice(i,i+2),16)/255)).join(' ');
+  const rect=(x,y,w,h,c,op='f')=>o.push(`${col(c)} rg ${n(x)} ${n(Hh-y-h)} ${n(w)} ${n(h)} re ${op}`);
+  const txt=(t,x,y,z,b,c,mid)=>o.push(`BT ${col(c)} rg /F${b+1} ${z} Tf ${n(mid?x-tw(t,z,b)/2:x)} ${n(Hh-y)} Td (${t.replace(/[^\x20-\x7e]/g,'?').replace(/[\\()]/g,'\\$&')}) Tj ET`);
+  rect(0,0,W,Hh,'#fff3c4');for(let g=T.g0;g<=T.g1;g+=2)rect(0,PT-14+(g-T.g0)*RH,W,RH,'#f9e8b0');rect(0,0,W,10,'#a8121c');
+  txt(title,28,58,30,1,'#a8121c');for(let g=T.g0;g<=T.g1;g++)txt(ord(g),16,PT+19+(g-T.g0)*RH,12,0,'#4d5080');
+  o.push(`${col('#a8121c')} RG 1.6 w`);wires(T).forEach(l=>o.push(`${n(l[0]+dx)} ${n(Hh-l[1]-PT)} m ${n(l[2]+dx)} ${n(Hh-l[3]-PT)} l S`));
+  T.nodes.forEach(q=>{const x=q.x+dx,y=q.y+PT,top=q.i===X.root;rect(x-q.w/2,y,q.w,q.h,top?'#a8121c':'#fffbe8','B');txt(label(q.i),x,y+20,14.5,1,top?'#fff3c4':'#1d2358',1);under2(q.i).forEach((t,j)=>txt(t,x,y+38+j*17,12,0,top?'#fff3c4':'#4d5080',1))});
+  txt('Godani Vanshavali',28,Hh-16,12,0,'#4d5080');
+  const body=o.join('\n'),ob=['<</Type/Catalog/Pages 2 0 R>>','<</Type/Pages/Kids[3 0 R]/Count 1>>',`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${n(W*s)} ${n(Hh*s)}]/Contents 6 0 R/Resources<</Font<</F1 4 0 R/F2 5 0 R>>>>>>`,'<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>','<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>',`<</Length ${body.length}>>\nstream\n${body}\nendstream`];
+  let d='%PDF-1.4\n';const at=ob.map((b,i)=>{const p=d.length;d+=`${i+1} 0 obj\n${b}\nendobj\n`;return p}),x=d.length;
+  d+=`xref\n0 ${ob.length+1}\n0000000000 65535 f \n${at.map(p=>String(p).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size ${ob.length+1}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`;
+  return new Blob([d],{type:'application/pdf'})}
+const fileName=t=>t.replace(/[^\w ]+/g,'').trim().slice(0,60);
 const order=X=>{const o=[],go=i=>{o.push(i);kidsIn(i,X.set).forEach(go)};go(X.root);return o};
 const asText=(X,t)=>`*${t}*\n`+order(X).map(i=>'   '.repeat(P[i].g-P[X.root].g)+(i===X.root?'':'└ ')+P[i].n+(P[i].pl?` (${P[i].pl})`:'')).join('\n');
 const asCsv=X=>'\ufeff'+[['ID','Name','Generation','Father ID','Father','Lives in','Family from','Marked (A)','Line ended'],...order(X).map(i=>{const q=P[i],[a,b]=cityOf(q.pl);return[i+1,q.n,q.g,q.p<0?'':q.p+1,q.p<0?'':P[q.p].n,a||'',b||a||'',q.a?'Yes':'',q.e?'Yes':'']})].map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');
@@ -237,9 +313,9 @@ L.push({id:'contents',t:'Contents',h:()=>`<h2>Find your family</h2><div id="fp">
 <h3>Chapters, one for each branch</h3><div class="toc two">${H.map((h,c)=>`<button data-go="ch${c+1}"><span>${c+1}</span><b>${esc(P[h].n)}</b><span>${P[h].c} names, ${esc(tops(under(h).flatMap(i=>cityOf(P[i].pl).slice(-1)),3).map(x=>x[0]).join(', '))}</span><em style="--p:${P[h].c/Math.max(...H.map(x=>P[x].c))*100}%"></em></button>`).join('')}</div>
 <h3>Other pages</h3><div class="bar">${[['roots','The first generations'],['line','Your line'],['related','How are we related?'],['extract','Extract a tree'],['share','Share with family'],['update','Add a member or send a fix'],['cities','Cities'],['numbers','Family in numbers'],['index','Name index'],['notes','Notes on the chart']].map(x=>`<button class="go alt" data-go="${x[0]}">${x[1]}</button>`).join('')}</div>`,
  on:e=>picker($('#fp',e),'fname','Type a name',i=>{person(i);L[1].on(e)})});
-L.push({id:'roots',t:'The first generations',h:()=>`<h2>From Govindji to the branches</h2><p>Govindji had two sons on the chart, Akheraj and Tharudas. Their descendants divide into the ${H.length} branches shown in red. Tap a red name to open its chapter.</p>${gens(1,Math.max(...H.map(h=>P[h].g)))}<div class="tree">${tree(0,new Set(H))}</div>`});
+L.push({id:'roots',t:'The first generations',h:()=>`<h2>From Govindji to the branches</h2><p>Govindji had two sons on the chart, Akheraj and Tharudas. Their descendants divide into the ${H.length} branches shown in red. Tap a red name to open its chapter.</p>${tools('<button class="go alt" data-pdf="all">PDF of the whole family</button>','roots')}<div class="fam"></div>`,on:e=>family(e,0,new Set(H))});
 H.forEach((h,c)=>{const u=under(h);L.push({id:'ch'+(c+1),t:`${c+1}. ${P[h].n}`,h:()=>{const g=Math.max(...u.map(i=>P[i].g)),t=tops(u.flatMap(i=>cityOf(P[i].pl).slice(-1)),4).map(x=>x[0]);
- return `<h2>${c+1}. ${esc(P[h].n)}</h2>${crumbs(up(P[h].p).reverse())}<p>${u.length} names from the ${ord(P[h].g)} to the ${ord(g)} generation. The family is mostly from ${esc(t.join(', '))}.</p><div class="bar"><button class="go alt" data-fold>Close all branches</button><button class="go alt" data-ex="${h}">Extract this branch</button></div>${gens(P[h].g,g)}<div class="tree">${tree(h)}</div>`}})});
+ return `<h2>${c+1}. ${esc(P[h].n)}</h2>${crumbs(up(P[h].p).reverse())}<p>${u.length} names from the ${ord(P[h].g)} to the ${ord(g)} generation. The family is mostly from ${esc(t.join(', '))}.</p>${tools(`<button class="go alt" data-fold>Close all branches</button><button class="go alt" data-ex="${h}">Extract this branch</button>`,h)}<div class="fam"></div>`},on:e=>family(e,h)})});
 L.push({id:'line',t:'Your line',h:()=>`<h2>Your line from Govindji</h2><div class="ex"><div><div id="lp"></div><div class="bar"><button class="go" id="lcopy">Copy as text</button><button class="go alt" id="lex">Save as image</button></div><p class="msg" role="status"></p></div><div id="lout"></div></div>`,
  on:e=>{const r=()=>{const a=up(st.line).reverse();$('#lout',e).innerHTML=`<ol class="des">${a.map(i=>`<li><small>${ord(P[i].g)} generation</small>${nm(i)}</li>`).join('')}</ol>`};
  picker($('#lp',e),'lname','Whose line?',i=>{st.line=i;r()},st.line);r();const X=()=>({root:0,set:new Set(up(st.line))}),say=m=>$('.msg',e).textContent=m;
@@ -251,13 +327,13 @@ L.push({id:'related',t:'How are we related?',h:()=>`<h2>How are we related?</h2>
  picker($('#ra',e),'na','First person',i=>{st.a=i;r()},st.a);picker($('#rb',e),'nb','Second person',i=>{st.b=i;r()},st.b);r()}});
 L.push({id:'extract',t:'Extract a tree',h:()=>`<h2>Extract a tree</h2><p>Choose the part of the family you want, check the preview, then save or share it.</p><div class="ex"><div>
 <fieldset><legend class="msg" style="color:inherit;padding:0 0 6px">Extract by</legend>${[['one','One family'],['city','City'],['many','Chosen people']].map(m=>`<label><input type="radio" name="mode" id="m-${m[0]}" value="${m[0]}" ${st.mode===m[0]?'checked':''}><span>${m[1]}</span></label>`).join('')}</fieldset><div id="opt"></div></div>
-<div><div class="pic" tabindex="0" aria-label="Preview of the extracted tree"><canvas></canvas></div><p id="cnt"></p><div class="bar"><button class="go" data-s="png">Save image</button><button class="go alt" data-s="web">Save as webpage</button><button class="go alt" data-s="copy">Copy as text</button><button class="go alt" data-s="csv">Save for Excel</button><button class="go alt" data-s="ged">Save GEDCOM</button></div><p class="msg" role="status"></p><p>The webpage is one file that opens in any browser, so you can send it on WhatsApp or email. GEDCOM opens in family tree software such as Gramps.</p></div></div>`,
+<div><div class="pic" tabindex="0" aria-label="Preview of the extracted tree"><canvas></canvas></div><p id="cnt"></p><div class="bar"><button class="go" data-s="pdf">Save PDF</button><button class="go alt" data-s="png">Save image</button><button class="go alt" data-s="web">Save as webpage</button><button class="go alt" data-s="copy">Copy as text</button><button class="go alt" data-s="csv">Save for Excel</button><button class="go alt" data-s="ged">Save GEDCOM</button></div><p class="msg" role="status"></p><p>The PDF stays sharp when you zoom in or print it large. The webpage is one file that opens in any browser, so you can send it on WhatsApp or email. GEDCOM opens in family tree software such as Gramps.</p></div></div>`,
  on:e=>{let X,title;const o=$('#opt',e),say=m=>$$('.msg',e).pop().textContent=m;
  const r=()=>{say('');
   if(st.mode==='one'){X=below(st.from,st.depth);title='Family of '+P[st.from].n;if(st.top){up(st.from).forEach(i=>X.set.add(i));X.root=0}}
   else if(st.mode==='city'){const c=city[st.city];X=join([...c.l,...c.f]);title='Godani family of '+st.city}
   else{X=join(st.many.length?st.many:[0]);title=st.many.length===2&&st.many[0]===0?'Line of '+P[st.many[1]].n:'Godani family: '+(st.many.length>4?st.many.length+' people':st.many.map(i=>P[i].n).join(', ')||'Govindji')}
-  draw($('canvas',e),X,title);const n=X.set.size;$('#cnt',e).textContent=n+(n===1?' name':' names')+' in this tree. Scroll the preview to see all of it.'};
+  const mid=draw($('canvas',e),X,title),pic=$('.pic',e);pic.scrollLeft=mid-pic.clientWidth/2;const n=X.set.size;$('#cnt',e).textContent=n+(n===1?' name':' names')+' in this tree. Scroll the preview to see all of it.'};
  const opts=()=>{
   if(st.mode==='one'){o.innerHTML=`<div id="op"></div><label for="ofrom">Start the tree from</label><select id="ofrom">${up(st.one).map((i,d)=>`<option value="${i}" ${i===st.from?'selected':''}>${esc(P[i].n)}${d?`, ${d===1?'one generation':d+' generations'} up`:''} (${P[i].c})</option>`).join('')}</select><label for="odep">Generations to include</label><select id="odep"></select><label class="ck"><input type="checkbox" id="otop" ${st.top?'checked':''}>Add the line up to Govindji</label>`;
    const dep=()=>{const m=Math.max(...under(st.from).map(i=>P[i].g))-P[st.from].g+1;$('#odep',o).innerHTML=`<option value="99">All ${m}</option>`+Array.from({length:m-1},(_,j)=>`<option value="${j+1}" ${st.depth===j+1?'selected':''}>${j+1}</option>`).join('');if(st.depth>=m)st.depth=99};dep();
@@ -267,9 +343,9 @@ L.push({id:'extract',t:'Extract a tree',h:()=>`<h2>Extract a tree</h2><p>Choose 
   else{const f=()=>{o.innerHTML=`<div id="om"></div><div>${st.many.map(i=>`<div class="sel"><span><b>${esc(P[i].n)}</b>, ${esc(sub(P[i]))}</span><button data-rm="${i}">Remove</button></div>`).join('')||'<p>Add two or more people. The tree joins them through their nearest shared ancestor.</p>'}</div>`;
    picker($('#om',o),'omn','Add a person',i=>{if(!st.many.includes(i))st.many.push(i);f();r()});$$('[data-rm]',o).forEach(b=>b.onclick=()=>{st.many=st.many.filter(i=>i!==+b.dataset.rm);f();r()})};f()}};
  $$('[name=mode]',e).forEach(b=>b.onchange=()=>{st.mode=b.value;opts();r()});opts();r();document.fonts?.load('32px "Yatra One"').then(()=>document.fonts.load('600 16px Mukta')).then(r).catch(()=>{});
- $$('[data-s]',e).forEach(b=>b.onclick=()=>{const f=title.replace(/[^\w ]+/g,'').trim().slice(0,60),k=b.dataset.s;
-  if(k==='copy')copy(asText(X,title),say);else if(k==='png')$('canvas',e).toBlob(d=>d?save(f+'.png',d,say):say('This tree is too large for one image. Choose fewer generations.'),'image/png');
-  else if(k==='web')save(f+'.html',new Blob([asWeb(X,title)],{type:'text/html'}),say);
+ $$('[data-s]',e).forEach(b=>b.onclick=()=>{const f=fileName(title),k=b.dataset.s;
+  if(k==='copy')copy(asText(X,title),say);else if(k==='png')$('canvas',e).toBlob(d=>d?save(f+'.png',d,say):say('This tree is too large for one image. Save it as a PDF instead.'),'image/png');
+  else if(k==='pdf')save(f+'.pdf',asPdf(X,title),say);else if(k==='web')save(f+'.html',new Blob([asWeb(X,title)],{type:'text/html'}),say);
   else if(k==='csv')save(f+'.csv',new Blob([asCsv(X)],{type:'text/csv'}),say);else save(f+'.ged',new Blob([asGed(X)],{type:'text/plain'}),say)})}});
 /* additions and fixes wait in this browser until they are sent */
 const REL=['Son','Daughter','Wife'],FIX=['Name','City','Father','Children or siblings','Something else'];
@@ -349,20 +425,22 @@ function person(i){
 <div class="bar"><button class="go" data-in="${i}">Show in the book</button><button class="go alt" data-ex="${i}">Extract this family</button><button class="go alt" data-ln="${i}">Line from Govindji</button><button class="go alt" data-rl="${i}">How are we related?</button><button class="go alt" data-sp="${i}">Share</button></div>
 <h3>Something missing or wrong?</h3><div class="bar"><button class="go alt" data-ad="${i}">Add a family member</button><button class="go alt" data-fi="${i}">Fix a mistake</button></div>`;
   if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
-function reveal(i){const c=chapOf[i];go(c==null?'roots':'ch'+(c+1),e=>{const b=$(`.nm[data-p="${i}"]`,e);if(b){b.style.background='var(--hi)';b.scrollIntoView({block:'center'});b.focus({preventScroll:true})}})}
+function reveal(i){const c=chapOf[i];go(c==null?'roots':'ch'+(c+1),e=>{if(e.chart){e.chart.show(i);return}const b=$(`.nm[data-p="${i}"]`,e);if(b){b.style.background='var(--hi)';b.scrollIntoView({block:'center'});b.focus({preventScroll:true})}})}
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b){if(ev.target===dlg)dlg.close();return}const d=b.dataset;
-  if(d.p)person(+d.p);else if(d.go)go(d.go);else if('x' in d)dlg.close();
+  if(d.z)el.chart?.[d.z]();
+  else if(d.pdf){const m=$('.msg',el),k=d.pdf,X=k==='roots'?{root:0,set:new Set(H.flatMap(h=>up(h)))}:below(k==='all'?0:+k,99),t=k==='roots'?'From Govindji to the branches':k==='all'?'Godani family from Govindji':'Family of '+P[k].n;m.hidden=false;save(fileName(t)+'.pdf',asPdf(X,t),x=>m.textContent=x)}
+  else if(d.p)person(+d.p);else if(d.go)go(d.go);else if('x' in d)dlg.close();
   else if(d.in)reveal(+d.in);else if(d.ex){st.mode='one';st.one=st.from=+d.ex;st.depth=99;st.top=false;go('extract')}
   else if(d.xc){st.mode='city';st.city=d.xc;go('extract')}
   else if(d.ln){st.line=+d.ln;dlg.close();go('line',()=>{})}else if(d.ad||d.fi){fx.mode=d.ad?'add':'fix';fx.p=+(d.ad||d.fi);dlg.close();go('update',()=>{})}else if(d.sp){st.sh='one';st.one=st.from=+d.sp;st.depth=99;dlg.close();go('share',()=>{})}else if(d.rl){st.b=+d.rl;dlg.close();go('related',()=>{})}
   else if(b.className==='tog'){const k=b.parentNode.nextElementSibling,o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);k.hidden=o}
-  else if('fold' in d){const shut=b.textContent.startsWith('Close');b.textContent=shut?'Open all branches':'Close all branches';$$('.tog',el).forEach((t,j)=>{const o=!shut||j===0;t.setAttribute('aria-expanded',o);t.parentNode.nextElementSibling.hidden=!o})}
+  else if('fold' in d){const shut=b.textContent.startsWith('Close');b.textContent=shut?'Open all branches':'Close all branches';if(el.chart){el.chart.fold(shut);return}$$('.tog',el).forEach((t,j)=>{const o=!shut||j===0;t.setAttribute('aria-expanded',o);t.parentNode.nextElementSibling.hidden=!o})}
 });
 $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);$('#jump').onchange=e=>go(+e.target.value);
 $('#find').onclick=()=>{dlg.innerHTML='<button class="x" data-x aria-label="Close">×</button><h2>Find a name</h2><div></div>';picker($('div',dlg),'gname','Type a name',person);dlg.showModal();$('#gname').focus()};
-addEventListener('keydown',e=>{if(dlg.open||e.target.closest('input,select,textarea,.pic,[type=radio]'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft'&&cur)go(cur-1)});
-let t0=null;book.addEventListener('touchstart',e=>{t0=e.touches.length===1&&!e.target.closest('.pic,input,select')?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+addEventListener('keydown',e=>{if(dlg.open||e.target.closest('input,select,textarea,.pic,.chart,[type=radio]'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft'&&cur)go(cur-1)});
+let t0=null;book.addEventListener('touchstart',e=>{t0=e.touches.length===1&&!e.target.closest('.pic,.chart,input,select')?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
 book.addEventListener('touchend',e=>{if(!t0)return;const x=e.changedTouches[0].clientX-t0[0],y=e.changedTouches[0].clientY-t0[1];t0=null;if(Math.abs(x)>70&&Math.abs(x)>2.5*Math.abs(y))x<0?go(cur+1):cur&&go(cur-1)},{passive:true});
 /* #p-12 opens person no. 12, any other #name opens that page */
 function route(h){const m=/^p-(\d+)$/.exec(h),i=m?m[1]-1:-1;if(P[i]){reveal(i);person(i);return true}if(L.some(p=>p.id===h)){go(h);return true}}
