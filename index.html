@@ -6,127 +6,214 @@
 <meta name="robots" content="noindex">
 <style>[hidden]{display:none!important}</style>
 <title>Godani Vanshavali</title>
-<meta name="claude:search" content="An interactive family tree book of the Godani family, from Govindji through 16 generations. Type a name to open that person's family tree, see a line of descent, work out how two people are related, browse by city, and extract part of the tree as a PDF, image, webpage, spreadsheet or text. On a computer each tree is a top-to-bottom chart that zooms and drags. A share page gives a link to the whole book or one person, and a form collects new members and updates into a message to send. It has a red cover. Also called a vanshavali, genealogy or family tree.">
+<meta name="claude:search" content="An interactive family tree book of the Godani family, from Govindji through 16 generations. Type a name to open that person's family tree, see a line of descent, work out how two people are related, browse by city, and extract part of the tree as a PDF, image or Excel file. The first page shows every name as a dot on a tree in 3D that turns when dragged, on red bandhani cloth. A share page gives a link to the whole book or one person, and a form collects new members and updates into a message to send. Also called a vanshavali, genealogy or family tree.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Yatra+One&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23930c2f'/%3E%3Cpath d='M9 22 16 10l7 12' fill='none' stroke='%23f3b995' stroke-width='2'/%3E%3Ccircle cx='16' cy='10' r='3.6' fill='%23930c2f' stroke='%23ffb81c' stroke-width='3'/%3E%3Ccircle cx='9' cy='22' r='3.4' fill='%23fff1e0'/%3E%3Ccircle cx='23' cy='22' r='3.4' fill='%23fff1e0'/%3E%3C/svg%3E">
+<meta property="og:title" content="Godani Vanshavali">
+<meta property="og:description" content="Find your name in the Godani family tree.">
+<meta name="theme-color" content="#930c2f">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600&family=Rozha+One&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--paper:light-dark(#fff3c4,#241512);--fold:light-dark(#f0dc92,#38231d);--ink:light-dark(#1d2358,#f8e9b8);--soft:light-dark(#4d5080,#cdb98c);--red:light-dark(#a8121c,#ff8f7d);--cloth:light-dark(#a8121c,#6d0c14);--desk:light-dark(#7d0b14,#170706);--hi:light-dark(#ffd84a,#5a3a10);--field:light-dark(#fffbe8,#150b09);--w:17px;--l:max(5vw,16px,env(safe-area-inset-left,0px));--r:max(5vw,16px,env(safe-area-inset-right,0px))}
+/* Bandhani: red cloth, tied dots, one dot for each person */
+:root{color-scheme:light dark;--paper:light-dark(#f8f3f5,#19060f);--card:light-dark(#fff,#2a0e1b);--fold:light-dark(#e8dbe0,#4a2433);--tint:light-dark(#f3e9ed,#240a16);--ink:light-dark(#2b0a18,#fbe9ee);--soft:light-dark(#75535f,#cda9b6);--red:light-dark(#a80f37,#ff93a9);--grn:light-dark(#0b6b4f,#62d6ae);--cloth:light-dark(#930c2f,#5e0820);--deep:light-dark(#760723,#430516);--mari:#ffb81c;--knot:#fff1e0;--hi:light-dark(#ffdf8c,#6a4409);--l:max(5vw,18px,env(safe-area-inset-left,0px));--r:max(5vw,18px,env(safe-area-inset-right,0px));
+--weave:repeating-linear-gradient(0deg,#ffffff09 0 1px,#0000 1px 3px),repeating-linear-gradient(90deg,#00000012 0 1px,#0000 1px 3px);
+--hem:radial-gradient(circle at 6px 5px,var(--mari) 0 2px,#0000 2.6px) 0 0/12px 10px repeat-x}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--desk);color:var(--ink);font:17px/1.5 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
-h1,h2,h3{font-family:"Yatra One",Mukta,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
-h2{font-size:clamp(32px,5vw,46px);color:var(--red)}h3{font-size:22px;margin-top:32px}
-p{margin:10px 0;max-width:66ch}
+body{margin:0;background:var(--cloth);color:var(--ink);font:17px/1.5 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;-webkit-tap-highlight-color:#0000}
+h1,h2,h3{font-family:"Rozha One",Mukta,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(31px,4.6vw,50px);color:var(--red);letter-spacing:-.005em}h3{font-size:24px;margin-top:36px}
+p{margin:10px 0;max-width:62ch;text-wrap:pretty}
 button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer;background:none;border:0;padding:0;text-align:start}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:start;touch-action:manipulation}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
-input,select,textarea{background:var(--field);border:1.5px solid var(--soft);border-radius:3px;padding:9px 12px;width:100%;min-height:46px;font-size:17px}
-label{display:block;font-weight:600;margin-top:14px}
-#book{position:relative;perspective:2200px;overflow:hidden}
-.leaf{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;background:var(--paper);padding:clamp(28px,5vw,56px) var(--r) 64px var(--l);transform-origin:50% 0;backface-visibility:hidden}
-.in{max-width:1080px;margin:auto}
-@keyframes up{to{transform:rotateX(100deg)}}@keyframes down{from{transform:rotateX(100deg)}}
-.up{animation:up .5s ease-in forwards;z-index:3}.down{animation:down .5s ease-out;z-index:3}
-@media(prefers-reduced-motion:reduce){.up,.down{animation:none}}
-/* cover */
-#cover{padding:0;background:var(--cloth);display:grid;place-items:center;overflow:hidden}
-#cover svg.q{position:absolute;inset:0;width:100%;height:100%}
-.lab{position:relative;background:#ffe07a;color:#1d2358;width:min(78vw,440px);padding:44px 26px 34px;text-align:center;box-shadow:0 3px 0 #5e070d,0 14px 26px #3c030766;outline:2px dashed #a8121c;outline-offset:-11px}
-.lab h1{font-size:clamp(46px,13vw,72px);color:#a8121c;line-height:1}
-.lab b{display:block;font:400 clamp(24px,6vw,32px)/1.2 "Yatra One",serif;margin-top:10px}
-.lab p{margin:14px auto 22px;max-width:30ch}
-.go{background:var(--cloth);color:#fff3c4;font-weight:700;padding:11px 20px;border-radius:3px;min-height:46px;display:inline-block;text-align:center;text-decoration:none}
-.lab .go{background:#1d2358}.todo{list-style:none;padding:0;margin:14px 0}.todo li{margin-top:8px}
-.lab .sh{display:block;margin:12px auto 0;min-height:44px;padding:0 14px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
-.note{background:var(--fold);padding:14px 16px;border-radius:3px;white-space:pre-line;overflow-wrap:anywhere;margin-top:18px}
-.go:hover{filter:brightness(1.15)}.go:disabled{opacity:.5}
-.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--soft)}
+input,select,textarea{background:var(--card);border:1.5px solid light-dark(#a98592,#8d6472);border-radius:10px;padding:9px 14px;width:100%;min-height:50px;font-size:17px}
+input::placeholder{color:var(--soft);opacity:1}
+label{display:block;font-weight:600;margin:14px 0 4px}
+#book{position:relative;overflow:hidden;background:var(--paper)}
+.leaf{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;background:var(--paper);--pt:clamp(24px,3.6vw,44px);padding:var(--pt) var(--r) 72px var(--l);outline:0}
+.in{max-width:1240px}.in.wide{max-width:none}
+.hd{position:relative;background:var(--weave),var(--cloth);color:var(--knot);margin:calc(-1*var(--pt)) calc(-1*var(--r)) 24px calc(-1*var(--l));padding:clamp(14px,2.4vw,30px) var(--r) clamp(28px,3vw,40px) var(--l)}.hd h2{color:var(--mari)}.hd p{margin:8px 0 0}.hd::after{content:"";position:absolute;inset:auto 0 8px;height:10px;background:var(--hem)}
+.hd .th .par{color:var(--knot)}.hd .th .par button{color:var(--mari)}.hd .dd,.hd input,.hd .res{color:var(--ink)}.hd .res{background:var(--card);border-radius:12px;max-width:560px}.hd .res p{padding:4px 12px;margin:0}.hd :focus-visible{outline-color:var(--mari)}
+@keyframes in{from{opacity:0;translate:0 10px}}
+@media(prefers-reduced-motion:no-preference){.leaf>*{animation:in .32s cubic-bezier(.2,.7,.2,1) backwards}#cover>*{animation-name:none}}
+@supports not (color:light-dark(red,blue)){:root{--paper:#f8f3f5;--card:#fff;--fold:#e8dbe0;--tint:#f3e9ed;--ink:#2b0a18;--soft:#75535f;--red:#a80f37;--grn:#0b6b4f;--cloth:#930c2f;--deep:#760723;--hi:#ffdf8c}.alt,.bx,fieldset span{box-shadow:inset 0 0 0 1.5px #cfb6bf}.dd,input{border:1.5px solid #a98592}.sheet path{stroke:#c98a9c}.dots i{background:#c98a9c}.cmp .me{color:#fff}}
+/* top bar, and tabs along the bottom on phones */
+#top{position:relative;z-index:2;background:var(--weave),var(--cloth);color:var(--knot);display:flex;align-items:center;gap:4px;padding:calc(8px + env(safe-area-inset-top,0px)) calc(var(--r) - 10px) 8px calc(var(--l) - 10px)}
+#top button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border-radius:10px;font-weight:600;white-space:nowrap}#top button:hover{background:#0003}
+#home{font:400 23px/1 "Rozha One",serif!important}
+#find{margin-left:auto}
+#top :focus-visible,#tabs :focus-visible,.cloth :focus-visible,#cover .hero :focus-visible{outline-color:var(--mari)}
+#top .pg[aria-current]{color:var(--mari)}#top .pg{position:relative}#top .pg[aria-current]::after{content:"";position:absolute;inset:auto 10px 1px;height:10px;background:var(--hem)}
+#top .pg:first-of-type{margin-left:18px}
+#tabs{display:none}
+@media(max-width:1099px){
+ #top .pg{display:none}#top{padding-block:calc(4px + env(safe-area-inset-top,0px)) 4px}#home{font-size:21px!important}
+ #tabs{display:grid;grid-template-columns:repeat(5,1fr);position:relative;background:var(--card);border-top:1px solid var(--fold);padding:4px max(4px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px));color:var(--soft)}
+ #tabs button{display:grid;justify-items:center;align-content:center;gap:1px;min-height:54px;font-size:15px;line-height:18px;font-weight:600;border-radius:10px}
+ #tabs button svg{width:24px;height:24px}#tabs [aria-current]{color:var(--red)}
+ #tabs button::before{content:"";width:24px;height:6px;margin-bottom:1px}#tabs [aria-current]::before{background:radial-gradient(circle,var(--red) 0 2px,#0000 2.6px) 0 0/8px 6px}
+}
+/* first page */
+#cover{padding:0}
+.hero{position:relative;z-index:2;background:var(--weave),radial-gradient(circle at 70% 50%,light-dark(#ab1238,#74102c),#0000 62%),var(--cloth);color:var(--knot);padding:8px var(--r) 30px var(--l);display:grid}
+.hero::after{content:"";position:absolute;inset:auto 0 8px;height:10px;background:var(--hem)}
+.hero h1{font-size:clamp(58px,17.5vw,84px);line-height:1.02;color:var(--mari)}
+.hero p{font-size:18px;margin:10px 0 0}
+.hero label{margin-top:16px}
+.hero input{min-height:58px;border:0;border-radius:14px;font-size:19px;color:var(--ink);box-shadow:0 10px 30px #3d0314a0}
+.srch{position:relative;z-index:3}.srch .sel{color:var(--ink);min-height:58px}
+.srch .res{position:absolute;inset:calc(100% + 6px) 0 auto;margin:0;background:var(--card);color:var(--ink);border-radius:14px;box-shadow:0 18px 44px #3d0314a0;overflow:auto;max-height:min(420px,48dvh)}.srch .res p{padding:4px 16px;font-size:16px}.srch .res button{padding-inline:16px}
+.cloud{position:relative;margin:6px calc(-1*var(--r)) 0 calc(-1*var(--l))}
+.cloud canvas{width:min(100vw,560px);aspect-ratio:1;cursor:grab;display:block;margin:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}.cloud canvas.drag{cursor:grabbing}
+.cap{min-height:58px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 14px;text-align:center;padding:0 18px;color:#ffe3d6;font-size:16px}.cap b{color:var(--mari);font-size:19px}
+.cap .go{min-height:44px;padding-block:7px}
+@media(max-width:859px){.hero h1{font-size:clamp(48px,14.4vw,84px)}.hero p{font-size:17px;margin-top:6px}.hero label{margin-top:10px}.cloud canvas{width:min(100vw,max(280px,47dvh))}
+ .cap:has(.go){position:sticky;bottom:10px;z-index:2;background:var(--deep);border-radius:16px;margin:0 14px;padding:9px 14px;flex-wrap:nowrap;justify-content:space-between;text-align:start;line-height:1.3;box-shadow:0 8px 24px #3d0314a0}.cap:has(.go) b{display:block}.cap .go{flex:none;padding-inline:16px}}
+@media(min-width:860px){
+ .hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 3vw;align-items:center;min-height:min(calc(100dvh - 96px),820px);padding-block:0 26px;overflow-x:clip;overflow-y:visible}
+ .hero h1{font-size:clamp(84px,9.4vw,148px)}.hero p{font-size:20px}.hero .srch{max-width:460px}
+ .cloud{margin:0 calc(-.6*var(--r)) 0 0}.cloud canvas{width:min(100%,calc(100dvh - 170px),730px)}
+}
+@media(min-width:860px) and (max-width:1099px){.hero{min-height:min(calc(100dvh - 160px),760px)}.cloud canvas{width:min(100%,calc(100dvh - 236px))}}
+.do{padding:18px var(--r) 30px var(--l)}
+.do button{color:var(--ink)}.do>div:first-child button{display:grid;grid-template-columns:60px minmax(0,1fr);gap:0 18px;align-items:center;width:100%;padding:16px 0;border-bottom:1px solid var(--fold)}
+.do button svg{width:60px;height:60px;grid-row:1/3;overflow:visible}.do b{font:400 clamp(24px,2.6vw,34px)/1.1 "Rozha One",serif;align-self:end;color:var(--red)}.do button>span{color:var(--soft);align-self:start;line-height:1.35;margin-top:4px}
+@media(min-width:860px){.do{padding-top:36px}.do>div:first-child{display:grid;grid-template-columns:1fr 1fr;gap:16px}.do>div:first-child button{grid-template-columns:96px minmax(0,1fr);gap:0 28px;background:var(--card);border:1px solid var(--fold);border-radius:20px;padding:28px 30px;transition:border-color .15s,translate .15s}.do>div:first-child button:hover{border-color:var(--red);translate:0 -2px}.do button svg{width:92px;height:92px}}
+.due{display:flex;justify-content:space-between;gap:14px;width:100%;min-height:54px;align-items:center;background:var(--hi);padding:10px var(--r) 10px var(--l)}.due span{text-decoration:underline;text-underline-offset:4px}
+.less{display:flex;flex-wrap:wrap;gap:4px 34px;padding:20px 0 6px}
+.end{height:46px;background:var(--hem),var(--weave),var(--cloth);background-position:0 18px,0 0,0 0,0 0}
+.do svg path{fill:none;stroke:var(--fold);stroke-width:2.5}.do svg path.m{stroke:var(--mari)}.do svg circle{fill:var(--red);transition:r .25s}.do svg .y{fill:var(--mari)}.do svg .g{fill:var(--grn)}.do button:hover circle{r:5.4px}
+.less button{min-height:48px;font-weight:600;display:flex;align-items:center;gap:10px}.less button::before{content:"";width:9px;height:9px;border-radius:50%;border:3px solid var(--mari);box-sizing:content-box;width:4px;height:4px}.less button:hover{color:var(--red)}
+/* buttons */
+.go{background:var(--cloth);color:var(--knot);font-weight:600;padding:11px 20px;border-radius:12px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:9px;text-align:center;text-decoration:none;transition:filter .15s,scale .15s}
+.go:hover{filter:brightness(1.14)}.go:active{scale:.97}.go:disabled{opacity:.5}
+.alt{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px light-dark(#cfb6bf,#6c4252)}.alt:hover{filter:none;box-shadow:inset 0 0 0 2px var(--red)}
+.cloth .go,.hero .go{background:var(--mari);color:#2b0a18}.cloth .alt{background:none;color:var(--knot);box-shadow:inset 0 0 0 1.5px #ffffff80}
 .bar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
-/* bottom bar */
-nav{background:var(--cloth);color:#fff3c4;padding:9px var(--r) calc(9px + env(safe-area-inset-bottom,0px)) var(--l);border-top:2px dashed #ffe9a0;display:flex;gap:8px;justify-content:center;align-items:center}
-nav button{min-height:44px;padding:0 14px;font-weight:700;border-radius:3px;white-space:nowrap}nav button:hover{background:#0003}nav button:disabled{opacity:.4}
-
-nav :focus-visible,.lab :focus-visible{outline-color:#ffd84a}
+.todo{list-style:none;padding:0;margin:14px 0}.todo li{margin-top:8px}
+.note{background:var(--card);border:1px solid var(--fold);padding:16px 18px;border-radius:4px 16px 16px;white-space:pre-line;overflow-wrap:anywhere;margin-top:18px;max-width:480px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:20px}.pick .go{padding-inline:10px;line-height:1.25}.pick>:first-child,.pick>:last-child{grid-column:1/-1}
+/* actions on a tree: a row on wide screens, equal tiles on phones */
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+@media(max-width:600px){.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.acts .go{flex-direction:column;gap:2px;padding:7px 2px 5px;font-size:15px;line-height:18px;min-height:60px}
+ #xout .acts{position:sticky;bottom:-72px;margin-inline:-6px;padding:6px;background:var(--paper);border-radius:16px;z-index:2}}
+/* the person a tree is about */
+.th{display:grid;gap:0 40px;align-items:end}.th .par{color:var(--soft);margin:6px 0 0}
+.th .par button,.lnk{color:var(--red);font-weight:600;text-decoration:underline;text-underline-offset:4px;min-height:44px;margin:-10px 0 -10px 2px;padding:0 6px}
+@media(min-width:760px){.th{grid-template-columns:minmax(0,1fr) minmax(260px,340px)}}
+.th label{margin-top:10px}@media(max-width:600px){.th h2{font-size:min(31px,7.3vw)}.th .par{margin-top:3px}.acts{margin-block:12px}}
 /* two lines side by side, one row for each generation */
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;align-items:start}
-@media(max-width:600px){.pair:has(input){grid-template-columns:minmax(0,1fr)}.pair .sel{flex-direction:column;align-items:flex-start;gap:2px}}
-.cmp{display:grid;grid-template-columns:44px repeat(2,minmax(0,1fr));gap:0 8px;max-width:760px;margin-top:18px}
-.cmp>small{font-size:14px;color:var(--soft);padding-top:21px}.cmp>small.g0{padding-top:7px}
-.cmp>div{display:grid;justify-items:center;align-content:start}
+@media(max-width:600px){.pair:has(input){grid-template-columns:minmax(0,1fr)}.pair .sel{flex-direction:column;align-items:flex-start;gap:2px;height:calc(100% - 38px)}.pair{align-items:stretch}}
+.pair>:first-child{--c:var(--red)}.pair>:last-child{--c:var(--grn)}.pair .sel{background:var(--card);box-shadow:inset 0 5px 0 var(--c),inset 0 0 0 1.5px var(--fold);padding-top:14px}
+.cloth{position:relative;background:var(--weave),var(--cloth);color:var(--knot);border-radius:18px;padding:26px clamp(20px,3vw,36px) 34px;margin-top:22px}.cloth::after{content:"";position:absolute;inset:auto 14px 10px;height:10px;background:var(--hem)}
+.cloth .bar{margin-bottom:6px}.cloth p{margin-block:8px}
+.ans{font:400 clamp(27px,4.2vw,44px)/1.14 "Rozha One",serif;max-width:24ch;margin:0;text-wrap:balance}
+.said{background:var(--mari);color:#2b0a18;border-radius:20px;padding:clamp(18px,2.6vw,32px) clamp(18px,3vw,36px);margin-top:20px}.said p{margin-block:6px 0}.said .ans{margin:0}.said .go{background:#760723;color:#fff1e0}.said .alt{background:none;color:#2b0a18;box-shadow:inset 0 0 0 1.5px #2b0a1880}.said .bar{margin:16px 0 0}.said :focus-visible{outline-color:#2b0a18}
+@media(min-width:860px){.said{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}.said .bar{margin:0}}@media(max-width:600px){.said .bar{display:grid;grid-template-columns:auto auto}.said .bar .go{padding-inline:8px;white-space:nowrap}}
+.cmp{display:grid;grid-template-columns:44px repeat(2,minmax(0,1fr));gap:0 8px;max-width:760px;margin:26px auto 0}
+.cmp>small{font-size:14px;color:var(--soft);padding-top:23px}.cmp>small.g0{padding-top:9px}
+.cmp>div{display:grid;justify-items:center;align-content:start;--c:var(--red)}.cmp>.b{--c:var(--grn)}
 .cmp .both{grid-column:2/-1}
-.cmp .side::before,.cmp .both::after{content:"";width:2px;height:14px;background:var(--red)}
-.cmp .split{grid-column:2/-1;height:2px;background:var(--red);justify-self:start}
-.cmp button{position:static;white-space:normal;padding:5px 10px;max-width:100%;min-height:36px;overflow-wrap:anywhere}.cmp .bx.me{background:var(--hi);color:var(--ink)}.cmp .me small{color:var(--ink)}
+.cmp .side::before,.cmp .both::after{content:"";width:2px;height:14px;background:var(--c)}
+.cmp .split{grid-column:2/-1;height:2px;justify-self:start}
+.cmp button.bx{position:static;white-space:normal;padding:6px 12px;max-width:100%;min-height:40px;overflow-wrap:anywhere;box-shadow:inset 0 0 0 1.5px var(--c)}.cmp .bx.me{background:var(--c);color:light-dark(#fff,#19060f)}.cmp .me small{color:inherit}
+.next{max-width:760px;margin:26px auto 0;justify-content:center}
 /* dropdowns */
-.dd{background:var(--field);border:1.5px solid var(--soft);border-radius:3px;padding:9px 38px 9px 12px;width:100%;min-height:46px;font-size:17px;position:relative;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-.dd::after{content:"";position:absolute;right:15px;top:50%;width:8px;height:8px;margin-top:-7px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg}
-nav .dd{width:auto;flex:0 1 330px;background:#0003;border-color:#ffe9a088;min-height:44px;padding-block:4px;font-weight:400}
-nav>button:not(.dd){flex:none}
-#home{display:grid;place-items:center;flex:none;width:46px;padding:0}
-#menu{padding:6px 0;border-top-width:6px;overscroll-behavior:contain}
-#menu button{display:flex;justify-content:space-between;align-items:baseline;gap:14px;width:100%;min-height:46px;padding:10px 18px;white-space:nowrap}#menu button span{overflow:hidden;text-overflow:ellipsis}#menu small{font-size:15px;color:var(--soft);flex:none}
-#menu button:hover{background:var(--fold)}#menu [aria-selected=true]{background:var(--hi);font-weight:700}#menu [aria-selected=true] small{color:var(--ink);font-weight:400}#menu :focus-visible{outline-offset:-3px}
-@media(min-width:601px){#menu{position:fixed;margin:0;box-shadow:0 8px 26px #3c030755}#menu::backdrop{background:none}}
-@media(max-width:600px){#menu{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));max-height:70dvh}}
-/* tree */
-.nm{padding:4px 8px;border-radius:3px;font-weight:600;line-height:1.25;min-height:36px;overflow-wrap:anywhere}.nm:hover{background:var(--hi)}
+.dd{background:var(--card);border:1.5px solid light-dark(#a98592,#8d6472);border-radius:10px;padding:9px 40px 9px 14px;width:100%;min-height:50px;font-size:17px;position:relative;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.dd:hover{border-color:var(--red)}
+.dd::after{content:"";position:absolute;right:17px;top:50%;width:8px;height:8px;margin-top:-7px;border:solid var(--red);border-width:0 2px 2px 0;rotate:45deg}
+#menu{padding:8px;overscroll-behavior:contain}#menu::before{display:none}
+#menu button{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;min-height:48px;padding:9px 14px;white-space:nowrap;border-radius:9px}#menu button span{overflow:hidden;text-overflow:ellipsis}#menu small{font-size:15px;color:var(--soft);flex:none}
+#menu button:hover{background:var(--tint)}#menu [aria-selected=true]{background:var(--hi);font-weight:600}#menu [aria-selected=true] small{color:var(--ink);font-weight:400}#menu :focus-visible{outline-offset:-3px}
+@media(min-width:601px){#menu{position:fixed;margin:0;border-radius:14px;box-shadow:0 14px 44px #3d031440,0 0 0 1px var(--fold)}#menu::backdrop{background:none}}
+@media(max-width:600px){#menu{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));max-height:70dvh}}
+::selection{background:#ffb81c;color:#2b0a18}
+*{scrollbar-width:thin;scrollbar-color:light-dark(#c98a9c,#8a4a5e) #0000}
+input[type=search]{-webkit-appearance:none;appearance:none}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;width:34px;height:34px;margin-right:-6px;cursor:pointer;background:var(--red);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M10 10l12 12M22 10 10 22' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+#tabs button,.bx,.fd i,.res button,.dd,.do button,.x,.ltr button{transition:background .12s,scale .12s}
+#tabs button:active,.res button:active,.do button:active,.dd:active{background:var(--hi)}
+.bx:active,.x:active,.ltr button:active{scale:.95}.fd:active i{scale:.85}
+@media(hover:none){.res button:not(:active,:focus-visible):hover,#top button:hover{background:none}.bx:not(.hl):not(.top):not(:active):hover{background:var(--card)}}
+.cloud canvas.dive{-webkit-mask:radial-gradient(closest-side,#000 70%,#0000);mask:radial-gradient(closest-side,#000 70%,#0000)}
+.wait{display:block;width:min(190px,46vw);margin:clamp(34px,8vh,70px) auto 0}.wait path{fill:none;stroke:var(--fold);stroke-width:1.6}.wait circle{fill:var(--paper);stroke:light-dark(#d9bcc6,#6c4252);stroke-width:1.6}.wait .r{fill:var(--red);stroke:none}.wait .g{fill:var(--grn);stroke:none}
+#cover .hero .res :focus-visible,.hd .res :focus-visible{outline-color:var(--red)}#dt{outline:0}
+/* names */
+.nm{padding:4px 8px;border-radius:8px;font-weight:600;line-height:1.25;min-height:36px;overflow-wrap:anywhere}.nm:hover{background:var(--hi)}
 .nm small{font-weight:400;font-size:15px;color:var(--soft);margin-left:6px}
-.nm.chap{color:var(--red);font-weight:700}
 html:not(.mag) .chart{touch-action:pan-x pan-y}
 /* the chart: top to bottom on wide screens, left to right on phones */
-.wide{max-width:none}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 10px}.tools .z{min-width:46px;font-size:22px;padding:4px 0}
-.chart{overflow:auto;height:max(400px,calc(100dvh - 350px));border:1.5px solid var(--soft);border-radius:3px;cursor:grab;background:var(--paper);overscroll-behavior:contain}.chart.drag{cursor:grabbing;user-select:none}
+.stage{position:relative}
+.chart{overflow:auto;height:max(420px,calc(100dvh - 318px));border:1px solid var(--fold);border-radius:16px;cursor:grab;background:var(--card);overscroll-behavior:contain}.chart.drag{cursor:grabbing;user-select:none}
+.zooms{position:absolute;inset:auto 12px 12px;display:flex;justify-content:flex-end;gap:8px;pointer-events:none;z-index:3}
+.zooms>*{pointer-events:auto}.zooms>[data-fold]{margin-right:auto}
+.zooms .go{min-height:46px;padding:6px 14px;box-shadow:0 0 0 1px var(--fold),0 4px 14px #3d031426;font-size:16px}.zooms .z{font-size:24px;line-height:1;width:46px;padding:0}
 .zoom{position:relative;overflow:clip;min-width:100%}.sheet{position:absolute;left:0;top:0;transform-origin:0 0}
-.band{position:absolute;left:var(--f,0);height:var(--rh);border-top:1px solid var(--fold)}.band:nth-child(even){background:color-mix(in srgb,var(--fold) 38%,#0000)}
-.sheet svg{position:absolute;left:0;top:0;pointer-events:none}.sheet path{fill:none;stroke:var(--red);stroke-width:1.6}
-.bx{position:absolute;background:var(--field);box-shadow:inset 0 0 0 1.5px var(--red);border-radius:3px;text-align:center;font-weight:600;font-size:16px;line-height:20px;padding:5px 0;white-space:nowrap}.bx:hover,.bx.hl{background:var(--hi)}
-.bx small{display:block;font-weight:400;font-size:14px;line-height:17px;color:var(--soft)}.bx.hl small{color:var(--ink)}
-.bx.top{background:var(--cloth);color:#fff3c4}.bx.chap{color:var(--red)}
-.fd{position:absolute;width:24px;height:24px;margin:-2px 0 0 -12px;display:grid;place-items:center;z-index:1}.fd i{width:16px;height:16px;border-radius:50%;background:var(--red);color:var(--paper);font:700 14px/15px system-ui;text-align:center}
-.gl{position:sticky;left:0;width:0;height:0;z-index:2}.gl span{position:absolute;left:var(--f,0);white-space:nowrap;font-size:14px;line-height:1;padding:5px 8px;background:var(--fold);border-radius:0 3px 3px 0}
-.chart.side{height:max(360px,calc(100dvh - 170px));overscroll-behavior:contain auto}
-@media(max-width:600px){.tools{gap:8px}.tools .go{padding:6px 11px;font-size:16px;min-height:44px}}
+.band{position:absolute;left:var(--f,0);height:var(--rh)}.band:nth-child(even){background:var(--tint)}
+.sheet svg{position:absolute;left:0;top:0;pointer-events:none}.sheet path{fill:none;stroke:light-dark(#c98a9c,#8a4a5e);stroke-width:1.7}.sheet path.me{stroke:var(--mari);stroke-width:4}
+.bx{position:absolute;background:var(--card);box-shadow:inset 0 0 0 1.5px light-dark(#c98a9c,#8a4a5e);border-radius:9px;text-align:center;font-weight:600;font-size:16px;line-height:20px;padding:5px 0;white-space:nowrap}.bx:hover{background:var(--hi)}.bx.up{box-shadow:inset 0 0 0 2px var(--mari)}
+.bx small{display:block;font-weight:400;font-size:14px;line-height:17px;color:var(--soft);margin:0}
+.bx.chap{background:#ffcf66;color:#2b0a18;box-shadow:none}.bx.top{background:var(--cloth);color:var(--knot);box-shadow:none}.bx.hl{background:var(--mari);color:#2b0a18;box-shadow:0 0 0 4px color-mix(in srgb,var(--mari) 34%,#0000)}.bx.hl small{color:#2b0a18}
+.fd{position:absolute;width:24px;height:24px;margin:-2px 0 0 -12px;display:grid;place-items:center;z-index:1}.fd i{width:17px;height:17px;border-radius:50%;background:var(--red);color:var(--card);font:700 14px/16px system-ui;text-align:center}
+.fd[aria-expanded=true] i{background:var(--card);color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
+.gl{position:sticky;left:0;width:0;height:0;z-index:2}.gl span{position:absolute;left:var(--f,0);white-space:nowrap;font-size:14px;line-height:1;padding:6px 9px;color:var(--soft);background:var(--paper);border-radius:0 8px 8px 0}
+.side .bx{padding:10px 0}.zooms .go{white-space:nowrap}
+@media(max-width:759px){#pg .in:has(>.tools){display:flex;flex-direction:column;align-items:stretch}#pg .in>.tools{order:2}}
+.chart.side{overscroll-behavior:contain auto}
 .side .zoom{min-height:100%}
-.side .band{top:0;left:auto;border-top:0;border-left:1px solid var(--fold)}
-.side .gl{position:sticky;left:auto;top:0;width:auto}.side .gl span{border-radius:0 0 3px 0}
-.side .fd{width:34px;height:40px;margin:-20px 0 0 -9px}.side .fd i{width:20px;height:20px;font-size:16px;line-height:19px}
-.line{display:flex;flex-wrap:wrap;gap:0 6px;color:var(--soft);margin-top:10px}.line button{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--soft);min-height:32px}
+.side .band{top:0;left:auto}
+.side .gl{position:sticky;left:auto;top:0;width:auto}.side .gl span{border-radius:0 0 8px 0}
+.side .fd{width:40px;height:44px;margin:-22px 0 0 -4px}.side .fd i{width:22px;height:22px;font-size:17px;line-height:21px}
+@media(max-height:500px){.chart,.chart.side{height:calc(100dvh - 135px)!important;min-height:220px}}
 .two{display:grid;gap:0 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
-.res{margin-top:4px}.res button{display:block;width:100%;padding:8px 10px;border-bottom:1px solid var(--fold);min-height:46px;line-height:1.3}.res button:hover{background:var(--hi)}.res small{display:block;font-size:15px;color:var(--soft)}
-.sel{background:var(--hi);padding:9px 12px;border-radius:3px;display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:6px}.sel button{text-decoration:underline;min-height:32px;flex:none}
-ol.des{list-style:none;padding:0;margin:24px 0;border-left:4px solid var(--red);margin-left:8px}
-ol.des li{display:flex;gap:12px;align-items:baseline;position:relative;padding-left:22px}
-ol.des li::before{content:"";position:absolute;left:-9px;top:15px;width:14px;height:14px;border-radius:50%;background:var(--red)}
-ol.des small{color:var(--soft);font-size:15px;flex:none;width:7.2em}
-.ans{font:400 clamp(24px,4vw,34px)/1.25 "Yatra One",serif;color:var(--red);max-width:26ch;margin:26px 0 6px}
-.bars div{display:grid;grid-template-columns:7.6em minmax(0,1fr);gap:10px;align-items:center;min-height:32px}
-.bars i{font-style:normal;display:flex;align-items:center;gap:8px}.bars i::before{content:"";height:17px;width:calc(var(--p)*.82);background:var(--c,var(--ink));flex:none}.bars .m{--c:var(--red);font-weight:700}
-details{border-bottom:1px solid var(--fold)}summary{padding:10px 0;cursor:pointer;min-height:46px}summary span{color:var(--soft);font-size:15px;margin-left:6px}
-.ltr{display:flex;flex-wrap:wrap;gap:4px;margin:16px 0}.ltr button{min-width:44px;height:44px;text-align:center;font-weight:700;border-radius:3px}.ltr button:hover,.ltr [aria-pressed=true]{background:var(--red);color:var(--paper)}
+/* people in a list */
+.res{margin-top:4px}.res button{display:block;width:100%;padding:9px 10px;border-bottom:1px solid var(--fold);min-height:50px;line-height:1.3;font-weight:600}.res button:hover,.res button:focus-visible{background:var(--hi)}.res button:focus-visible{outline-offset:-3px}.res small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
+.sel{background:var(--hi);padding:10px 14px;border-radius:10px;display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:6px}.sel button{text-decoration:underline;text-underline-offset:4px;min-height:44px;margin:-6px -8px;padding:0 8px;flex:none;font-weight:600}
+ol.des{list-style:none;padding:0;margin:0}#lout>.cloth{margin:4px 0 0;padding-bottom:40px}
+ol.des li{display:grid;grid-template-columns:22px 2.8em minmax(0,1fr);gap:0 10px;align-items:center;min-height:46px;position:relative;font-size:20px}
+ol.des li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--knot);justify-self:center;z-index:1}
+ol.des li:not(:last-child)::after{content:"";position:absolute;left:9.5px;top:50%;width:3px;height:100%;background:var(--mari)}
+ol.des li:last-child::before{width:20px;height:20px;background:var(--mari);box-shadow:0 0 0 5px color-mix(in srgb,var(--mari) 34%,#0000)}
+ol.des li:is(:first-child,:last-child) .nm{font:400 32px/1.15 "Rozha One",serif;color:var(--mari)}ol.des li .nm small{font-family:Mukta,sans-serif;color:var(--knot)}ol.des li .nm:hover{background:#0003}
+ol.des li>small{color:#ffd9cb;font-size:16px}
+.towns{columns:2 360px;column-gap:56px}.towns details{scroll-margin-top:12px;break-inside:avoid}
+/* one dot for each name */
+.dots{margin-top:14px}.dots>div{display:grid;grid-template-columns:3em minmax(0,1fr) 3em;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--fold)}.dots span{color:var(--soft)}.dots b{text-align:end;font-weight:600}
+.dots p{margin:0;max-width:none;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s);width:calc(var(--n)*(var(--d) + var(--s)));max-width:100%;margin:auto;--n:50;--d:3.4px;--s:1.5px}@media(min-width:1000px){.dots p{--n:125;--d:5.5px;--s:3px}}.dots i{width:var(--d);aspect-ratio:1;border-radius:50%;background:light-dark(#c98a9c,#a35d73)}.dots .m i{background:var(--red)}.dots .m :is(span,b){color:var(--red);font-weight:600}
+.bars{margin-top:12px}.bars div{display:grid;grid-template-columns:7.6em minmax(0,1fr);gap:10px;align-items:center;min-height:34px}
+.bars i{font-style:normal;display:flex;align-items:center;gap:8px}.bars i::before{content:"";height:12px;width:calc(var(--p)*.82);border-radius:0 6px 6px 0;background:var(--c,light-dark(#c98a9c,#a35d73));flex:none}.bars .m{--c:var(--red);font-weight:600}
+details{border-bottom:1px solid var(--fold)}summary{list-style:none;padding:11px 34px 11px 0;cursor:pointer;min-height:50px;position:relative}summary::-webkit-details-marker{display:none}summary::after{content:"";position:absolute;right:10px;top:19px;width:8px;height:8px;border:solid var(--red);border-width:0 2px 2px 0;rotate:45deg}details[open] summary::after{rotate:225deg;top:24px}
+summary b{font-weight:600;font-size:18px}summary span{color:var(--soft);font-size:15px;margin-left:8px}
+.ltr{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:4px 0;margin:6px -12px 18px}@media(min-width:1200px){.ltr{grid-template-columns:repeat(24,minmax(0,1fr))}}.ltr button{width:46px;height:46px;text-align:center;font:400 21px/1 "Rozha One",serif;border-radius:50%}.ltr button:hover{background:var(--hi)}.ltr button[aria-pressed=true]{background:var(--cloth);color:var(--mari)}
 .idx{columns:300px;column-gap:40px}.idx .res{break-inside:avoid}
-fieldset{border:0;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}fieldset label{margin:0;font-weight:600}fieldset input{position:absolute;opacity:0;width:1px;min-height:0;height:1px}fieldset span{display:block;padding:10px 16px;box-shadow:inset 0 0 0 1.5px var(--soft);border-radius:3px;cursor:pointer}fieldset :checked+span{background:var(--ink);color:var(--paper)}fieldset :focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
-.ck{display:flex;gap:10px;align-items:center;font-weight:400;min-height:44px}.ck input{width:22px;min-height:22px;accent-color:var(--red)}
-.ex{display:grid;gap:12px 40px}@media(min-width:860px){.ex{grid-template-columns:330px minmax(0,1fr)}}
-.pic{overflow:auto;max-height:66vh;border:1.5px solid var(--soft);background:#fff3c4;margin-top:18px}.pic canvas{display:block}
-.msg{font-weight:600;min-height:1.5em;color:var(--red)}
-dialog{border:0;background:var(--paper);color:var(--ink);width:min(560px,100vw);max-width:none;max-height:88dvh;padding:22px 22px calc(26px + env(safe-area-inset-bottom,0px));overflow-y:auto;border-top:10px solid var(--cloth)}
-dialog::backdrop{background:#1a0304aa}
-@media(max-width:600px){dialog{margin:auto 0 0;width:100vw}nav{gap:3px;padding-inline:8px}nav button{padding:0 8px}nav #home{width:40px}nav .dd{flex:1 1 0;padding:4px 28px 4px 10px;font-size:16px}nav .dd::after{right:11px}}
-.x{float:right;min-width:44px;height:44px;text-align:center;font-size:26px;line-height:1}
-dl{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:8px 10px;margin:14px 0}dt{color:var(--soft)}dd{margin:0}dd button{text-decoration:underline;text-underline-offset:4px;margin-right:12px;min-height:30px}
+fieldset{border:0;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}fieldset legend{font-weight:600;padding:0 0 6px}fieldset label{margin:0;font-weight:600}fieldset input{position:absolute;opacity:0;width:1px;min-height:0;height:1px}fieldset span{display:block;padding:11px 17px;background:var(--card);box-shadow:inset 0 0 0 1.5px light-dark(#cfb6bf,#6c4252);border-radius:12px;cursor:pointer}fieldset span:hover{box-shadow:inset 0 0 0 2px var(--red)}fieldset :checked+span{background:var(--cloth);color:var(--knot);box-shadow:none}fieldset :focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:600px){fieldset span{padding-inline:13px}}
+.ck{display:flex;gap:12px;align-items:center;font-weight:400;min-height:48px}.ck input{width:24px;min-height:24px;accent-color:var(--red);flex:none}
+.ex{display:grid;gap:12px 48px}@media(min-width:860px){.ex{grid-template-columns:340px minmax(0,1fr)}}
+.pic{overflow:auto;max-height:62dvh;border:1px solid var(--fold);border-radius:16px;background:var(--tint);padding:12px;margin-top:18px;overscroll-behavior:contain auto}.pic canvas{display:block;margin:auto;border-radius:4px;box-shadow:0 2px 14px #3d031426}@media(min-width:860px){.pic{max-height:calc(100dvh - 290px);min-height:320px;margin-top:0}}
+.msg{font-weight:600;color:var(--red)}.msg:empty{display:none}
+#toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:9;background:#2b0a18;color:#fff;font-weight:600;padding:12px 20px;border-radius:14px;box-shadow:0 10px 34px #3d031466;width:max-content;max-width:calc(100vw - 32px);opacity:0;transform:translateY(14px);transition:.22s;pointer-events:none;border:1px solid #ffffff2e}#toast.on{opacity:1;transform:none}
+dialog{border:0;background:var(--paper);color:var(--ink);width:min(580px,100vw);max-width:none;max-height:88dvh;padding:34px 24px calc(24px + env(safe-area-inset-bottom,0px));overflow-y:auto;border-radius:20px}
+#dlg::before{content:"";position:absolute;inset:0 0 auto;height:14px;background:radial-gradient(circle at 6px 7px,var(--mari) 0 2px,#0000 2.6px) 0 0/12px 14px repeat-x,var(--cloth)}
+dialog::backdrop{background:#26030dad}
+@media(max-width:600px){dialog{margin:auto 0 0;width:100vw;border-radius:20px 20px 0 0}}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:in .24s cubic-bezier(.2,.7,.2,1)}}
+.x{float:right;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;margin:-8px -10px 0 0}.x:hover{background:var(--tint)}
+dl{display:grid;grid-template-columns:5em minmax(0,1fr);gap:10px 10px;margin:16px 0}dt{color:var(--soft);padding-top:5px}dd{margin:0;display:flex;flex-wrap:wrap;gap:6px;padding-top:5px}dd:has(button){padding:0}dd button{background:var(--card);box-shadow:inset 0 0 0 1px var(--fold);border-radius:9px;padding:4px 12px;min-height:38px;font-weight:600}dd button:hover{background:var(--hi)}
 </style>
 
 </head>
 <body>
+<header id="top"></header>
 <main id="book"></main>
-<nav id="nav" hidden aria-label="Book pages">
-<button id="home" data-go="contents" aria-label="Home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6"/></svg></button><button id="prev">Back</button><select id="jump" aria-label="Go to page"></select><button id="find">Find</button>
-</nav>
-<dialog id="dlg" aria-label="Details"></dialog>
+<nav id="tabs" aria-label="Main pages"></nav>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
 <dialog id="menu" aria-label="Choose"></dialog>
-
+<div id="toast" role="status"></div>
 <script>{
 /* the address people should receive: the public artifact, or wherever this file is hosted */
 const SITE=window.claude?.use?'https://claude.ai/artifact/VVvof3EFqEMbfQrcUUrJ54':location.href.split('#')[0];
@@ -153,14 +240,19 @@ function dropdown(sel){
   const lab=sel.labels?.[0],name=lab?lab.textContent:sel.getAttribute('aria-label')||'';if(lab)lab.htmlFor=b.id;
   sel.show=()=>{const t=sel.selectedOptions[0]?.textContent||'';if(b.textContent!==t)b.textContent=t;b.setAttribute('aria-label',name+': '+t)};sel.show();
   new MutationObserver(sel.show).observe(sel,{childList:true});sel.addEventListener('change',sel.show);
-  b.onclick=ev=>{ev.stopPropagation();
-    menu.innerHTML=`<div role="listbox" aria-label="${esc(name)}">${[...sel.options].map((o,i)=>{const[a,...c]=o.textContent.split(', ');return `<button type="button" role="option" aria-selected="${i===sel.selectedIndex}" data-i="${i}"><span>${esc(a)}</span>${c.length?`<small>${esc(c.join(', '))}</small>`:''}</button>`}).join('')}</div>`;
-    menu.style.cssText='';menu.showModal();
+  b.onclick=ev=>{ev.stopPropagation();choose(b,name,[...sel.options].map(o=>o.textContent),sel.selectedIndex,i=>{if(i!==sel.selectedIndex){sel.selectedIndex=i;sel.dispatchEvent(new Event('change'))}})}}
+/* a sheet or menu is one step in the history, so the phone's Back closes it and stays on the page */
+let quiet=false;
+function sheet(d){if(d.open)return;d.showModal();if(history.state?.sheet)return;try{const q={...history.state,y:$('.leaf')?.scrollTop||0};history.replaceState(q,'');history.pushState({...q,sheet:1},'')}catch(_){}}
+[menu,$('#dlg')].forEach(d=>d.addEventListener('close',()=>{if(history.state?.sheet&&!menu.open&&!$('#dlg').open){quiet=true;history.back()}}));
+function choose(b,name,list,at,pick){
+    menu.innerHTML=`<div role="listbox" aria-label="${esc(name)}">${list.map((o,i)=>{const[a,...c]=o.split(', ');return `<button type="button" role="option" aria-selected="${i===at}" data-i="${i}"><span>${esc(a)}</span>${c.length?`<small>${esc(c.join(', '))}</small>`:''}</button>`}).join('')}</div>`;
+    menu.style.cssText='';sheet(menu);
     if(innerWidth>600){const q=b.getBoundingClientRect(),w=Math.max(q.width,260),dn=innerHeight-q.bottom-12,above=q.top-12,below=dn>=Math.min(320,above);
       menu.style.cssText=`width:${w}px;left:${Math.min(q.left,innerWidth-w-8)}px;max-height:${Math.min(460,below?dn:above)}px;${below?`top:${q.bottom+4}px;bottom:auto`:`top:auto;bottom:${innerHeight-q.top+4}px`}`}
     const c=$('[aria-selected=true]',menu)||$('button',menu);c?.scrollIntoView({block:'center'});c?.focus({preventScroll:true});
     menu.onclick=e=>{e.stopPropagation();const o=e.target.closest('[data-i]');if(!o){if(e.target===menu)menu.close();return}
-      menu.close();if(+o.dataset.i!==sel.selectedIndex){sel.selectedIndex=+o.dataset.i;sel.dispatchEvent(new Event('change'))}if(b.isConnected)b.focus({preventScroll:true})}}}
+      menu.close();b.focus({preventScroll:true});pick(+o.dataset.i);if(!b.isConnected&&b.id)document.getElementById(b.id)?.focus({preventScroll:true})}}
 menu.addEventListener('keydown',e=>{const a=$$('[data-i]',menu),n=a.indexOf(document.activeElement);let t=null;
   if(e.key==='ArrowDown')t=a[Math.min(a.length-1,n+1)];else if(e.key==='ArrowUp')t=a[Math.max(0,n-1)];else if(e.key==='Home')t=a[0];else if(e.key==='End')t=a[a.length-1];
   else if(e.key.length===1&&/\S/.test(e.key))t=[...a.slice(n+1),...a.slice(0,n+1)].find(x=>x.textContent.toLowerCase().startsWith(e.key.toLowerCase()));
@@ -168,6 +260,9 @@ menu.addEventListener('keydown',e=>{const a=$$('[data-i]',menu),n=a.indexOf(docu
 new MutationObserver(()=>$$('select').forEach(dropdown)).observe(document.body,{childList:true,subtree:true});
 
 /* ---------- pieces ---------- */
+const ICON={home:'M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6',tree:'M12 7v5M5 17v-5h14v5M9.5 4.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M2.7 19.3a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0-4.6 0M16.7 19.3a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0-4.6 0',related:'M5.5 8a3 3 0 1 0 6 0a3 3 0 1 0-6 0M2.5 20c0-4 2.3-6 6-6s6 2 6 6M15 5.3a3 3 0 0 1 0 5.4M17 14.4c2.9.6 4.5 2.5 4.5 5.6',extract:'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M12 8v8M8 12h8',more:'M4 7h16M4 12h16M4 17h16',back:'M15 5l-7 7 7 7',find:'M4 10.5a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0-13 0M15.5 15.5 21 21',pdf:'M12 4v11M7 10.5l5 5 5-5M4 20h16',share:'M12 15V4M7.5 8 12 3.5 16.5 8M5 12v8h14v-8',link:'M10 14a4 4 0 0 0 5.7 0l3.5-3.5a4 4 0 0 0-5.7-5.7L12 6.3M14 10a4 4 0 0 0-5.7 0l-3.5 3.5a4 4 0 0 0 5.7 5.7l1.5-1.5',png:'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',csv:'M4 5h16v14H4zM4 10h16M4 14.5h16M10 5v14',x:'M6 6l12 12M18 6 6 18'};
+const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
+let toastT=0;const toast=t=>{const n=$('#toast');clearTimeout(toastT);n.classList.toggle('on',!!t);if(!t)return;n.textContent=t;toastT=setTimeout(()=>n.classList.remove('on'),3600)};
 const nm=(i,x='')=>`<button class="nm ${x}" data-p="${i}">${esc(P[i].n)}${P[i].a?' <small>(A)</small>':''}${P[i].pl?`<small>${esc(plc(P[i].pl))}</small>`:''}${P[i].e?'<small>line ended</small>':''}</button>`;
 /* ---------- top-to-bottom layout, shared by the page, the image and the PDF ---------- */
 const RH=92,GAP=14,wideScreen=matchMedia('(min-width:760px)');
@@ -191,9 +286,12 @@ function layoutSide(root,kids,size){
     cur=Math.max(cur,n.y+n.h+10)};go(root);
   const col=[0];wide.forEach((w,j)=>col.push(col[j]+w+44));nodes.forEach(n=>n.x=col[n.g-g0]+n.w/2);
   return{at,nodes,col,W:col[col.length-1],H:cur,g0,g1}}
+/* on screen: one rounded elbow for each child. own: only the line down to that person */
+function elbows(T,side,X,Y,own){const o=[];T.nodes.forEach(n=>n.k.forEach(id=>{if(own&&!own.has(id))return;const c=T.at[id];
+  if(side){const a=n.y+n.h/2+Y,b=c.y+c.h/2+Y,m=T.col[n.g-T.g0+1]-14+X,r=Math.min(9,Math.abs(b-a)/2),d=Math.sign(b-a);o.push(`M${n.x+n.w/2+X} ${a}H${m-r}Q${m} ${a} ${m} ${a+d*r}V${b-d*r}Q${m} ${b} ${m+r} ${b}H${c.x-c.w/2+X}`)}
+  else{const a=n.x+X,b=c.x+X,m=c.y-13+Y,r=Math.min(9,Math.abs(b-a)/2),d=Math.sign(b-a);o.push(`M${a} ${n.y+n.h+Y}V${m-r}Q${a} ${m} ${a+d*r} ${m}H${b-d*r}Q${b} ${m} ${b} ${m+r}V${c.y+Y}`)}}));return o.join('')}
 /* connecting lines as [x1,y1,x2,y2] */
 function wires(T){const o=[];T.nodes.forEach(n=>{if(!n.k.length)return;const k=n.k.map(c=>T.at[c]),m=k[0].y-9;o.push([n.x,n.y+n.h,n.x,m]);if(k.length>1)o.push([k[0].x,m,k[k.length-1].x,m]);k.forEach(c=>o.push([c.x,m,c.x,c.y]))});return o}
-function wiresSide(T){const o=[];T.nodes.forEach(n=>{if(!n.k.length)return;const k=n.k.map(c=>T.at[c]),a=n.y+n.h/2,y=c=>c.y+c.h/2,m=T.col[n.g-T.g0+1]-12;o.push([n.x+n.w/2,a,m,a]);if(k.length>1)o.push([m,y(k[0]),m,y(k[k.length-1])]);k.forEach(c=>o.push([m,y(c),c.x-c.w/2,y(c)]))});return o}
 const pen=document.createElement('canvas').getContext('2d');
 const FB='600 16px Mukta,"Noto Sans Devanagari",sans-serif',FS='400 14px Mukta,"Noto Sans Devanagari",sans-serif';
 const inkW=(t,small)=>{pen.font=small?FS:FB;return pen.measureText(t).width};
@@ -211,23 +309,28 @@ function pinch(n,start,move){
   n.addEventListener('gesturestart',e=>{if(!mag())e.preventDefault()})}
 /* the live chart: drag to move, buttons or Ctrl and wheel to zoom */
 function chart(box,root,stop,side,who){
-  const shut=new Set();let z=1,T,hl=-1;
+  const shut=new Set(),mine=who!=null&&who!==root?new Set(up(who)):null;let z=1,T,hl=-1,low=.12,za=0;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const kids=i=>(stop&&stop.has(i))||shut.has(i)?[]:P[i].k,PX=side?10:70,PT=side?40:30;
   /* on a phone, start with the line to the chosen person and their own family open */
-  if(side&&who!=null){const open=new Set([...up(who),...(P[who].c<=40?under(who):[])]);under(root).forEach(i=>P[i].k.length&&!open.has(i)&&shut.add(i))}
+  if(who!=null&&(side||P[root].c>60)){const gp=up(who)[2]??up(who)[1],near=side&&gp!=null&&P[gp].c<=40&&up(who).indexOf(root)>=up(who).indexOf(gp)?under(gp):[];const open=new Set([...up(who),...near,...(P[who].c<=40?under(who):side?[]:P[who].k.filter(k=>P[who].k.length<4))]);under(root).forEach(i=>P[i].k.length&&!open.has(i)&&shut.add(i))}
   box.innerHTML=`<div class="chart${side?' side':''}" tabindex="0" role="region" aria-label="Family chart, ${side?'left to right':'top to bottom'}"><div class="zoom"><div class="sheet"></div></div></div>`;
   const v=$('.chart',box),o=$('.zoom',box),s=$('.sheet',box);
   const size=()=>{const w=T.W+PX+30,h=T.H+PT;o.style.width=w*z+'px';o.style.height=h*z+'px';const f=Math.max(0,(v.clientWidth-w*z)/2);s.style.transform=`translateX(${f}px) scale(${z})`;s.style.setProperty('--f',-f/z+'px')};
-  const draw=()=>{T=(side?layoutSide:layout)(root,kids,sizer(inkW,30,17));const w=T.W+PX+30,h=T.H+PT;s.style.width=w+'px';s.style.height=h+'px';s.style.setProperty('--rh',RH+'px');
+  const draw=()=>{T=(side?layoutSide:layout)(root,kids,sizer(inkW,side?40:30,17));const w=T.W+PX+30,h=T.H+PT;if(side)v.style.height=Math.round(Math.min(innerHeight*.7,Math.max(270,h+76)))+'px';s.style.width=w+'px';s.style.height=h+'px';s.style.setProperty('--rh',RH+'px');
     s.innerHTML=Array.from({length:T.g1-T.g0+1},(_,j)=>side?`<div class="band" style="left:${j?PX+T.col[j]-22:0}px;width:${T.col[j+1]-T.col[j]+(j?0:PX-22)}px;height:${Math.max(h+4000,8000)}px"></div>`:`<div class="band" style="top:${PT-14+j*RH}px;width:${Math.max(w+4000,8000)}px"></div>`).join('')
-     +`<svg width="${w}" height="${h}" aria-hidden="true"><path d="${(side?wiresSide:wires)(T).map(l=>`M${l[0]+PX} ${l[1]+PT}L${l[2]+PX} ${l[3]+PT}`).join('')}"/></svg>`
+     +`<svg width="${w}" height="${h}" aria-hidden="true"><path d="${elbows(T,side,PX,PT)}"/>${mine?`<path class="me" d="${elbows(T,side,PX,PT,mine)}"/>`:''}</svg>`
      +`<div class="gl" aria-hidden="true">${Array.from({length:T.g1-T.g0+1},(_,j)=>`<span style="${side?`left:${j?PX+T.col[j]-21:0}px`:`top:${PT-13+j*RH}px`}">${ord(T.g0+j)}</span>`).join('')}</div>`
-     +T.nodes.map(n=>{const q=P[n.i],c=stop&&stop.has(n.i),st=`left:${n.x+PX-n.w/2}px;top:${n.y+PT}px;width:${n.w}px;height:${n.h}px`,cl=(n.i===root?' top':'')+(c?' chap':'')+(n.i===hl?' hl':'');
+     +T.nodes.map(n=>{const q=P[n.i],c=stop&&stop.has(n.i),st=`left:${n.x+PX-n.w/2}px;top:${n.y+PT}px;width:${n.w}px;height:${n.h}px`,cl=(n.i===root?' top':'')+(c?' chap':'')+(n.i===hl?' hl':mine?.has(n.i)?' up':'');
        return `<button class="bx nm${cl}" style="${st}" ${c?`data-br="${n.i}"`:`data-p="${n.i}"`}>${esc(label(n.i))}${under2(n.i).map(t=>`<small>${esc(t)}</small>`).join('')}</button>`
         +(q.k.length&&!c&&n.i!==root?`<button class="fd" data-t="${n.i}" aria-expanded="${!shut.has(n.i)}" aria-label="Show or hide the family of ${esc(q.n)}" style="left:${n.x+PX+(side?n.w/2:0)}px;top:${n.y+PT+(side?n.h/2:n.h)}px"><i>${shut.has(n.i)?'+':'−'}</i></button>`:'')}).join('');size()};
-  const see=(i,top)=>{const n=T.at[i];if(!n)return;if(side){v.scrollLeft=top?0:(n.x+PX-n.w/2)*z-v.clientWidth*.3;v.scrollTop=(n.y+PT+n.h/2)*z-v.clientHeight/2;return}v.scrollLeft=(n.x+PX)*z-v.clientWidth/2;v.scrollTop=top?0:(n.y+PT+n.h/2)*z-v.clientHeight/2};
-  const zoom=(n,cx=v.clientWidth/2,cy=v.clientHeight/2)=>{n=Math.min(2,Math.max(.12,n));const a=(v.scrollLeft+cx)/z,b=(v.scrollTop+cy)/z;z=n;size();v.scrollLeft=a*z-cx;v.scrollTop=b*z-cy};
-  draw();see(root,1);
+  const see=(i,top)=>{const n=T.at[i];if(!n)return;if(side){const j=n.g-T.g0,a=j>0?(j>1?PX+T.col[j-1]-22:0):0;v.scrollLeft=top?0:Math.max(a*z,(n.x+n.w/2+PX+24)*z-v.clientWidth);v.scrollTop=(n.y+PT+n.h/2)*z-v.clientHeight/2;return}v.scrollLeft=(n.x+PX)*z-v.clientWidth/2;v.scrollTop=top?0:(n.y+PT+n.h/2)*z-v.clientHeight/2};
+  const zoom=(n,cx=v.clientWidth/2,cy=v.clientHeight/2)=>{n=Math.min(2,Math.max(low,n));const a=(v.scrollLeft+cx)/z,b=(v.scrollTop+cy)/z;z=n;size();v.scrollLeft=a*z-cx;v.scrollTop=b*z-cy};
+  const glide=m=>{cancelAnimationFrame(za);if(still)return zoom(z*m);const a=z,t0=performance.now(),go=t=>{const k=Math.min(1,Math.max(0,(t-t0)/180));zoom(a*m**k);if(k<1)za=requestAnimationFrame(go)};za=requestAnimationFrame(go)};
+  /* after folding, everyone slides from where they were */
+  const slide=(was,from)=>{const q=[...s.querySelectorAll('.bx')];if(still||q.length>250||!s.animate)return;const o={duration:260,easing:'cubic-bezier(.2,.7,.2,1)'},f=was[from];
+    q.forEach(b=>{const i=b.dataset.p??b.dataset.br,n=T.at[i],w=was[i],p=w||f;if(!p)return;const x=p.x-n.x+T.at[from].x-f.x,y=p.y-n.y+T.at[from].y-f.y;if(w&&!x&&!y)return;b.animate([{transform:`translate(${x}px,${y}px)`,opacity:w?1:0},{transform:'none',opacity:1}],o)});
+    [$('svg',s),...s.querySelectorAll('.fd')].forEach(n=>n.animate([{opacity:0},{opacity:0,offset:.35},{opacity:1}],o))};
+  draw();if(side&&who!=null){z=Math.min(1,Math.max(.82,v.clientWidth/(T.W+PX+30)));size()}see(root,1);
   v.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const q=v.getBoundingClientRect();zoom(z*Math.exp(-e.deltaY/300),e.clientX-q.left,e.clientY-q.top)},{passive:false});
   let z0,px,py;const off=(x,y)=>{const q=v.getBoundingClientRect();return[x-q.left,y-q.top]};
   pinch(v,(x,y)=>{z0=z;[px,py]=off(x,y)},(m,x,y)=>{[x,y]=off(x,y);v.scrollLeft+=px-x;v.scrollTop+=py-y;px=x;py=y;zoom(z0*m,x,y)});
@@ -236,37 +339,53 @@ function chart(box,root,stop,side,who){
   v.addEventListener('pointermove',e=>{if(!d)return;if(!(e.buttons&1)){d=null;v.classList.remove('drag');return}const x=e.clientX-d[0],y=e.clientY-d[1];if(!moved&&Math.hypot(x,y)<5)return;if(!moved){moved=true;v.setPointerCapture(e.pointerId);v.classList.add('drag')}v.scrollLeft=d[2]-x;v.scrollTop=d[3]-y});
   const end=()=>{d=null;v.classList.remove('drag')};v.addEventListener('pointerup',end);v.addEventListener('pointercancel',end);
   v.addEventListener('click',e=>{if(moved){moved=false;e.stopPropagation();e.preventDefault();return}
-    const b=e.target.closest('[data-t]');if(!b)return;e.stopPropagation();const i=+b.dataset.t,n=T.at[i],x=n.x*z-v.scrollLeft,y=n.y*z-v.scrollTop;shut.has(i)?shut.delete(i):shut.add(i);draw();v.scrollLeft=T.at[i].x*z-x;if(side){const m=T.at[i];v.scrollTop=m.y*z-y;const r=m.k.length&&(Math.max(...m.k.map(c=>T.at[c].x+T.at[c].w/2))+PX+30)*z-v.scrollLeft-v.clientWidth;if(r>0)v.scrollLeft+=Math.min(r,(m.x-m.w/2+PX)*z-v.scrollLeft-8)}$(`[data-t="${i}"]`,s)?.focus({preventScroll:true})},true);
-  return{in:()=>zoom(z*1.25),out:()=>zoom(z/1.25),fit:()=>{zoom(Math.min(1,(v.clientWidth-4)/(T.W+PX+30),(v.clientHeight-4)/(T.H+PT)));see(root,1)},
+    const b=e.target.closest('[data-t]');if(!b)return;e.stopPropagation();const i=+b.dataset.t,n=T.at[i],x=n.x*z-v.scrollLeft,y=n.y*z-v.scrollTop;const was=T.at;shut.has(i)?shut.delete(i):shut.add(i);draw();slide(was,i);v.scrollLeft=T.at[i].x*z-x;if(side){const m=T.at[i];v.scrollTop=m.y*z-y;const r=m.k.length&&(Math.max(...m.k.map(c=>T.at[c].x+T.at[c].w/2))+PX+30)*z-v.scrollLeft-v.clientWidth;if(r>0)v.scrollLeft+=Math.min(r,(m.x-m.w/2+PX)*z-v.scrollLeft-8)}$(`[data-t="${i}"]`,s)?.focus({preventScroll:true})},true);
+  return{in:()=>glide(1.25),out:()=>glide(.8),fit:()=>{cancelAnimationFrame(za);const f=Math.min(1,(v.clientWidth-4)/(T.W+PX+30),(v.clientHeight-4)/(T.H+PT));low=Math.min(.12,f);zoom(f);see(root,1)},
     fold:c=>{shut.clear();if(c)P[root].k.forEach(k=>under(k).forEach(i=>P[i].k.length&&shut.add(i)));if(side)z=1;draw();see(root,1)},
     show:i=>{hl=i;draw();see(i);$(`[data-p="${i}"]`,s)?.focus({preventScroll:true})},again:()=>{draw();hl>=0?see(hl):see(root,1)}}}
 /* top to bottom on wide screens, left to right on phones */
 function family(e,root,stop,who){
   const box=$('.fam',e),f=$('[data-fold]',e);
-  const put=()=>{const w=wideScreen.matches;$('.in',e).classList.toggle('wide',w);if(f){f.hidden=w;f.textContent='Open all branches'}
+  const put=()=>{const w=wideScreen.matches;$('.in',e).classList.toggle('wide',w);if(f){f.hidden=w&&!(who!=null&&P[root].c>60);f.textContent='Open all'}
     e.chart=chart(box,root,stop,!w,who);if(who!=null)e.chart.show(who);
     if(document.fonts&&!document.fonts.check(FB))Promise.all([document.fonts.load(FB),document.fonts.load(FS)]).then(()=>e.isConnected&&e.chart?.again()).catch(()=>{})};
   put();e.redo=put}
 wideScreen.addEventListener('change',()=>el?.redo?.());
-const tools=(x,pdf)=>`<div class="tools"><button class="go alt z" data-z="out" aria-label="Zoom out">−</button><button class="go alt z" data-z="in" aria-label="Zoom in">+</button><button class="go alt" data-z="fit">See all</button>${x}<button class="go" data-pdf="${pdf}">Download PDF</button></div><p class="msg" role="status" hidden></p>`;
+const act=(k,t,a,alt=' alt')=>`<button class="go${alt}" ${a}>${ic(k)}${t}</button>`;
+const stage=fold=>`<div class="stage"><div class="fam"></div><div class="zooms">${fold?'<button class="go alt" data-fold>Open all</button>':''}<button class="go alt z" data-z="out" aria-label="Zoom out">−</button><button class="go alt z" data-z="in" aria-label="Zoom in">+</button><button class="go alt" data-z="fit">See all</button></div></div>`;
 const of=q=>[q.p>=0&&P[q.p],q.p>=0&&P[q.p].p>=0&&P[P[q.p].p]].filter(Boolean).map(x=>x.n);
 const sub=q=>{const f=of(q);return (f.length?'child of '+f.join(', of '):'the first ancestor')+(q.near?`; ${q.near}`:'')};
 const card=i=>`<button data-p="${i}">${esc(P[i].n)}<small>${esc(sub(P[i]))}</small></button>`;
+const city={};P.forEach(q=>{const[a,b]=cityOf(q.pl);if(a){(city[a]??={l:[],f:[]}).l.push(q.i);if(b)(city[b]??={l:[],f:[]}).f.push(q.i)}});
+const cities=Object.keys(city).sort((a,b)=>city[b].l.length-city[a].l.length||city[b].f.length-city[a].f.length||(a<b?-1:1));
+/* spellings that sound the same get the same key: Shyam and Sham, Keertan and Kirtan. Hindi letters are read as English ones first. */
+const DEV=Object.fromEntries('क k,ख kh,ग g,घ gh,ङ n,च c,छ ch,ज j,झ jh,ञ n,ट t,ठ th,ड d,ढ dh,ण n,त t,थ th,द d,ध dh,न n,प p,फ ph,ब b,भ bh,म m,य y,र r,ल l,व v,श sh,ष sh,स s,ह h,ळ l,अ a,आ a,इ i,ई i,उ u,ऊ u,ए e,ऐ ai,ओ o,औ au,ऋ ri,ा a,ि i,ी i,ु u,ू u,े e,ै ai,ो o,ौ au,ृ ri,ं n,ँ n'.split(',').map(x=>x.split(' ')));
+const latin=t=>[...t.replace(/़/g,'')].map((c,i,a)=>{const l=DEV[c];if(l==null)return c==='्'?'':c;return /[क-ह]/.test(c)&&!/[ा-ौृ्]/.test(a[i+1]||'')?l+'a':l}).join('');
+const sound=t=>t.toLowerCase().replace(/ph/g,'f').replace(/([bcdgjkpst])h/g,'$1').replace(/ee|ea/g,'i').replace(/oo|ou/g,'u').replace(/w/g,'v').replace(/z/g,'j').replace(/y(?=[^aeiou]|$)/g,'i').replace(/ya/g,'a').replace(/(.)\1+/g,'$1').replace(/(..)a$/,'$1');
+const words=t=>t.split(/[^a-z\u0900-\u097f]+/).filter(Boolean),SKIP=new Set('godani son daughter wife child of shri shree so गोदानी'.split(' '));
+const BOOK=P.map(q=>{const n=q.n.toLowerCase(),rest=(of(q).join(' ')+' '+q.near+' '+q.pl).toLowerCase();return{n,rest,kn:words(n).map(sound).join(' '),kr:words(rest).map(sound).join(' ')}});
+const far=(a,b,m)=>{if(Math.abs(a.length-b.length)>m)return m+1;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]};
+/* returns people, best first. near: they only sound or look alike. city: the words name a city, not a person */
 function search(t){
-  const w=t.toLowerCase().split(/[\s,]+/).filter(Boolean);if(!w.length)return[];
-  const hit=[];
-  for(const q of P){const n=q.n.toLowerCase(),rest=(of(q).join(' ')+' '+q.near+' '+q.pl).toLowerCase();
-    if(!n.includes(w[0])||!w.slice(1).every(x=>rest.includes(x)||n.includes(x)))continue;
-    hit.push([(n===w[0]?0:n.startsWith(w[0])?1:2)*100-q.g,q.i])}
-  return hit.sort((a,b)=>a[0]-b[0]).map(h=>h[1])}
+  t=t.trim().toLowerCase();const hindi=/[\u0900-\u097f]/.test(t);let w=words(t);const k=w.filter(x=>!SKIP.has(x));if(k.length)w=k;if(!w.length)return{people:[]};
+  const run=(w,N,K,on)=>{const hit=[];BOOK.forEach((b,i)=>{const at=w.findIndex(x=>on(b[N],x));if(at<0||!w.every((x,j)=>j===at||on(b[N],x)||on(b[K],x)))return;
+    hit.push([(b[N]===w[at]?0:b[N].startsWith(w[at])?1:2)*100+at*60-P[i].g,i])});return hit.sort((a,b)=>a[0]-b[0]).map(h=>h[1])};
+  const has=(a,x)=>a.includes(x),kw=w.map(x=>sound(latin(x)));
+  let people=hindi?[]:run(w,'n','rest',has),near=false;
+  const city=people.length?null:cities.find(c=>sound(c.toLowerCase())===kw.join('')||c.toLowerCase().startsWith(w.join(' '))&&w.join('').length>2);
+  if(!people.length&&!city){people=run(kw,'kn','kr',has);near=!hindi}
+  if(!people.length&&!city&&kw[0].length>2){people=run(kw,'kn','kr',(a,x)=>a.split(' ').some(y=>{const m=x.length>6?2:1;return far(x,y,m)<=m||y.length>x.length&&x.length>3&&far(x,y.slice(0,x.length),1)<=1}));near=true}
+  return{people,near,city}}
 /* a name picker: calls cb(id) */
 function picker(box,id,label,cb,cur){
   const show=i=>{
     if(i==null){box.innerHTML=`<label for="${id}">${label}</label><input id="${id}" type="search" autocomplete="off" placeholder="Name, then father or city"><div class="res" aria-live="polite"></div>`;
       const inp=$('input',box),res=$('.res',box);
-      inp.oninput=()=>{const h=search(inp.value);res.innerHTML=h.slice(0,8).map(k=>card(k).replace('data-p','data-k')).join('')+(h.length>8?`<p>${h.length-8} more. Add the father's name or city.</p>`:inp.value.trim()&&!h.length?'<p>No such name. Try another spelling, such as Shyam or Sham.</p>':'')};
-      res.onclick=e=>{const b=e.target.closest('[data-k]');if(b){show(+b.dataset.k);cb(+b.dataset.k)}}}
-    else{box.innerHTML=`<label>${label}</label><div class="sel"><span><b>${esc(P[i].n)}</b>, ${esc(sub(P[i]))}</span><button>Change</button></div>`;$('button',box).onclick=()=>{show(null);$('input',box).focus()}}};
+      inp.oninput=()=>{const{people:h,near,city}=search(inp.value),typed=inp.value.trim();res.innerHTML=(near&&h.length?'<p>Did you mean</p>':'')+(city?`<button data-ct="${esc(city)}">${esc(city)}<small>Everyone in this city</small></button>`:'')+h.slice(0,8).map(k=>card(k).replace('data-p','data-k')).join('')+(h.length>8?`<p>${h.length-8} more. Add the father's name or city.</p>`:typed&&!h.length&&!city?`<p>No such name in the book.</p><button data-ix="${esc((latin(typed)[0]||'').toUpperCase())}">Look in the name index</button>${L[cur]?.id==='update'?'':`<button data-nb="${esc(typed)}">Add this name<small>Send it to the family on WhatsApp</small></button>`}`:'')};
+      box.onkeydown=e=>{const a=$$('[data-k]',res),n=a.indexOf(document.activeElement);if(!a.length)return;
+        if(e.key==='Enter'&&e.target===inp){e.preventDefault();a[0].click()}else if(e.key==='ArrowDown'){e.preventDefault();a[Math.min(n+1,a.length-1)].focus()}else if(e.key==='ArrowUp'&&n>=0){e.preventDefault();(a[n-1]||inp).focus()}else if(e.key==='Escape'&&inp.value){e.preventDefault();inp.value='';inp.dispatchEvent(new Event('input',{bubbles:true}));inp.focus()}};
+      res.onclick=e=>{const b=e.target.closest('[data-k]');if(b){show(+b.dataset.k);cb(+b.dataset.k);if(document.activeElement===document.body)$('.sel button',box)?.focus({preventScroll:true})}}}
+    else{box.onkeydown=null;box.innerHTML=`<label>${label}</label><div class="sel"><span><b>${esc(P[i].n)}</b>, ${esc(sub(P[i]))}</span><button>Change</button></div>`;$('button',box).onclick=()=>{show(null);$('input',box).focus()}}};
   show(cur);return show}
 
 /* ---------- relationship ---------- */
@@ -275,12 +394,12 @@ function relate(a,b){
   const anc=d=>['','father (pita)','grandfather (dada)','great-grandfather (par-dada)'][d]||`ancestor, ${d} generations above`;
   let t;
   if(a===b)t='That is the same person.';
-  else if(!x)t=`${na} is ${nb}'s ${anc(y)}`;
-  else if(!y)t=`${nb} is ${na}'s ${anc(x)}`;
+  else if(!x)t=`${na} is ${nb}’s ${anc(y)}`;
+  else if(!y)t=`${nb} is ${na}’s ${anc(x)}`;
   else if(x===y)t=x===1?`${na} and ${nb} are brothers (bhai)`:`${na} and ${nb} are ${ord(x-1)} cousins, bhai of the same generation`;
   else{const d=Math.abs(x-y),[o,j,m]=x<y?[na,nb,x]:[nb,na,y];
     const w=d===1?'kaka or tau':d===2?'dada, by generation':d===3?'par-dada, by generation':`elder by ${d} generations`;
-    t=`${o} is ${j}'s ${w}`;if(m>1)t+=` (${ord(m-1)} cousin, ${d===1?'once':d===2?'twice':d+' times'} removed)`}
+    t=`${o} is ${j}’s ${w}`;if(m>1)t+=` (${ord(m-1)} cousin, ${d===1?'once':d===2?'twice':d+' times'} removed)`}
   return{t,c,A:A.slice(0,x+1),B:B.slice(0,y+1)}}
 
 /* ---------- extract ---------- */
@@ -293,20 +412,20 @@ function below(root,depth){const set=new Set(),go=(i,d)=>{set.add(i);if(d>1)P[i]
 const kidsIn=(i,s)=>P[i].k.filter(k=>s.has(k));
 function draw(cv,X,title){
   const T=layout(X.root,i=>kidsIn(i,X.set),sizer(inkW,30,17)),PL=74,PT=104,ctx=cv.getContext('2d');
-  ctx.font='32px "Yatra One",Mukta,serif';
+  ctx.font='32px "Rozha One",Mukta,serif';
   const W=Math.max(T.W+PL+28,ctx.measureText(title).width+56,360),Hh=PT+T.H+40,dx=PL+Math.max(0,(W-PL-28-T.W)/2);
   const sc=Math.min(2,Math.sqrt(16e6/(W*Hh)),16000/Hh,16000/W);
   cv.width=W*sc;cv.height=Hh*sc;cv.style.width=W+'px';cv.style.height=Hh+'px';ctx.scale(sc,sc);
-  ctx.fillStyle='#fff3c4';ctx.fillRect(0,0,W,Hh);
-  for(let g=T.g0;g<=T.g1;g++){const y=PT-14+(g-T.g0)*RH;if((g-T.g0)%2===0){ctx.fillStyle='#f9e8b0';ctx.fillRect(0,y,W,RH)}}
-  ctx.fillStyle='#a8121c';ctx.fillRect(0,0,W,10);
-  ctx.textBaseline='middle';ctx.font='32px "Yatra One",Mukta,serif';ctx.fillText(title,28,50);
-  ctx.font=FS;ctx.fillStyle='#4d5080';for(let g=T.g0;g<=T.g1;g++)ctx.fillText(ord(g),16,PT+15+(g-T.g0)*RH);
-  ctx.strokeStyle='#a8121c';ctx.lineWidth=1.6;ctx.beginPath();wires(T).forEach(l=>{ctx.moveTo(l[0]+dx,l[1]+PT);ctx.lineTo(l[2]+dx,l[3]+PT)});ctx.stroke();
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,Hh);
+  for(let g=T.g0;g<=T.g1;g++){const y=PT-14+(g-T.g0)*RH;if((g-T.g0)%2===0){ctx.fillStyle='#f8f0f3';ctx.fillRect(0,y,W,RH)}}
+  ctx.fillStyle='#930c2f';ctx.fillRect(0,0,W,10);
+  ctx.textBaseline='middle';ctx.font='32px "Rozha One",Mukta,serif';ctx.fillText(title,28,50);
+  ctx.font=FS;ctx.fillStyle='#75535f';for(let g=T.g0;g<=T.g1;g++)ctx.fillText(ord(g),16,PT+15+(g-T.g0)*RH);
+  ctx.strokeStyle='#930c2f';ctx.lineWidth=1.6;ctx.beginPath();wires(T).forEach(l=>{ctx.moveTo(l[0]+dx,l[1]+PT);ctx.lineTo(l[2]+dx,l[3]+PT)});ctx.stroke();
   ctx.textAlign='center';ctx.lineWidth=1.5;
-  T.nodes.forEach(n=>{const x=n.x+dx,y=n.y+PT,top=n.i===X.root;ctx.fillStyle=top?'#a8121c':'#fffbe8';ctx.fillRect(x-n.w/2,y,n.w,n.h);ctx.strokeRect(x-n.w/2,y,n.w,n.h);
-    ctx.font=FB;ctx.fillStyle=top?'#fff3c4':'#1d2358';ctx.fillText(label(n.i),x,y+16);ctx.font=FS;if(!top)ctx.fillStyle='#4d5080';under2(n.i).forEach((t,j)=>ctx.fillText(t,x,y+34+j*17))});
-  ctx.textAlign='start';ctx.font=FS;ctx.fillStyle='#4d5080';ctx.fillText('Godani Vanshavali',28,Hh-18);
+  T.nodes.forEach(n=>{const x=n.x+dx,y=n.y+PT,top=n.i===X.root;ctx.fillStyle=top?'#930c2f':'#ffffff';ctx.beginPath();ctx.roundRect?ctx.roundRect(x-n.w/2,y,n.w,n.h,8):ctx.rect(x-n.w/2,y,n.w,n.h);ctx.fill();ctx.stroke();
+    ctx.font=FB;ctx.fillStyle=top?'#fff1e0':'#2b0a18';ctx.fillText(label(n.i),x,y+16);ctx.font=FS;if(!top)ctx.fillStyle='#75535f';under2(n.i).forEach((t,j)=>ctx.fillText(t,x,y+34+j*17))});
+  ctx.textAlign='start';ctx.font=FS;ctx.fillStyle='#75535f';ctx.fillText('Godani Vanshavali',28,Hh-18);
   return dx+T.at[X.root].x}
 /* one-page PDF drawn with real text and lines, so it stays sharp at any size. HW: Helvetica letter widths, plain then bold. */
 const HW=[[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584],[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584]];
@@ -316,11 +435,11 @@ function asPdf(X,title){
   const n=v=>+v.toFixed(2),o=[`${n(s*1e3)/1e3} 0 0 ${n(s*1e3)/1e3} 0 0 cm`],col=h=>[1,3,5].map(i=>n(parseInt(h.slice(i,i+2),16)/255)).join(' ');
   const rect=(x,y,w,h,c,op='f')=>o.push(`${col(c)} rg ${n(x)} ${n(Hh-y-h)} ${n(w)} ${n(h)} re ${op}`);
   const txt=(t,x,y,z,b,c,mid)=>o.push(`BT ${col(c)} rg /F${b+1} ${z} Tf ${n(mid?x-tw(t,z,b)/2:x)} ${n(Hh-y)} Td (${t.replace(/[^\x20-\x7e]/g,'?').replace(/[\\()]/g,'\\$&')}) Tj ET`);
-  rect(0,0,W,Hh,'#fff3c4');for(let g=T.g0;g<=T.g1;g+=2)rect(0,PT-14+(g-T.g0)*RH,W,RH,'#f9e8b0');rect(0,0,W,10,'#a8121c');
-  txt(title,28,58,30,1,'#a8121c');for(let g=T.g0;g<=T.g1;g++)txt(ord(g),16,PT+19+(g-T.g0)*RH,12,0,'#4d5080');
-  o.push(`${col('#a8121c')} RG 1.6 w`);wires(T).forEach(l=>o.push(`${n(l[0]+dx)} ${n(Hh-l[1]-PT)} m ${n(l[2]+dx)} ${n(Hh-l[3]-PT)} l S`));
-  T.nodes.forEach(q=>{const x=q.x+dx,y=q.y+PT,top=q.i===X.root;rect(x-q.w/2,y,q.w,q.h,top?'#a8121c':'#fffbe8','B');txt(label(q.i),x,y+20,14.5,1,top?'#fff3c4':'#1d2358',1);under2(q.i).forEach((t,j)=>txt(t,x,y+38+j*17,12,0,top?'#fff3c4':'#4d5080',1))});
-  txt('Godani Vanshavali',28,Hh-16,12,0,'#4d5080');
+  rect(0,0,W,Hh,'#ffffff');for(let g=T.g0;g<=T.g1;g+=2)rect(0,PT-14+(g-T.g0)*RH,W,RH,'#f8f0f3');rect(0,0,W,10,'#930c2f');
+  txt(title,28,58,30,1,'#930c2f');for(let g=T.g0;g<=T.g1;g++)txt(ord(g),16,PT+19+(g-T.g0)*RH,12,0,'#75535f');
+  o.push(`${col('#930c2f')} RG 1.6 w`);wires(T).forEach(l=>o.push(`${n(l[0]+dx)} ${n(Hh-l[1]-PT)} m ${n(l[2]+dx)} ${n(Hh-l[3]-PT)} l S`));
+  T.nodes.forEach(q=>{const x=q.x+dx,y=q.y+PT,top=q.i===X.root;rect(x-q.w/2,y,q.w,q.h,top?'#930c2f':'#ffffff','B');txt(label(q.i),x,y+20,14.5,1,top?'#fff1e0':'#2b0a18',1);under2(q.i).forEach((t,j)=>txt(t,x,y+38+j*17,12,0,top?'#fff1e0':'#75535f',1))});
+  txt('Godani Vanshavali',28,Hh-16,12,0,'#75535f');
   const body=o.join('\n'),ob=['<</Type/Catalog/Pages 2 0 R>>','<</Type/Pages/Kids[3 0 R]/Count 1>>',`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${n(W*s)} ${n(Hh*s)}]/Contents 6 0 R/Resources<</Font<</F1 4 0 R/F2 5 0 R>>>>>>`,'<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>','<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>',`<</Length ${body.length}>>\nstream\n${body}\nendstream`];
   let d='%PDF-1.4\n';const at=ob.map((b,i)=>{const p=d.length;d+=`${i+1} 0 obj\n${b}\nendobj\n`;return p}),x=d.length;
   d+=`xref\n0 ${ob.length+1}\n0000000000 65535 f \n${at.map(p=>String(p).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size ${ob.length+1}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`;
@@ -335,15 +454,13 @@ async function save(name,data,say){
   try{
     if(hosted){if(!saver){say('Saving is not available in this view.');return}await saver.save({filename:name,data})}
     else{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-    say('Ready: '+name)}catch(e){say('Not saved. Tap the button to try again.')}}
+    say('Saved: '+name+'. Look in your downloads.')}catch(e){say('Not saved. Tap the button to try again.')}}
 async function copy(t,say){try{await navigator.clipboard.writeText(t);say('Copied. Paste it in WhatsApp or anywhere.')}
   catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();say(ok?'Copied. Paste it in WhatsApp or anywhere.':'Copying is blocked here. Save the image instead.')}}
 
 /* ---------- pages ---------- */
-const city={};P.forEach(q=>{const[a,b]=cityOf(q.pl);if(a){(city[a]??={l:[],f:[]}).l.push(q.i);if(b)(city[b]??={l:[],f:[]}).f.push(q.i)}});
-const cities=Object.keys(city).sort((a,b)=>city[b].l.length+city[b].f.length-city[a].l.length-city[a].f.length||(a<b?-1:1));
 /* nobody is filled in until the reader chooses */
-const st={line:null,a:null,b:null,mode:'one',sh:'book',one:null,from:null,depth:99,top:false,city:null,many:[]};
+const st={line:null,a:null,b:null,mode:'one',sh:'book',one:null,from:null,depth:99,top:false,city:null,many:[],l:'G',c:null};
 const link=h=>SITE+(h?'#'+h:'');
 /* the address of what is on screen, so a copied link opens the same result. People are written by their number in the book. */
 function hashOf(id){
@@ -354,43 +471,124 @@ function hashOf(id){
     if(st.mode==='one'&&st.from!=null&&st.one!=null)return'extract-'+(st.one+1)+(st.from!==st.one?'-from-'+(st.from+1):'')+(st.depth<99?'-gen-'+st.depth:'')+(st.top?'-line':'');
     if(st.mode==='city'&&st.city)return'extract-city-'+encodeURIComponent(st.city);
     if(st.mode==='many'&&st.many.length)return'extract-with-'+st.many.map(i=>i+1).join('-')}
+  if(id==='index')return'index-'+st.l;
+  if(id==='cities'&&st.c)return'cities-'+encodeURIComponent(st.c);
   return id}
-const mark=id=>{if(L[cur]?.id===id)try{history.replaceState(null,'','#'+hashOf(id))}catch(_){}};
-const L=[];
-L.push({id:'cover',t:'Cover',h:()=>`<svg class="q" aria-hidden="true"><defs><pattern id="qp" width="68" height="68" patternUnits="userSpaceOnUse"><g fill="none" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="9 7.99"><path stroke="#5e070d" d="M0 2 68 70M68 2 0 70"/><path stroke="#fff0c9" d="M0 0 68 68M68 0 0 68"/></g><circle cx="34" cy="34" r="4" fill="#ffd84a"/></pattern></defs><rect width="100%" height="100%" fill="url(#qp)"/></svg>
-<div class="lab"><h1 lang="hi">गोदानी वंशावली</h1><b>Godani Vanshavali</b><p>${P.length.toLocaleString('en-IN')} names across ${MAXG} generations, all from Govindji</p><button class="go" data-go="contents">Find your tree</button><button class="sh" data-go="share">Share with family</button></div>`});
+const mark=id=>{if(L[cur]?.id===id)try{history.replaceState(history.state,'','#'+hashOf(id))}catch(_){}};
+const L=[],PAGE={roots:'The first generations',cities:'Cities',numbers:'Family in numbers',index:'Name index',share:'Share with family'};
+/* the first page: the whole family as a tree in 3D. Every name is a dot, Govindji is the root, each generation grows up and out.
+   It opens seen from above, ring by ring, then swings down to stand as a tree. Drawn on a plain canvas. */
+/* SHAPE holds two places for each person and for the middle of the branch to them: flat rings, and the standing tree.
+   In the tree every family gets its own patch of the crown, sized by how many lines it has. */
+const SHAPE=(()=>{const N=P.length,lf=[],az=[],flat=[],stand=[];for(let i=N;i--;)lf[i]=P[i].k.reduce((t,k)=>t+lf[k],0)||1;
+  const box=[[0,2*Math.PI,-.3,1]],a0=[0],an=[],dir=[];
+  P.forEach((q,i)=>{const[a,b,c,d]=box[i],u=(c+d)/2,w=Math.sqrt(1-u*u),wide=(b-a)*w>=(d-c)/w;az[i]=(a+b)/2;dir[i]=[Math.cos(az[i])*w,u,Math.sin(az[i])*w];
+    let g=a0[i],t=0;an[i]=g+lf[i]/2;q.k.forEach(k=>{a0[k]=g;g+=lf[k];const x=t/lf[i],y=(t+=lf[k])/lf[i];box[k]=wide?[a+(b-a)*x,a+(b-a)*y,c,d]:[a,b,c+(d-c)*x,c+(d-c)*y]})});
+  P.forEach((q,i)=>{if(q.p<0)return;const v=dir[i].map((v,j)=>v*.6+dir[q.p][j]*.4),n=Math.hypot(...v)||1;dir[i]=v.map(x=>x/n);az[i]=Math.atan2(dir[i][2],dir[i][0])});
+  const ring=(a,t)=>{const r=t<.25?t*1.22:t**.86,w=a/lf[0]*2*Math.PI;return[Math.cos(w)*r,0,Math.sin(w)*r]};
+  const tree=(d,t)=>{const u=1-t,b=2*t*u,c=t*t;return[d[0]*(b*.34+c*1.02),-.92*u*u+b*(.06+d[1]*.2)+c*(.22+d[1]*.84),d[2]*(b*.34+c*1.02)]};
+  P.forEach((q,i)=>{const t=(q.g-1)/(MAXG-1);flat.push(ring(an[i],t));stand.push(tree(dir[i],t))});
+  P.forEach((q,i)=>{const p=Math.max(0,q.p),t=Math.max(0,(q.g-1.5)/(MAXG-1));let d=dir[i].map((v,j)=>v+dir[p][j]);const n=Math.hypot(...d)||1;d=d.map(v=>v/n);flat.push(q.g<5?flat[i].map((v,j)=>(v+flat[p][j])/2):ring((an[i]+an[p])/2,t));
+    const m=tree(d,t),o=stand[i].map((v,j)=>(v+stand[p][j])/2);stand.push(m.map((v,j)=>o[j]+(v-o[j])*.5))});
+  return{flat,stand,az}})();
+let opened=false;
+function cloud(cv,calm,again){
+  const ctx=cv.getContext('2d'),TOP2=Math.PI/2,REST=.26,FAR=3.5,N=P.length,sx=new Float32Array(N),sy=new Float32Array(N),sz=new Float32Array(N),sp=new Float32Array(N),mx=new Float32Array(N),my=new Float32Array(N);let up3=calm||again?1:0,grow=1,dive=null,lastPaint=0,turnTill=0;
+  const LIMB=P.map(q=>Math.min(5,Math.round(Math.log2(q.c)/1.6))),idx=P.map((_,i)=>i),clamp=(v,a,b)=>v<a?a:v>b?b:v,ease=t=>t<.5?4*t*t*t:1-(2-2*t)**3/2;
+  let S=0,R=0,lit=-1,front=calm||again?MAXG+1:0,rot=calm||again?.5:-1.1,el=calm||again?REST:TOP2,vel=0,aim=null,drift=!calm,seen=true,f=0,t0=0,last=0,intro=!calm&&!again;
+  const place=()=>{const ce=Math.cos(el),se=Math.sin(el),cr=Math.cos(rot),sr=Math.sin(rot),cx=S/2,cy=S/2+R*.07*up3,k=up3;
+    for(let i=0;i<2*N;i++){const a=SHAPE.flat[i],b=SHAPE.stand[i],X=a[0]+(b[0]-a[0])*k,h=a[1]+(b[1]-a[1])*k,Z=a[2]+(b[2]-a[2])*k,x=X*cr-Z*sr,z=X*sr+Z*cr,d=h*se+z*ce,p=FAR/(FAR-d),px=cx+x*p*R,py=cy-(h*ce-z*se)*p*R;
+      if(i<N){sx[i]=px;sy[i]=py;sz[i]=d;sp[i]=p}else{const j=i-N,q=Math.max(0,P[j].p);mx[j]=2*px-(sx[j]+sx[q])/2;my[j]=2*py-(sy[j]+sy[q])/2}}};
+  const thread=i=>{const q=P[i].p;ctx.moveTo(sx[q],sy[q]);ctx.quadraticCurveTo(mx[i],my[i],sx[i],sy[i])};
+  const paint=()=>{if(!S)return;place();const D=Math.min(2,devicePixelRatio||1),line=lit<0?null:up(lit),fam=line&&new Set([...line,...under(lit)]);
+    ctx.setTransform(D,0,0,D,0,0);ctx.clearRect(0,0,S,S);ctx.lineCap='round';
+    if(dive&&lit>=0){const k=ease(dive.k),z=1+1.7*k;ctx.translate(S/2,S/2);ctx.scale(z,z);ctx.translate(-S/2-(sx[lit]-S/2)*k,-S/2-(sy[lit]-S/2)*k)}
+    /* the ground under the root */
+    const k=up3;if(k>0){ctx.save();ctx.translate(sx[0],sy[0]+4);ctx.scale(1,Math.max(.14,Math.sin(el)));const G=ctx.createRadialGradient(0,0,0,0,0,R*.6);G.addColorStop(0,`rgba(40,2,14,${.6*k})`);G.addColorStop(1,'rgba(40,2,14,0)');ctx.fillStyle=G;ctx.beginPath();ctx.arc(0,0,R*.6,0,7);ctx.fill();ctx.restore()}
+    /* branches, thick near the root */
+    const B={};for(let i=1;i<N;i++){const g=P[i].g;if(g>front)continue;(B[(g<=4?2:clamp(Math.floor((sz[i]+1)*1.5),0,2))*6+LIMB[i]]||=[]).push(i)}
+    for(const k of Object.keys(B).sort((a,b)=>a-b)){const w=k%6,z=k/6|0;ctx.beginPath();B[k].forEach(thread);ctx.lineWidth=Math.max(.6,R*[.0022,.005,.009,.015,.024,.036][w]);ctx.strokeStyle=['#b8454f','#d57a6c','#f3b995'][z];ctx.globalAlpha=(lit<0?1:.4)*[.55,.75,.95][z];ctx.stroke()}
+    idx.sort((a,b)=>sz[a]-sz[b]);
+    for(const i of idx){const g=P[i].g,b=clamp(front-g+1,0,1);if(!b)continue;const near=clamp((sz[i]+1.1)/2.2,0,1),r=Math.max(1.2,R*(.0125-g*.0004))*sp[i]*(b<1?b*1.6:1);
+      ctx.globalAlpha=(.42+.58*near)*(!fam||fam.has(i)?1:.3);ctx.fillStyle=g%2?'#ffb81c':'#fff1e0';ctx.beginPath();ctx.arc(sx[i],sy[i],r,0,7);if(g<9&&r>2.2){ctx.moveTo(sx[i]+r*.38,sy[i]);ctx.arc(sx[i],sy[i],r*.38,0,7,true)}ctx.fill()}
+    ctx.globalAlpha=1;
+    if(line){ctx.strokeStyle='#ffdf8c';ctx.globalAlpha=.8;ctx.lineWidth=Math.max(1,R*.004);ctx.beginPath();under(lit).slice(1).forEach(thread);ctx.stroke();ctx.globalAlpha=1;
+      const pts=line.slice().reverse(),n=grow*(pts.length-1),full=pts.slice(1,1+Math.floor(n+1e-6)),part=pts[full.length+1];
+      for(const[w,c]of[[R*.034,'rgba(255,184,28,.22)'],[Math.max(2.6,R*.012),'#ffb81c']]){ctx.lineWidth=w;ctx.strokeStyle=c;ctx.beginPath();full.forEach(thread);ctx.stroke();if(part){ctx.globalAlpha=n%1;ctx.beginPath();thread(part);ctx.stroke();ctx.globalAlpha=1}}
+      ctx.fillStyle='#fff';[pts[0],...full].forEach(i=>{ctx.beginPath();ctx.arc(sx[i],sy[i],Math.max(2.8,R*.011)*sp[i],0,7);ctx.fill()});
+      const e=clamp((grow-.85)/.15,0,1);if(e){ctx.fillStyle='#ffb81c';ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(sx[lit],sy[lit],Math.max(7,R*.028)*e,0,7);ctx.fill();ctx.stroke()}}};
+  /* runs only while something is moving and the tree is on screen */
+  const step=t=>{f=0;if(!cv.isConnected||!seen)return;const dt=Math.min(50,t-(last||t));last=t;t0||=t;
+    let idle=false;if(grow<1)grow=Math.min(1,grow+dt/650);
+    if(dive){dive.k=Math.min(1,dive.k+dt/420);cv.style.opacity=clamp((1-dive.k)*2.2,0,1);if(dive.k===1){const d=dive.done;dive=null;d();return}}
+    if(intro){const a=t-t0;front=Math.min(MAXG+1,a/70);const x=clamp((a-1350)/1700,0,1),k=x*ease(x)+(1-x)*0+x*(1-x)*(1-(1-x)**3);el=TOP2+(REST-TOP2)*k;up3=k;rot+=dt*.00022+dt*.0009*Math.sin(Math.PI*x);if(x===1){intro=false;turnTill=t+4000}}
+    else if(aim!=null){const d=aim-rot;rot+=d*(1-Math.exp(-dt/170));if(Math.abs(d)<.002){rot=aim;aim=null}}
+    else if(vel){rot+=vel*dt;vel*=Math.exp(-dt/420);if(Math.abs(vel)<.00002)vel=0}
+    else if(drift){rot+=dt*.00012;turnTill||=t+4000;if(t>turnTill){drift=false;vel=.00012}idle=grow===1&&!dive}
+    if(!idle||t-lastPaint>30){lastPaint=t;paint()}run()};
+  const run=()=>{if(!f&&seen&&(intro||dive||grow<1||aim!=null||vel||drift))f=requestAnimationFrame(step);else if(!f)last=0};
+  const now2=()=>{if(!f)paint();run()},settle=()=>{if(intro){intro=false;front=MAXG+1;el=REST;up3=1}};
+  const size=()=>{const w=cv.clientWidth;if(!w||w===S)return;S=w;R=S*.43;const D=Math.min(2,devicePixelRatio||1);cv.width=cv.height=S*D;paint()};
+  new ResizeObserver(size).observe(cv);new IntersectionObserver(a=>{seen=a[a.length-1].isIntersecting;last=0;run()}).observe(cv);size();run();
+  let d=null,moved=false;
+  cv.addEventListener('pointerdown',e=>{if(e.button)return;d=[e.clientX,e.clientY,rot,el,e.timeStamp];moved=false;vel=0});
+  cv.addEventListener('pointermove',e=>{if(!d)return;const x=e.clientX-d[0],y=e.clientY-d[1];if(!moved){if(Math.hypot(x,y)<6)return;moved=true;settle();aim=null;drift=false;d=[e.clientX,e.clientY,rot,el,e.timeStamp];cv.setPointerCapture(e.pointerId);cv.classList.add('drag');return}
+    const r=d[2]-x/R*.95,tm=Math.max(8,e.timeStamp-d[4]);vel=calm?0:clamp((r-rot)/tm,-.006,.006);rot=r;if(e.pointerType==='mouse')el=clamp(d[3]+y/R*.9,-.1,1.3);d[4]=e.timeStamp;if(!f)paint()});
+  const end=e=>{if(!d)return;if(e.timeStamp-d[4]>90)vel=0;d=null;cv.classList.remove('drag');run()};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  return{moved:()=>moved,busy:()=>!!d||intro,
+    light:(i,turn)=>{if(i===lit&&!turn)return;if(i!==lit&&turn&&!calm)grow=0;else if(i!==lit)grow=1;lit=i;if(i>=0&&turn){settle();drift=false;vel=0;let a=Math.PI/2-.45-SHAPE.az[i]-rot;a-=Math.round(a/(2*Math.PI))*2*Math.PI;if(calm)rot+=a;else aim=rot+a}now2()},
+    dive:(i,done)=>{if(calm||!seen||dive){if(!dive)done();return}settle();drift=false;lit=i;grow=1;cv.classList.add('dive');dive={k:0,done:()=>cv.isConnected&&done()};run()},
+    near:e=>{const q=cv.getBoundingClientRect(),x=e.clientX-q.left,y=e.clientY-q.top;let b=-1,m=22**2;for(let i=0;i<N;i++){const v=(sx[i]-x)**2+(sy[i]-y)**2-sz[i]*14;if(v<m&&(sx[i]-x)**2+(sy[i]-y)**2<484){m=v;b=i}}return b}}}
+/* small drawings made of the same dots and threads */
+const knots=(d,c,m='')=>`<svg viewBox="0 0 60 60" aria-hidden="true"><path d="${d}"/>${m&&`<path class="m" d="${m}"/>`}${c.map(([x,y,k=''])=>`<circle class="${k}" cx="${x}" cy="${y}" r="4.4"/>`).join('')}</svg>`;
+/* what a page will show, until someone is chosen */
+const WAIT={line:()=>'<svg class="wait" viewBox="0 0 60 70" aria-hidden="true"><path d="M30 6v58"/>'+[6,20.5,35,49.5,64].map(y=>`<circle cx="30" cy="${y}" r="4"/>`).join('')+'</svg>',
+ related:(a,b)=>`<svg class="wait" viewBox="0 0 60 70" aria-hidden="true"><path d="M30 6 12 24v40M30 6l18 18v40"/><circle cx="30" cy="6" r="4"/>${[24,44,64].map(y=>`<circle class="${a?'r':''}" cx="12" cy="${y}" r="4"/><circle class="${b?'g':''}" cx="48" cy="${y}" r="4"/>`).join('')}</svg>`};
+const DO=[['related','How are we related?','Choose two people and see both lines side by side.',knots('M30 9 14 22v27M30 9l16 13v27',[[30,9,'y'],[14,22],[14,36],[14,49],[46,22,'g'],[46,36,'g'],[46,49,'g']])],
+ ['extract','Extract a tree','Save one family as a PDF, an image or an Excel file.',knots('M30 9v13M30 22 13 36M30 22l17 14M13 36v14M47 36 38 50M47 36l9 14',[[30,9],[30,22],[13,36],[13,50],[47,36,'y'],[38,50,'y'],[56,50,'y']],'M28 28h34v30H28z')],
+ ['line','Your line','Every name from Govindji down to you.',knots('M20 9h22M20 23h26M20 37h20M20 51h28',[[10,9],[10,23],[10,37],[10,51,'y']],'M10 9v42')],
+ ['update','Add or update a member','Send a new name or a change on WhatsApp.',knots('M30 11 12 31M30 11v20M30 11l18 20M30 31v18',[[30,11],[12,31],[30,31],[48,31]],'M48 43v14M41 50h14')]];
+L.push({id:'cover',t:'Home',h:()=>`<div class="hero"><div><h1 lang="hi">गोदानी वंशावली</h1><p>${P.length.toLocaleString('en-IN')} names, ${MAXG} generations, all from Govindji.</p><div class="srch" id="fp"></div></div>
+<div class="cloud"><canvas role="img" aria-label="Every name in the family as a dot, on a tree of ${MAXG} generations growing from Govindji"></canvas><div class="cap" aria-live="polite"></div></div></div>
+${fx.list.length?`<button class="due" data-go="update"><b>Your list is not sent yet</b><span>Open it</span></button>`:''}<div class="do"><div>${DO.map(x=>`<button data-go="${x[0]}">${x[3]}<b>${x[1]}</b><span>${x[2]}</span></button>`).join('')}</div><div class="less">${['roots','cities','numbers','index','share'].map(x=>`<button data-go="${x}">${PAGE[x]}</button>`).join('')}</div></div><div class="end"></div>`,
+ on:e=>{const cv=$('canvas',e),cap=$('.cap',e),c=cloud(cv,matchMedia('(prefers-reduced-motion:reduce)').matches,opened);opened=true;let held=-1;
+  const tell=(i,turn)=>{c.light(i,turn);cap.innerHTML=i<0?'Each dot is a person. Drag to turn the tree, tap a dot to see who it is.':`<span><b>${esc(P[i].n)}</b> ${esc(sub(P[i]))}</span>${i===held?`<button class="go" data-in="${i}">Open tree</button>`:''}`};tell(-1);
+  const open=i=>{if(e.dataset.off)return;e.dataset.off=1;iam(i);tell(i);c.dive(i,()=>openTree(i))};picker($('#fp',e),'fname','Type your name',open);cap.onclick=v=>{const b=v.target.closest('[data-in]');if(b){v.stopPropagation();open(+b.dataset.in)}};
+  cv.onclick=v=>{if(c.moved())return;held=c.near(v);tell(held,1)};cv.onpointermove=v=>{if(v.pointerType==='mouse'&&held<0&&!c.busy()){const i=c.near(v);if(i!==cv.was)tell(cv.was=i)}};cv.onpointerleave=()=>{if(held<0){cv.was=-1;tell(-1)}};
+  const res=$('.res',e),peek=v=>{const b=v.target.closest('[data-k]');if(b){held=-1;tell(+b.dataset.k,1)}};res.addEventListener('pointerover',peek);res.addEventListener('focusin',peek);
+  $('#fname',e).addEventListener('input',()=>{res.style.maxHeight=Math.max(170,book.getBoundingClientRect().bottom-res.getBoundingClientRect().top-14)+'px';const b=$('[data-k]',res);held=-1;tell(b?+b.dataset.k:-1,1)})}});
 /* the tree being looked at */
 let own=null,root=null;try{localStorage.removeItem('godani-own')}catch(_){}
 const topOf=i=>{let t=i;for(let n=0;n<3&&P[t].p>=0&&P[P[t].p].c<=60;n++)t=P[t].p;return t};
+/* kept only while the page is open, and only after the reader types a name */
+let me=null;const iam=i=>{if(st.a==null||st.a===me)st.a=i;if(st.line==null||st.line===me)st.line=i;if(st.one==null||st.one===me)st.one=st.from=i;me=i};
 function openTree(i,from){own=i;root=from??topOf(i);go('tree')}
-L.push({id:'contents',t:'Find your tree',h:()=>`<h2>Find your tree</h2><div id="fp"></div>
-<h3>Get your own tree</h3><div class="bar"><button class="go" data-go="extract">Extract a tree</button></div>
-<h3>More</h3><div class="bar">${[['roots','The first generations'],['line','Your line'],['related','How are we related?'],['share','Share with family'],['update','Add or update a member'],['cities','Cities'],['numbers','Family in numbers'],['index','Name index']].map(x=>`<button class="go alt" data-go="${x[0]}">${x[1]}</button>`).join('')}</div>`,
- on:e=>picker($('#fp',e),'fname','Type your name',i=>openTree(i))});
-L.push({id:'tree',t:'Family tree',h:()=>own==null?`<h2>Find your tree</h2><div id="tp"></div>`:`<h2>${esc(P[own].n)}'s family tree</h2><div class="two"><div id="tp"></div><div><label for="tfrom">Start the tree from</label><select id="tfrom">${up(own).map((i,d)=>`<option value="${i}" ${i===root?'selected':''}>${esc(P[i].n)}${d?`, ${d===1?'one generation':d+' generations'} up`:''}</option>`).join('')}</select></div></div>${tools(`<button class="go alt" data-fold>Open all branches</button><button class="go alt" data-sp="${own}">Share</button><button class="go alt" data-cl>Copy link</button><button class="go alt" data-xt>Extract a tree</button>`,root)}<div class="fam"></div>`,
- on:e=>{picker($('#tp',e),'tname',own==null?'Type your name':'Person',i=>openTree(i),own??undefined);if(own==null)return;$('#tfrom',e).onchange=v=>openTree(own,+v.target.value);family(e,root,null,own)}});
-L.push({id:'roots',t:'The first generations',h:()=>`<h2>From Govindji to the branches</h2><p>Govindji had two sons, Akheraj and Tharudas. Tap a red name to open that branch.</p>${tools('<button class="go alt" data-pdf="all">PDF of the whole family</button>','roots')}<div class="fam"></div>`,on:e=>family(e,0,new Set(H))});
-L.push({id:'line',t:'Your line',h:()=>`<h2>Your line from Govindji</h2><div class="ex"><div><div id="lp"></div><div class="bar" id="lbar"><button class="go" id="lcopy">Copy as text</button><button class="go alt" id="lex">Save as image</button></div><p class="msg" role="status"></p></div><div id="lout"></div></div>`,
- on:e=>{const r=()=>{$('#lbar',e).hidden=st.line==null;if(st.line==null)return;const a=up(st.line).reverse();$('#lout',e).innerHTML=`<ol class="des">${a.map(i=>`<li><small>${ord(P[i].g)} generation</small>${nm(i)}</li>`).join('')}</ol>`;mark('line')};
- picker($('#lp',e),'lname','Whose line?',i=>{st.line=i;r()},st.line??undefined);r();const X=()=>({root:0,set:new Set(up(st.line))}),say=m=>$('.msg',e).textContent=m;
+L.push({id:'tree',t:'Family tree',h:()=>own==null?`<h2>Find your tree</h2><div id="tp" style="max-width:560px"></div>`:`<div class="th"><div><h2>${esc(P[own].n)}’s family tree</h2><div id="tp"><p class="par">${esc(sub(P[own]).replace(/^c/,'C').replace(/^t/,'T'))}<button data-chg>Change</button></p></div></div><div><label for="tfrom">Start the tree from</label><select id="tfrom">${up(own).map((i,d)=>`<option value="${i}" ${i===root?'selected':''}>${esc(P[i].n)}${d?`, ${d===1?'one generation':d+' generations'} up`:''}</option>`).join('')}</select></div></div><div class="acts tools">${act('pdf','Get PDF',`data-pdf="${root}"`,'')}${act('share','Share',`data-sp="${own}"`)}${act('link','Copy link','data-cl')}${act('extract','Extract','data-xt')}</div>${stage(1)}`,
+ on:e=>{const pick=()=>picker($('#tp',e),'tname',own==null?'Type your name':'Whose tree?',i=>{if(own==null)iam(i);openTree(i)});if(own==null){pick();return}
+ $('[data-chg]',e).onclick=()=>{pick();$('#tname',e).focus()};$('#tfrom',e).onchange=v=>openTree(own,+v.target.value);family(e,root,null,own)}});
+L.push({id:'roots',t:'The first generations',h:()=>`<h2>From Govindji to the branches</h2><p>Govindji had two sons, Akheraj and Tharudas. Tap a yellow name to open that branch.</p><div class="bar">${act('pdf','PDF of this chart','data-pdf="roots"','')}${act('pdf','PDF of the whole family','data-pdf="all"')}</div>${stage(1)}`,on:e=>family(e,0,new Set(H))});
+L.push({id:'line',t:'Your line',h:()=>`<h2>Your line from Govindji</h2><div class="ex"><div><div id="lp"></div><div class="bar" id="lbar"><button class="go" id="lcopy">Copy as text</button><button class="go alt" id="lex">Save as image</button></div></div><div id="lout"></div></div>`,
+ on:e=>{const r=()=>{$('#lbar',e).hidden=st.line==null;if(st.line==null){$('#lout',e).innerHTML=WAIT.line();return}const a=up(st.line).reverse();$('#lout',e).innerHTML=`<div class="cloth"><ol class="des">${a.map(i=>`<li><small>${ord(P[i].g)}</small>${nm(i)}</li>`).join('')}</ol></div>`;mark('line')};
+ picker($('#lp',e),'lname','Whose line?',i=>{st.line=i;r()},st.line??undefined);r();const X=()=>({root:0,set:new Set(up(st.line))}),say=toast;
  $('#lcopy',e).onclick=()=>copy(asText(X(),'Line of '+P[st.line].n),say);
  $('#lex',e).onclick=()=>{st.mode='many';st.many=[0,st.line];go('extract')}}});
 L.push({id:'related',t:'How are we related?',h:()=>`<h2>How are we related?</h2><div class="pair"><div id="ra"></div><div id="rb"></div></div><div id="rout"></div>`,
- on:e=>{const r=()=>{if(st.a==null||st.b==null)return;const x=relate(st.a,st.b),A=[...x.A].reverse(),B=[...x.B].reverse(),g=P[x.c].g,n=Math.max(A.length,B.length);
-  const box=(i,c='')=>`<button class="bx ${c}${i===st.a||i===st.b?' me':''}" data-p="${i}">${esc(label(i))}${under2(i).map(t=>`<small>${esc(t)}</small>`).join('')}</button>`,cell=i=>i==null?'<div></div>':`<div class="side">${box(i)}</div>`;
+ on:e=>{const r=()=>{if(st.a==null||st.b==null){$('#rout',e).innerHTML=WAIT.related(st.a!=null,st.b!=null);return}const x=relate(st.a,st.b),A=[...x.A].reverse(),B=[...x.B].reverse(),g=P[x.c].g,n=Math.max(A.length,B.length);
+  const box=(i,c='')=>`<button class="bx ${c}${i===st.a||i===st.b?' me':''}" data-p="${i}">${esc(label(i))}${under2(i).map(t=>`<small>${esc(t)}</small>`).join('')}</button>`,cell=(i,c)=>i==null?'<div></div>':`<div class="side ${c}">${box(i)}</div>`;
+  const cz=/ \(([^)]*cousin[^)]*)\)$/.exec(x.t),bare=cz?x.t.slice(0,cz.index):x.t,ans=bare.replace(', by generation',''),dg=P[st.a].g-P[st.b].g,elder=dg<0?st.a:st.b,more=[Math.abs(dg)>1&&cz&&!/generations/.test(ans)&&`${P[elder].n} is ${Math.abs(dg)} generations above`,cz&&cz[1][0].toUpperCase()+cz[1].slice(1)].filter(Boolean).map(t=>t+'.').join(' ');
   const lo=A.length>1?25:50,hi=B.length>1?75:50;
- $('#rout',e).innerHTML=`<p class="ans">${esc(x.t)}</p>${st.a===st.b?'':`<p>Nearest shared ancestor: <b>${esc(P[x.c].n)}</b>, ${ord(P[x.c].g)} generation.</p><div class="cmp"><small class="g0">${ord(g)}</small><div class="both">${box(x.c,'top')}</div><div class="split" style="margin-left:${lo}%;width:${hi-lo}%"></div>${Array.from({length:n-1},(_,j)=>`<small>${ord(g+j+1)}</small>${cell(A[j+1])}${cell(B[j+1])}`).join('')}</div>`}<div class="bar"><a class="go" target="_blank" rel="noopener" id="rwa">Send on WhatsApp</a><button class="go alt" id="rlink">Copy link</button></div><p class="msg" role="status"></p>`;
-  mark('related');const u=link(hashOf('related'));$('#rwa',e).href='https://wa.me/?text='+encodeURIComponent(x.t+'\n'+u);$('#rlink',e).onclick=()=>copy(u,m=>$('.msg',e).textContent=m)};
+ $('#rout',e).innerHTML=`<div class="said"><div><p class="ans">${esc(ans)}</p>${more?`<p>${esc(more)}</p>`:''}${st.a===st.b||x.c===st.a||x.c===st.b?'':`<p>Nearest shared ancestor: <b>${esc(P[x.c].n)}</b>, ${ord(P[x.c].g)} generation.</p>`}</div><div class="bar"><a class="go" target="_blank" rel="noopener" id="rwa">Send on WhatsApp</a><button class="go alt" id="rlink">${ic('link')}Copy link</button></div></div>${st.a===st.b?'':`<div class="cmp"><small class="g0">${ord(g)}</small><div class="both">${box(x.c,'top')}</div><div class="split" style="margin-left:${lo}%;width:${hi-lo}%;background:linear-gradient(90deg,var(--red) ${lo===50?0:hi===50?100:50}%,var(--grn) 0)"></div>${Array.from({length:n-1},(_,j)=>`<small>${ord(g+j+1)}</small>${cell(A[j+1],'a')}${cell(B[j+1],'b')}`).join('')}</div>`}`;
+  mark('related');const u=link(hashOf('related'));$('#rout',e).insertAdjacentHTML('beforeend',`<div class="bar next"><button class="go alt" data-in="${st.b}">Open ${esc(P[st.b].n)}’s tree</button><button class="go alt" data-clr>Compare two others</button></div>`);$('#rwa',e).href='https://wa.me/?text='+encodeURIComponent(x.t+'\n'+u);$('#rlink',e).onclick=()=>copy(u,toast)};
  picker($('#ra',e),'na','First person',i=>{st.a=i;r()},st.a);picker($('#rb',e),'nb','Second person',i=>{st.b=i;r()},st.b);r()}});
 L.push({id:'extract',t:'Extract a tree',h:()=>`<h2>Extract a tree</h2><div class="ex"><div>
-<fieldset><legend class="msg" style="color:inherit;padding:0 0 6px">Extract by</legend>${[['one','One family'],['city','City'],['many','Chosen people']].map(m=>`<label><input type="radio" name="mode" id="m-${m[0]}" value="${m[0]}" ${st.mode===m[0]?'checked':''}><span>${m[1]}</span></label>`).join('')}</fieldset><div id="opt"></div></div>
-<div id="xout"><div class="pic" tabindex="0" aria-label="Preview of the extracted tree"><canvas></canvas></div><div class="bar"><button class="go" data-s="pdf">Save PDF</button><button class="go alt" data-s="png">Save image</button><button class="go alt" data-s="csv">Save Excel</button><button class="go alt" data-s="link">Copy link</button></div><p class="msg" role="status"></p></div></div>`,
- on:e=>{let X,title;const o=$('#opt',e),say=m=>$$('.msg',e).pop().textContent=m;
+<fieldset><legend>Extract by</legend>${[['one','One family'],['city','City'],['many','Chosen people']].map(m=>`<label><input type="radio" name="mode" id="m-${m[0]}" value="${m[0]}" ${st.mode===m[0]?'checked':''}><span>${m[1]}</span></label>`).join('')}</fieldset><div id="opt"></div></div>
+<div id="xout"><div class="pic" tabindex="0" aria-label="Preview of the extracted tree"><canvas></canvas></div><div class="acts bar">${act('pdf','PDF','data-s="pdf"','')}${act('png','Image','data-s="png"')}${act('csv','Excel','data-s="csv"')}${act('link','Copy link','data-s="link"')}</div></div></div>`,
+ on:e=>{let X,title;const o=$('#opt',e),say=toast;
  const r=()=>{say('');mark('extract');const none=st.mode==='one'?st.from==null:st.mode==='city'?!st.city:!st.many.length;$('#xout',e).hidden=none;if(none)return;
   if(st.mode==='one'){X=below(st.from,st.depth);title='Family of '+P[st.from].n;if(st.top){up(st.from).forEach(i=>X.set.add(i));X.root=0}}
   else if(st.mode==='city'){const c=city[st.city];X=join([...c.l,...c.f]);title='Godani family of '+st.city}
   else{X=join(st.many);title=st.many.length===2&&st.many[0]===0?'Line of '+P[st.many[1]].n:'Godani family: '+(st.many.length>4?st.many.length+' people':st.many.map(i=>P[i].n).join(', '))}
-  const mid=draw($('canvas',e),X,title),pic=$('.pic',e);pic.scrollLeft=mid-pic.clientWidth/2;};
+  const cv=$('canvas',e),pic=$('.pic',e);draw(cv,X,title);const w=parseFloat(cv.style.width),room=pic.clientWidth-26;if(w>room&&w<room*2.2){cv.style.width=room+'px';cv.style.height='auto'}pic.scrollLeft=0;};
  const opts=()=>{
   if(st.mode==='one'&&st.one==null){o.innerHTML='<div id="op"></div>';picker($('#op',o),'opn','Person',i=>{st.one=st.from=i;st.depth=99;opts();r()})}
   else if(st.mode==='one'){o.innerHTML=`<div id="op"></div><label for="ofrom">Start the tree from</label><select id="ofrom">${up(st.one).map((i,d)=>`<option value="${i}" ${i===st.from?'selected':''}>${esc(P[i].n)}${d?`, ${d===1?'one generation':d+' generations'} up`:''}</option>`).join('')}</select><label for="odep">Generations to include</label><select id="odep"></select><label class="ck"><input type="checkbox" id="otop" ${st.top?'checked':''}>Add the line up to Govindji</label>`;
@@ -400,7 +598,7 @@ L.push({id:'extract',t:'Extract a tree',h:()=>`<h2>Extract a tree</h2><div class
   else if(st.mode==='city'){o.innerHTML=`<label for="ocity">City</label><select id="ocity">${st.city?'':'<option value="">Choose a city</option>'}${[...cities].sort().map(c=>`<option ${c===st.city?'selected':''}>${esc(c)}</option>`).join('')}</select><p>Everyone who lives there or comes from there.</p>`;$('select',o).onchange=v=>{st.city=v.target.value||null;r()}}
   else{const f=()=>{o.innerHTML=`<div id="om"></div><div>${st.many.map(i=>`<div class="sel"><span><b>${esc(P[i].n)}</b>, ${esc(sub(P[i]))}</span><button data-rm="${i}">Remove</button></div>`).join('')||'<p>Add two or more people to join them in one tree.</p>'}</div>`;
    picker($('#om',o),'omn','Add a person',i=>{if(!st.many.includes(i))st.many.push(i);f();r()});$$('[data-rm]',o).forEach(b=>b.onclick=()=>{st.many=st.many.filter(i=>i!==+b.dataset.rm);f();r()})};f()}};
- $$('[name=mode]',e).forEach(b=>b.onchange=()=>{st.mode=b.value;opts();r()});opts();r();document.fonts?.load('32px "Yatra One"').then(()=>document.fonts.load('600 16px Mukta')).then(r).catch(()=>{});
+ $$('[name=mode]',e).forEach(b=>b.onchange=()=>{st.mode=b.value;opts();r()});opts();r();document.fonts&&Promise.all(['32px "Rozha One"',FB,FS].map(f=>document.fonts.load(f))).then(()=>e.isConnected&&r()).catch(()=>{});
  $$('[data-s]',e).forEach(b=>b.onclick=()=>{const f=fileName(title),k=b.dataset.s;
   if(k==='link')copy(link(hashOf('extract')),say);else if(k==='png')$('canvas',e).toBlob(d=>d?save(f+'.png',d,say):say('This tree is too large for one image. Save it as a PDF instead.'),'image/png');
   else if(k==='pdf')save(f+'.pdf',asPdf(X,title),say);
@@ -413,15 +611,15 @@ const keep=()=>{try{localStorage.setItem('godani-fixes',JSON.stringify(fx))}catc
 const who=i=>`${P[i].n}, ${sub(P[i])} (no. ${i+1})`;
 const now=(i,w)=>w==='Name'?P[i].n:w==='City'?plc(P[i].pl)||'not given':w==='Father'?(P[i].p>=0?P[P[i].p].n:'none'):w==='Children or siblings'?'children '+(P[i].k.map(k=>P[k].n).join(', ')||'none'):'';
 L.push({id:'update',t:'Add or update a member',h:()=>`<h2>Add or update a member</h2><p>Add people to your list, then send it on WhatsApp. The book is updated by hand after that.</p>
-<div class="two"><div><fieldset><legend class="msg" style="color:inherit;padding:0 0 6px">What would you like to do?</legend>${[['add','Add a new member'],['fix','Update a member']].map(m=>`<label><input type="radio" name="fm" id="f-${m[0]}" value="${m[0]}" ${fx.mode===m[0]?'checked':''}><span>${m[1]}</span></label>`).join('')}</fieldset>
+<div class="two"><div><fieldset><legend>What would you like to do?</legend>${[['add','Add a new member'],['fix','Update a member']].map(m=>`<label><input type="radio" name="fm" id="f-${m[0]}" value="${m[0]}" ${fx.mode===m[0]?'checked':''}><span>${m[1]}</span></label>`).join('')}</fieldset>
 <div id="fwho"></div><form id="fform" autocomplete="off"></form></div>
 <div><h3>Your list</h3><div id="flist"></div></div></div>`,
  on:e=>{const F=$('#fform',e),T=$('#flist',e);
  const text=()=>'Godani Vanshavali: additions and updates\n'+(fx.by.trim()?'From: '+fx.by.trim()+'\n':'')+fx.list.map((t,i)=>`${i+1}. ${t}`).join('\n');
  const list=()=>{keep();if(!fx.list.length){T.innerHTML='<p>Nothing added yet.</p>';return}
-  T.innerHTML=`<ol class="todo">${fx.list.map((t,i)=>`<li class="sel"><span>${esc(t)}</span><button data-rf="${i}">Remove</button></li>`).join('')}</ol><label for="fby">Your name</label><input id="fby" value="${esc(fx.by)}"><div class="bar"><a class="go" id="fwa" target="_blank" rel="noopener">Send on WhatsApp</a><button class="go alt" id="fcopy">Copy message</button><button class="go alt" id="fclear">Clear list</button></div><p class="msg" role="status"></p><p>Send it to the family group or to whoever updates the book.</p>`;
+  T.innerHTML=`<ol class="todo">${fx.list.map((t,i)=>`<li class="sel"><span>${esc(t)}</span><button data-rf="${i}">Remove</button></li>`).join('')}</ol><label for="fby">Your name, so they know who sent it</label><input id="fby" value="${esc(fx.by)}"><div class="bar"><a class="go" id="fwa" target="_blank" rel="noopener">Send on WhatsApp</a><button class="go alt" id="fcopy">Copy message</button><button class="go alt" id="fclear">Clear list</button></div><p>Send it to the family group or to whoever updates the book.</p>`;
   const u=()=>$('#fwa',T).href='https://wa.me/?text='+encodeURIComponent(text());u();
-  $('#fby',T).oninput=v=>{fx.by=v.target.value;keep();u()};$('#fcopy',T).onclick=()=>copy(text(),t=>$('.msg',T).textContent=t);
+  $('#fby',T).oninput=v=>{fx.by=v.target.value;keep();u()};$('#fcopy',T).onclick=()=>copy(text(),toast);
   $('#fclear',T).onclick=()=>{fx.list=[];list()};$$('[data-rf]',T).forEach(b=>b.onclick=()=>{fx.list.splice(+b.dataset.rf,1);list()})};
  const sel=(id,l,a,v)=>`<label for="${id}">${l}</label><select id="${id}">${a.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select>`;
  const inp=(k,l,x='')=>`<label for="f${k}">${l}</label><input id="f${k}" data-k="${k}" value="${esc(fx[k])}" ${x}>`;
@@ -435,14 +633,14 @@ L.push({id:'update',t:'Add or update a member',h:()=>`<h2>Add or update a member
   if(!x){m(add?'Enter the name of the new member.':'Enter what it should be.');$('#f'+k,F).focus();return}
   if(add&&fx.born.trim()&&!/^\d{4}$/.test(fx.born.trim())){m('Enter the birth year as four digits, such as 2022.');$('#fborn',F).focus();return}
   fx.list.push(add?`ADD ${x}, ${fx.rel.toLowerCase()} of ${who(fx.p)}${fx.born.trim()?'. Born '+fx.born.trim():''}${fx.city.trim()?'. Lives in '+fx.city.trim():''}`:`UPDATE ${fx.what.toLowerCase()} of ${who(fx.p)}. ${now(fx.p,fx.what)?'Now: '+now(fx.p,fx.what)+'. ':''}Should be: ${x}`);
-  fx.name=fx.born=fx.right='';form();list();m('Added to your list.')};
+  fx.name=fx.born=fx.right='';form();list();toast('Not sent yet. Tap Send on WhatsApp.');T.scrollIntoView({block:'center',behavior:'smooth'})};
  $$('[name=fm]',e).forEach(b=>b.onchange=()=>{fx.mode=b.value;pick();form()});pick();form();list()}});
 
 L.push({id:'share',t:'Share with family',h:()=>`<h2>Share with family</h2>
-<fieldset><legend class="msg" style="color:inherit;padding:0 0 6px">What to share</legend>${[['book','Whole book'],['one','One person']].map(m=>`<label><input type="radio" name="sh" id="s-${m[0]}" value="${m[0]}" ${st.sh===m[0]?'checked':''}><span>${m[1]}</span></label>`).join('')}</fieldset><div id="sopt" style="max-width:480px"></div>
-<div id="sgo"><div class="note" id="smsg"></div><div class="bar"><a class="go" id="swa" target="_blank" rel="noopener">Send on WhatsApp</a><button class="go alt" id="slink">Copy link</button><button class="go alt" id="scopy">Copy message</button></div></div><p class="msg" role="status"></p>
+<fieldset><legend>What to share</legend>${[['book','Whole book'],['one','One person']].map(m=>`<label><input type="radio" name="sh" id="s-${m[0]}" value="${m[0]}" ${st.sh===m[0]?'checked':''}><span>${m[1]}</span></label>`).join('')}</fieldset><div id="sopt" style="max-width:480px"></div>
+<div id="sgo"><div class="note" id="smsg"></div><div class="bar"><a class="go" id="swa" target="_blank" rel="noopener">Send on WhatsApp</a><button class="go alt" id="slink">Copy link</button><button class="go alt" id="scopy">Copy message</button></div></div>
 <h3>Send one family as a file</h3><div class="bar"><button class="go alt" data-go="extract">Choose a tree</button></div>`,
- on:e=>{const o=$('#sopt',e),say=m=>$('p.msg',e).textContent=m;let url,text;
+ on:e=>{const o=$('#sopt',e),say=toast;let url,text;
  const r=()=>{say('');const none=st.sh==='one'&&st.one==null;$('#sgo',e).hidden=none;if(none)return;const q=P[st.one];let h='',t=`गोदानी वंशावली, the Godani family tree. ${P.length.toLocaleString('en-IN')} names across ${MAXG} generations.`;
   if(st.sh==='one'){h='p-'+(st.one+1);t=`Godani Vanshavali: ${q.n}, ${sub(q)}.`}
   url=link(h);text=t+'\n'+url;$('#smsg',e).textContent=text;$('#swa',e).href='https://wa.me/?text='+encodeURIComponent(text)};
@@ -450,53 +648,57 @@ L.push({id:'share',t:'Share with family',h:()=>`<h2>Share with family</h2>
   if(st.sh==='one')picker(o,'sone','Person',i=>{st.one=st.from=i;st.depth=99;r()},st.one??undefined)};
  $$('[name=sh]',e).forEach(b=>b.onchange=()=>{st.sh=b.value;opts();r()});opts();r();
  $('#slink',e).onclick=()=>copy(url,say);$('#scopy',e).onclick=()=>copy(text,say)}});
-L.push({id:'cities',t:'Cities',h:()=>`<h2>Where the family is</h2><p>Only ${P.filter(q=>q.pl).length} names have a city on the 2021 chart.</p><div class="two" style="margin-top:20px;align-items:start">${cities.map(c=>`<details data-c="${esc(c)}"><summary><b>${esc(c)}</b><span>${[city[c].l.length&&city[c].l.length+' there',city[c].f.length&&city[c].f.length+' from there, living elsewhere'].filter(Boolean).join(', ')}</span></summary><div class="res"></div></details>`).join('')}</div>`,
- on:e=>$$('details',e).forEach(d=>d.ontoggle=()=>{const c=city[d.dataset.c];$('.res',d).innerHTML=[...c.l,...c.f].map(card).join('')+`<div class="bar"><button class="go alt" data-xc="${esc(d.dataset.c)}">Extract this city's tree</button></div>`})});
+L.push({id:'cities',t:'Cities',h:()=>`<h2>Where the family is</h2><p>Cities are from the 2021 chart.</p><div class="towns">${cities.map(c=>`<details data-c="${esc(c)}"><summary><b>${esc(c)}</b><span>${city[c].l.length?city[c].l.length+(city[c].l.length>1?' live here':' lives here'):city[c].f.length+' came from here'}</span></summary><div class="res"></div></details>`).join('')}</div>`,
+ on:e=>$$('details',e).forEach(d=>{const fill=()=>{const c=city[d.dataset.c];if($('.res',d).innerHTML)return;$('.res',d).innerHTML=`<div class="bar"><button class="go alt" data-xc="${esc(d.dataset.c)}">Extract this city’s tree</button></div>`+c.l.map(card).join('')+(c.f.length&&c.l.length?'<p><b>Came from here, living elsewhere</b></p>':'')+c.f.map(card).join('')};d.ontoggle=()=>{if(d.open){fill();st.c=d.dataset.c}else if(st.c===d.dataset.c)st.c=null;mark('cities')};if(d.dataset.c===st.c){fill();d.open=true;requestAnimationFrame(()=>{const l=d.closest('.leaf');if(l&&!l.scrollTop)d.scrollIntoView({block:'start'})})}})});
 L.push({id:'numbers',t:'Family in numbers',h:()=>{const g=Array.from({length:MAXG},(_,i)=>P.filter(q=>q.g===i+1).length),m=Math.max(...g),big=g.indexOf(m)+1,n=tops(P.map(q=>q.n),12),cc=cities.map(c=>[c,city[c].l.length]).sort((a,b)=>b[1]-a[1]).slice(0,12);
  const b=(r,mx)=>`<div class="bars">${r.map(([l,v])=>`<div class="${v===mx?'m':''}"><span>${esc(l)}</span><i style="--p:${v/mx*100}%">${v}</i></div>`).join('')}</div>`;
- return `<h2>The ${ord(big)} generation is the largest, with ${m} names</h2><p>From the chart drawn in 2021.</p><h3>Names in each generation</h3>${b(g.map((v,i)=>[ord(i+1),v]),m)}<div class="two"><div><h3>Most common names</h3>${b(n,n[0][1])}</div><div><h3>Where they live</h3>${b(cc,cc[0][1])}</div></div>`}});
+ return `<h2>The ${ord(big)} generation is the largest, with ${m} names</h2><p>From the chart drawn in 2021.</p><h3>One dot for each name, by generation</h3><div class="dots">${g.map((v,i)=>`<div class="${v===m?'m':''}"><span>${ord(i+1)}</span><p aria-hidden="true">${'<i></i>'.repeat(v)}</p><b>${v}</b></div>`).join('')}</div><div class="two"><div><h3>Most common names</h3>${b(n,n[0][1])}</div><div><h3>Where they live</h3>${b(cc,cc[0][1])}</div></div>`}});
 L.push({id:'index',t:'Name index',h:()=>`<h2>Name index</h2><div class="ltr">${[...new Set(P.map(q=>q.n.replace('Dr. ','')[0]))].sort().map(l=>`<button aria-pressed="false">${l}</button>`).join('')}</div><div class="idx"></div>`,
- on:e=>{const r=l=>{$$('.ltr button',e).forEach(b=>b.setAttribute('aria-pressed',b.textContent===l));$('.idx',e).innerHTML=P.filter(q=>q.n.replace('Dr. ','')[0]===l).sort((a,b)=>a.n<b.n?-1:a.n>b.n?1:a.g-b.g).map(q=>`<div class="res">${card(q.i)}</div>`).join('')};$('.ltr',e).onclick=v=>{const b=v.target.closest('button');if(b)r(b.textContent)};r('G')}});
+ on:e=>{const r=l=>{$$('.ltr button',e).forEach(b=>b.setAttribute('aria-pressed',b.textContent===l));$('.idx',e).innerHTML=P.filter(q=>q.n.replace('Dr. ','')[0]===l).sort((a,b)=>a.n<b.n?-1:a.n>b.n?1:a.g-b.g).map(q=>`<div class="res">${card(q.i)}</div>`).join('')};$('.ltr',e).onclick=v=>{const b=v.target.closest('button');if(b){st.l=b.textContent;r(st.l);mark('index')}};r(st.l)}});
 
-/* ---------- turning pages ---------- */
-const book=$('#book'),dlg=$('#dlg');let cur=-1,el=null;
-$('#jump').innerHTML=L.map((p,i)=>`<option value="${i}">${esc(p.t)}</option>`).join('');
-/* Back returns to the last page seen, with the same person's tree */
-let here=null,goingBack=false;const trail=[];
-function back(){const t=trail.pop();goingBack=true;if(t){own=t.own;root=t.root;go(t.n)}else go(cur>1?'contents':'cover');goingBack=false}
+/* ---------- moving between pages ---------- */
+const book=$('#book'),dlg=$('#dlg');let cur=-1,el=null,popping=false;
+const name=id=>({update:'Add or update'})[id]||L.find(p=>p.id===id).t,TOP=['tree','related','line','extract','update'],TAB=[['cover','Home','home'],['tree','Tree','tree'],['related','Related','related'],['extract','Extract','extract']];
+$('#top').innerHTML=`<button id="prev" aria-label="Back">${ic('back')}</button><button id="home" data-go="cover">Godani Vanshavali</button>${TOP.map(x=>`<button class="pg" data-go="${x}">${name(x)}</button>`).join('')}<button class="pg" data-more>More</button><button id="find">${ic('find')}Find</button>`;
+$('#tabs').innerHTML=TAB.map(x=>`<button data-go="${x[0]}">${ic(x[2])}${x[1]}</button>`).join('')+`<button data-more>${ic('more')}More</button>`;
+$$('[data-more]').forEach(b=>{b.setAttribute('aria-haspopup','listbox');b.onclick=e=>{e.stopPropagation();const shown=$$('[data-go]',b.parentNode).map(x=>x.dataset.go),a=L.filter(p=>!shown.includes(p.id));choose(b,'More pages',a.map(p=>p.t),a.findIndex(p=>p===L[cur]),i=>go(a[i].id))}});
+/* each page is a step in the browser's history, so the phone's own Back works too */
+function back(){if(history.state?.d>0)history.back();else go('cover')}
 function go(id,after){
-  const n=typeof id==='number'?id:L.findIndex(p=>p.id===id);if(n<0||n>=L.length)return;if(dlg.open)dlg.close();
-  if(n===cur&&!after&&L[n].id!=='extract'&&L[n].id!=='tree')return;
-  const old=el,p=L[n],e=document.createElement('section');e.className='leaf';e.id=p.id==='cover'?'cover':'pg';e.tabIndex=-1;e.setAttribute('aria-label',p.t);
-  e.innerHTML=p.id==='cover'?p.h():`<div class="in">${p.h()}</div>`;$$('.up',book).forEach(x=>x.remove());
-  book.append(e);p.on?.(e);el=e;
-  if(old){const fwd=n>cur,q=matchMedia('(prefers-reduced-motion:reduce)').matches;if(q||n===cur)old.remove();else if(fwd){old.classList.add('up');old.inert=true;setTimeout(()=>old.remove(),520)}else{e.classList.add('down');setTimeout(()=>{old.remove();e.classList.remove('down')},520)}}
-  cur=n;$('#nav').hidden=!n;$('#jump').value=n;$('#jump').show?.();if(here&&!goingBack)trail.push(here);here={n,own,root};
-  e.focus({preventScroll:true});mark(p.id);after?.(e)}
+  if(id==='contents')id='cover';const n=L.findIndex(p=>p.id===id);if(n<0)return;if(dlg.open)dlg.close();if(menu.open)menu.close();
+  if(n===cur&&!after&&id!=='extract'&&id!=='tree')return;
+  const old=el,p=L[n],h='#'+hashOf(id),q=history.state||{};
+  try{if(popping)history.replaceState(q,'',h);else if(h!==location.hash){if(q.sheet)history.replaceState({d:(q.d||0)+1},'',h);else{history.replaceState({...q,y:old?.scrollTop||0},'');history.pushState({d:(q.d||0)+1},'',h)}}}catch(_){}
+  const e=document.createElement('section');e.className='leaf';e.id=id==='cover'?'cover':'pg';e.tabIndex=-1;e.setAttribute('aria-label',p.t);
+  e.innerHTML=id==='cover'?p.h():`<div class="in">${p.h()}</div>`;
+  if(id!=='cover'){const h=$('.in>h2,.in>.th',e),d=document.createElement('header');d.className='hd';if(h.nextElementSibling?.tagName==='P')d.append(h.nextElementSibling);d.prepend(h);e.prepend(d)}
+  cur=n;old?.remove();book.append(e);el=e;p.on?.(e);toast('');
+  $('#prev').hidden=id==='cover';[$('#top'),$('#tabs')].forEach(b=>{let hit=false;$$('[data-go]:not(#home)',b).forEach(x=>{const on=x.dataset.go===id;hit||=on;on?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current')});const m=$('[data-more]',b);hit||id==='cover'?m.removeAttribute('aria-current'):m.setAttribute('aria-current','true')});
+  document.title=(id==='cover'?'':(id==='tree'&&own!=null?P[own].n+'’s family tree':p.t)+' | ')+'Godani Vanshavali';
+  e.focus({preventScroll:true});after?.(e)}
 function person(i){
   const q=P[i],sib=q.p>=0?P[q.p].k.filter(k=>k!==i):[],b=a=>a.map(k=>`<button data-p="${k}">${esc(P[k].n)}</button>`).join('');
   const row=(t,v)=>v?`<dt>${t}</dt><dd>${v}</dd>`:'';
-  dlg.innerHTML=`<button class="x" data-x aria-label="Close">×</button><h2>${esc(q.n)}</h2><p>${ord(q.g)} generation${q.a?', marked (A) on the chart':''}${q.e?', line ended':''}</p><dl>${row('Father',q.p>=0&&b([q.p]))}${row('Siblings',b(sib))}${row('Children',b(q.k))}${row('Lives in',esc(plc(q.pl)))}${row('Family',q.c>1&&`${q.c-1} descendants`)}</dl>
-<div class="bar"><button class="go" data-in="${i}">Open this tree</button><button class="go alt" data-ex="${i}">Extract this family</button><button class="go alt" data-ln="${i}">Line from Govindji</button><button class="go alt" data-rl="${i}">How are we related?</button><button class="go alt" data-sp="${i}">Share</button></div>
-<div class="bar"><button class="go alt" data-ad="${i}">Add or update a member</button></div>`;
-  if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+  dlg.innerHTML=`<button class="x" data-x aria-label="Close">${ic('x')}</button><h2>${esc(q.n)}</h2><p>${ord(q.g)} generation${q.a?', marked (A) on the chart':''}${q.e?', line ended':''}</p><dl>${row('Father',q.p>=0&&b([q.p]))}${row('Siblings',b(sib))}${row('Children',b(q.k))}${row('Lives in',esc(plc(q.pl)))}${row('Family',q.c>1&&`${q.c-1} descendants`)}</dl>
+<div class="pick"><button class="go" data-in="${i}">Open this tree</button><button class="go alt" data-ex="${i}">Extract this family</button><button class="go alt" data-ln="${i}">Line from Govindji</button><button class="go alt" data-rl="${i}">How are we related?</button><button class="go alt" data-sp="${i}">Share</button><button class="go alt" data-ad="${i}">Add or update a member</button></div>`;
+  sheet(dlg);dlg.scrollTop=0;const h=$('h2',dlg);h.id='dt';h.tabIndex=-1;h.focus({preventScroll:true})}
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b){if(ev.target===dlg)dlg.close();return}const d=b.dataset;
   if(d.z)el.chart?.[d.z]();
-  else if('cl' in d){const m=$('.msg',el);m.hidden=false;copy(link(hashOf('tree')),x=>m.textContent=x)}
-  else if(d.pdf){const m=$('.msg',el),k=d.pdf,X=k==='roots'?{root:0,set:new Set(H.flatMap(h=>up(h)))}:below(k==='all'?0:+k,99),t=k==='roots'?'From Govindji to the branches':k==='all'?'Godani family from Govindji':'Family of '+P[k].n;m.hidden=false;save(fileName(t)+'.pdf',asPdf(X,t),x=>m.textContent=x)}
+  else if('cl' in d)copy(link(hashOf('tree')),toast)
+  else if(d.pdf){const k=d.pdf,X=k==='roots'?{root:0,set:new Set(H.flatMap(h=>up(h)))}:below(k==='all'?0:+k,99),t=k==='roots'?'From Govindji to the branches':k==='all'?'Godani family from Govindji':'Family of '+P[k].n;save(fileName(t)+'.pdf',asPdf(X,t),toast)}
+  else if(d.ct){st.c=d.ct;go('cities',()=>{})}else if(d.ix!=null){if(/^[A-Z]$/.test(d.ix)&&P.some(q=>q.n.replace('Dr. ','')[0]===d.ix))st.l=d.ix;go('index',()=>{})}
+  else if(d.nb!=null){fx.mode='add';fx.name=d.nb;fx.p=null;go('update',()=>{})}
+  else if('clr' in d){st.a=st.b=null;go('related',()=>{})}
   else if(d.p)person(+d.p);else if(d.go)go(d.go);else if('x' in d)dlg.close();
   else if(d.in)openTree(+d.in);else if('xt' in d){st.mode='one';st.one=own;st.from=root;st.depth=99;st.top=false;go('extract')}else if(d.br)openTree(+d.br,+d.br);else if(d.ex){st.mode='one';st.one=st.from=+d.ex;st.depth=99;st.top=false;go('extract')}
   else if(d.xc){st.mode='city';st.city=d.xc;go('extract')}
   else if(d.ln){st.line=+d.ln;dlg.close();go('line',()=>{})}else if(d.ad){fx.p=+d.ad;dlg.close();go('update',()=>{})}else if(d.sp){st.sh='one';st.one=st.from=+d.sp;st.depth=99;dlg.close();go('share',()=>{})}else if(d.rl){st.b=+d.rl;dlg.close();go('related',()=>{})}
   else if(b.className==='tog'){const k=b.parentNode.nextElementSibling,o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);k.hidden=o}
-  else if('fold' in d){const shut=b.textContent.startsWith('Close');b.textContent=shut?'Open all branches':'Close all branches';el.chart?.fold(shut)}
+  else if('fold' in d){const shut=b.textContent.startsWith('Close');b.textContent=shut?'Open all':'Close all';el.chart?.fold(shut)}
 });
-$('#prev').onclick=back;$('#jump').onchange=e=>go(+e.target.value);
-$('#find').onclick=()=>{dlg.innerHTML='<button class="x" data-x aria-label="Close">×</button><h2>Find a name</h2><div></div>';picker($('div',dlg),'gname','Type a name',person);dlg.showModal();$('#gname').focus()};
-addEventListener('keydown',e=>{if(dlg.open||menu.open||e.target.closest('input,select,textarea,.pic,.chart,[type=radio]'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft'&&cur)go(cur-1)});
-let t0=null;book.addEventListener('touchstart',e=>{t0=e.touches.length===1&&!e.target.closest('.pic,.chart,input,select')?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
-book.addEventListener('touchend',e=>{if(!t0)return;const x=e.changedTouches[0].clientX-t0[0],y=e.changedTouches[0].clientY-t0[1];t0=null;if(Math.abs(x)>70&&Math.abs(x)>2.5*Math.abs(y))x<0?go(cur+1):cur&&go(cur-1)},{passive:true});
+$('#prev').onclick=back;
+$('#find').onclick=()=>{dlg.innerHTML=`<button class="x" data-x aria-label="Close">${ic('x')}</button><h2 id="dt">Find a name</h2><div></div>`;picker($('div',dlg),'gname','Type a name',person);sheet(dlg);$('#gname').focus()};
 /* #p-12 opens the tree of person no. 12, any other #name opens that page. hashOf() writes these. */
 function route(h){try{h=decodeURIComponent(h)}catch(_){}
   let m=/^p-(\d+)(?:-from-(\d+))?$/.exec(h);const i=m?m[1]-1:-1,open=id=>{go(id,()=>{});return true},line=(a,b)=>up(a).includes(b);
@@ -506,11 +708,15 @@ function route(h){try{h=decodeURIComponent(h)}catch(_){}
   if((m=/^extract-(\d+)(?:-from-(\d+))?(?:-gen-(\d+))?(-line)?$/.exec(h))&&P[m[1]-1]){st.mode='one';st.one=m[1]-1;st.from=m[2]&&line(st.one,m[2]-1)?m[2]-1:st.one;st.depth=+m[3]||99;st.top=!!m[4];return open('extract')}
   if((m=/^extract-city-(.+)$/.exec(h))&&cities.includes(m[1])){st.mode='city';st.city=m[1];return open('extract')}
   if(m=/^extract-with-([\d-]+)$/.exec(h)){const a=[...new Set(m[1].split('-').map(x=>x-1))].filter(x=>P[x]);if(a.length){st.mode='many';st.many=a;return open('extract')}}
-  if(m=/^(line|related|extract)-/.exec(h))h=m[1];
+  if((m=/^index-([A-Z])$/.exec(h))){st.l=m[1];return open('index')}
+  if((m=/^cities-(.+)$/.exec(h))&&cities.includes(m[1])){st.c=m[1];return open('cities')}
+  if(m=/^(line|related|extract|index|cities)-/.exec(h))h=m[1];
   const c=/^ch(\d+)$/.exec(h),b=c?H[c[1]-1]:null;if(b!=null){openTree(b,b);return true} /* links shared before chapters were removed */
-  if(L.some(p=>p.id===h)){go(h);return true}}
-addEventListener('hashchange',()=>route(location.hash.slice(1)));
-route(location.hash.slice(1))||go('cover');
+  if(h==='contents')h='cover';if(L.some(p=>p.id===h)){go(h);return true}}
+const arrive=y=>{popping=true;route(location.hash.slice(1))||go('cover');popping=false;if(y)el.scrollTop=y};
+addEventListener('popstate',e=>{if(quiet){quiet=false;mark(L[cur].id);return}
+  if((dlg.open||menu.open)&&!e.state?.sheet){menu.close();dlg.close();return}if(!e.state)try{history.replaceState({d:1},'')}catch(_){}arrive(e.state?.y)});
+arrive();
 }</script>
 
 </body>
