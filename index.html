@@ -384,7 +384,7 @@ L.push({id:'related',t:'How are we related?',h:()=>`<h2>How are we related?</h2>
  picker($('#ra',e),'na','First person',i=>{st.a=i;r()},st.a);picker($('#rb',e),'nb','Second person',i=>{st.b=i;r()},st.b);r()}});
 L.push({id:'extract',t:'Extract a tree',h:()=>`<h2>Extract a tree</h2><div class="ex"><div>
 <fieldset><legend class="msg" style="color:inherit;padding:0 0 6px">Extract by</legend>${[['one','One family'],['city','City'],['many','Chosen people']].map(m=>`<label><input type="radio" name="mode" id="m-${m[0]}" value="${m[0]}" ${st.mode===m[0]?'checked':''}><span>${m[1]}</span></label>`).join('')}</fieldset><div id="opt"></div></div>
-<div id="xout"><div class="pic" tabindex="0" aria-label="Preview of the extracted tree"><canvas></canvas></div><div class="bar"><button class="go" data-s="pdf">Save PDF</button><button class="go alt" data-s="png">Save image</button><button class="go alt" data-s="csv">Save Excel</button></div><p class="msg" role="status"></p></div></div>`,
+<div id="xout"><div class="pic" tabindex="0" aria-label="Preview of the extracted tree"><canvas></canvas></div><div class="bar"><button class="go" data-s="pdf">Save PDF</button><button class="go alt" data-s="png">Save image</button><button class="go alt" data-s="csv">Save Excel</button><button class="go alt" data-s="link">Copy link</button></div><p class="msg" role="status"></p></div></div>`,
  on:e=>{let X,title;const o=$('#opt',e),say=m=>$$('.msg',e).pop().textContent=m;
  const r=()=>{say('');mark('extract');const none=st.mode==='one'?st.from==null:st.mode==='city'?!st.city:!st.many.length;$('#xout',e).hidden=none;if(none)return;
   if(st.mode==='one'){X=below(st.from,st.depth);title='Family of '+P[st.from].n;if(st.top){up(st.from).forEach(i=>X.set.add(i));X.root=0}}
@@ -402,7 +402,7 @@ L.push({id:'extract',t:'Extract a tree',h:()=>`<h2>Extract a tree</h2><div class
    picker($('#om',o),'omn','Add a person',i=>{if(!st.many.includes(i))st.many.push(i);f();r()});$$('[data-rm]',o).forEach(b=>b.onclick=()=>{st.many=st.many.filter(i=>i!==+b.dataset.rm);f();r()})};f()}};
  $$('[name=mode]',e).forEach(b=>b.onchange=()=>{st.mode=b.value;opts();r()});opts();r();document.fonts?.load('32px "Yatra One"').then(()=>document.fonts.load('600 16px Mukta')).then(r).catch(()=>{});
  $$('[data-s]',e).forEach(b=>b.onclick=()=>{const f=fileName(title),k=b.dataset.s;
-  if(k==='png')$('canvas',e).toBlob(d=>d?save(f+'.png',d,say):say('This tree is too large for one image. Save it as a PDF instead.'),'image/png');
+  if(k==='link')copy(link(hashOf('extract')),say);else if(k==='png')$('canvas',e).toBlob(d=>d?save(f+'.png',d,say):say('This tree is too large for one image. Save it as a PDF instead.'),'image/png');
   else if(k==='pdf')save(f+'.pdf',asPdf(X,title),say);
   else save(f+'.csv',new Blob([asCsv(X)],{type:'text/csv'}),say)})}});
 /* additions and fixes wait in this browser until they are sent */
