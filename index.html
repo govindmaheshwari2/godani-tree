@@ -123,7 +123,7 @@ dl{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:8px 10px;margin:14
 <body>
 <main id="book"></main>
 <nav id="nav" hidden aria-label="Book pages">
-<button id="home" data-go="contents" aria-label="Home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6"/></svg></button><button id="prev">Back</button><select id="jump" aria-label="Go to page"></select><button id="next">Next</button><button id="find">Find</button>
+<button id="home" data-go="contents" aria-label="Home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6"/></svg></button><button id="prev">Back</button><select id="jump" aria-label="Go to page"></select><button id="find">Find</button>
 </nav>
 <dialog id="dlg" aria-label="Details"></dialog>
 <dialog id="menu" aria-label="Choose"></dialog>
@@ -450,6 +450,9 @@ L.push({id:'index',t:'Name index',h:()=>`<h2>Name index</h2><div class="ltr">${[
 /* ---------- turning pages ---------- */
 const book=$('#book'),dlg=$('#dlg');let cur=-1,el=null;
 $('#jump').innerHTML=L.map((p,i)=>`<option value="${i}">${esc(p.t)}</option>`).join('');
+/* Back returns to the last page seen, with the same person's tree */
+let here=null,goingBack=false;const trail=[];
+function back(){const t=trail.pop();goingBack=true;if(t){own=t.own;root=t.root;go(t.n)}else go(cur>1?'contents':'cover');goingBack=false}
 function go(id,after){
   const n=typeof id==='number'?id:L.findIndex(p=>p.id===id);if(n<0||n>=L.length)return;if(dlg.open)dlg.close();
   if(n===cur&&!after&&L[n].id!=='extract'&&L[n].id!=='tree')return;
@@ -457,7 +460,7 @@ function go(id,after){
   e.innerHTML=p.id==='cover'?p.h():`<div class="in">${p.h()}</div>`;$$('.up',book).forEach(x=>x.remove());
   book.append(e);p.on?.(e);el=e;
   if(old){const fwd=n>cur,q=matchMedia('(prefers-reduced-motion:reduce)').matches;if(q||n===cur)old.remove();else if(fwd){old.classList.add('up');old.inert=true;setTimeout(()=>old.remove(),520)}else{e.classList.add('down');setTimeout(()=>{old.remove();e.classList.remove('down')},520)}}
-  cur=n;$('#nav').hidden=!n;$('#jump').value=n;$('#jump').show?.();$('#prev').disabled=!n;$('#next').disabled=n===L.length-1;
+  cur=n;$('#nav').hidden=!n;$('#jump').value=n;$('#jump').show?.();if(here&&!goingBack)trail.push(here);here={n,own,root};
   e.focus({preventScroll:true});try{history.replaceState(null,'','#'+(p.id==='tree'&&own!=null?'p-'+(own+1):p.id))}catch(_){}after?.(e)}
 function person(i){
   const q=P[i],sib=q.p>=0?P[q.p].k.filter(k=>k!==i):[],b=a=>a.map(k=>`<button data-p="${k}">${esc(P[k].n)}</button>`).join('');
@@ -477,7 +480,7 @@ document.addEventListener('click',ev=>{
   else if(b.className==='tog'){const k=b.parentNode.nextElementSibling,o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);k.hidden=o}
   else if('fold' in d){const shut=b.textContent.startsWith('Close');b.textContent=shut?'Open all branches':'Close all branches';if(el.chart){el.chart.fold(shut);return}$$('.tog',el).forEach((t,j)=>{const o=!shut||j===0;t.setAttribute('aria-expanded',o);t.parentNode.nextElementSibling.hidden=!o})}
 });
-$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);$('#jump').onchange=e=>go(+e.target.value);
+$('#prev').onclick=back;$('#jump').onchange=e=>go(+e.target.value);
 $('#find').onclick=()=>{dlg.innerHTML='<button class="x" data-x aria-label="Close">×</button><h2>Find a name</h2><div></div>';picker($('div',dlg),'gname','Type a name',person);dlg.showModal();$('#gname').focus()};
 addEventListener('keydown',e=>{if(dlg.open||menu.open||e.target.closest('input,select,textarea,.pic,.chart,[type=radio]'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft'&&cur)go(cur-1)});
 let t0=null;book.addEventListener('touchstart',e=>{t0=e.touches.length===1&&!e.target.closest('.pic,.chart,input,select')?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
