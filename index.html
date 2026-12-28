@@ -159,11 +159,11 @@ html:not(.mag) .chart{touch-action:pan-x pan-y}
 .sheet svg{position:absolute;left:0;top:0;pointer-events:none}.sheet path{fill:none;stroke:light-dark(#c98a9c,#8a4a5e);stroke-width:1.7}.sheet path.me{stroke:var(--mari);stroke-width:4}
 .bx{position:absolute;background:var(--card);box-shadow:inset 0 0 0 1.5px light-dark(#c98a9c,#8a4a5e);border-radius:9px;text-align:center;font-weight:600;font-size:16px;line-height:20px;padding:5px 0;white-space:nowrap}.bx:hover{background:var(--hi)}.bx.up{box-shadow:inset 0 0 0 2px var(--mari)}
 .bx small{display:block;font-weight:400;font-size:14px;line-height:17px;color:var(--soft);margin:0}
-.bx.chap{color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}.bx.top{background:var(--cloth);color:var(--knot);box-shadow:none}.bx.hl{background:var(--mari);color:#2b0a18;box-shadow:0 0 0 4px color-mix(in srgb,var(--mari) 34%,#0000)}.bx.hl small{color:#2b0a18}
+.bx.chap{color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}.bx.top{background:var(--cloth);color:var(--knot);box-shadow:none}.bx.top small{color:inherit}.bx.hl{background:var(--mari);color:#2b0a18;box-shadow:0 0 0 4px color-mix(in srgb,var(--mari) 34%,#0000)}.bx.hl small{color:#2b0a18}
 .fd{position:absolute;width:24px;height:24px;margin:-2px 0 0 -12px;display:grid;place-items:center;z-index:1}.fd i{width:17px;height:17px;border-radius:50%;background:var(--red);color:var(--card);font:700 14px/16px system-ui;text-align:center}
 .fd[aria-expanded=true] i{background:var(--card);color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
 .gl{position:sticky;left:0;width:0;height:0;z-index:2}.gl span{position:absolute;left:var(--f,0);white-space:nowrap;font-size:14px;line-height:1;padding:6px 9px;color:var(--soft);background:var(--paper);border-radius:0 8px 8px 0}
-.an{position:absolute;box-sizing:border-box;background:var(--card);border:1.5px dashed light-dark(#a98592,#8a4a5e);border-radius:9px;text-align:center;font-weight:600;font-size:16px;line-height:20px;padding:4.5px 0;white-space:nowrap;color:var(--ink)}button.an{color:var(--red)}button.an:hover{background:var(--hi)}.an.src{border-color:#0000;background:none;text-decoration:underline;text-underline-offset:3px}.side span.an{padding:8.5px 0}.side .an.src{padding:10.5px 0}.bef{margin:0 0 18px}.bef summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px}.bef summary::before{content:'+';width:22px;text-align:center;color:var(--mari);font-size:20px}.bef[open] summary::before{content:'−'}.bef p{margin:0 0 6px}.cloth .bef a.ref{color:#fff1e0}.cloth .bef{border:0;padding:0}.cloth .bef summary::after{display:none}.cloth .bef summary{list-style:none;padding:0}.cloth .bef summary::-webkit-details-marker{display:none}
+.an{position:absolute;box-sizing:border-box;background:var(--card);border:1.5px dashed light-dark(#a98592,#8a4a5e);border-radius:9px;text-align:center;font-weight:600;font-size:16px;line-height:20px;padding:4.5px 0;white-space:nowrap;color:var(--ink)}button.an{color:var(--red)}button.an:hover{background:var(--hi)}.an.src{border-color:#0000;background:none;text-decoration:underline;text-underline-offset:3px}.side span.an{padding:8.5px 0}.side .an.src{padding:10.5px 0}.bef{margin:0 0 18px}.bef summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px}.bef summary::before{content:'+';width:22px;text-align:center;color:var(--mari);font-size:20px}.bef[open] summary::before{content:'−'}.bef ol{list-style:none;margin:0 0 8px;padding:0}.bef li{display:flex;align-items:baseline;gap:14px;padding:3px 0;font-weight:600}.bef li small{flex:0 0 74px;font-weight:400;font-size:15px;color:inherit;margin:0}.cloth .bef a.ref{color:#fff1e0}.cloth .bef{border:0;padding:0}.cloth .bef summary::after{display:none}.cloth .bef summary{list-style:none;padding:0}.cloth .bef summary::-webkit-details-marker{display:none}
 .side .bx{padding:10px 0}.zooms .go{white-space:nowrap}
 @media(max-width:759px){#pg .in:has(>.tools){display:flex;flex-direction:column;align-items:stretch}#pg .in>.tools{order:2}}
 .chart.side{overscroll-behavior:contain auto}
@@ -181,7 +181,7 @@ ol.des li{display:grid;grid-template-columns:22px 2.8em minmax(0,1fr);gap:0 10px
 ol.des li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--knot);justify-self:center;z-index:1}
 ol.des li:not(:last-child)::after{content:"";position:absolute;left:9.5px;top:50%;width:3px;height:100%;background:var(--mari)}
 ol.des li:last-child::before{width:20px;height:20px;background:var(--mari);box-shadow:0 0 0 5px color-mix(in srgb,var(--mari) 34%,#0000)}
-ol.des li:is(:first-child,:last-child) .nm{font:400 32px/1.15 "Rozha One",serif;color:var(--mari)}ol.des li .nm small{font-family:Mukta,sans-serif;color:var(--knot)}ol.des li .nm:hover{background:#0003}
+ol.des li:is(:first-child,:last-child) .nm{font:400 32px/1.15 "Rozha One",serif;color:var(--mari)}ol.des li:first-child .nm small{display:block;line-height:1.3;margin:0}ol.des li .nm small{font-family:Mukta,sans-serif;color:var(--knot)}ol.des li .nm:hover{background:#0003}
 ol.des li>small{color:#ffd9cb;font-size:16px}
 .towns{display:grid;gap:0 56px;align-items:start}@media(min-width:860px){.towns{grid-template-columns:repeat(2,minmax(0,1fr))}}.towns details{scroll-margin-top:12px}.towns summary{display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-height:58px;padding-right:42px}.towns summary b{font:400 25px/1.3 "Rozha One",Mukta,serif;color:var(--red)}.towns summary span{margin:0;flex:none;font-size:16px}.towns summary::after{top:23px}.towns details[open] summary::after{top:28px}
 /* one dot for each name */
@@ -351,10 +351,11 @@ new MutationObserver(()=>$$('select').forEach(dropdown)).observe(document.body,{
 const ICON={home:'M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6',tree:'M12 7v5M5 17v-5h14v5M9.5 4.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M2.7 19.3a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0-4.6 0M16.7 19.3a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0-4.6 0',related:'M5.5 8a3 3 0 1 0 6 0a3 3 0 1 0-6 0M2.5 20c0-4 2.3-6 6-6s6 2 6 6M15 5.3a3 3 0 0 1 0 5.4M17 14.4c2.9.6 4.5 2.5 4.5 5.6',extract:'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M12 8v8M8 12h8',more:'M4 7h16M4 12h16M4 17h16',back:'M15 5l-7 7 7 7',find:'M4 10.5a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0-13 0M15.5 15.5 21 21',pdf:'M12 4v11M7 10.5l5 5 5-5M4 20h16',share:'M12 15V4M7.5 8 12 3.5 16.5 8M5 12v8h14v-8',link:'M10 14a4 4 0 0 0 5.7 0l3.5-3.5a4 4 0 0 0-5.7-5.7L12 6.3M14 10a4 4 0 0 0-5.7 0l-3.5 3.5a4 4 0 0 0 5.7 5.7l1.5-1.5',png:'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',csv:'M4 5h16v14H4zM4 10h16M4 14.5h16M10 5v14',x:'M6 6l12 12M18 6 6 18'};
 const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
 let toastT=0;const toast=t=>{const n=$('#toast');clearTimeout(toastT);n.classList.toggle('on',!!t);if(!t)return;n.textContent=t;toastT=setTimeout(()=>n.classList.remove('on'),3600)};
-const nm=(i,x='')=>`<button class="nm ${x}" data-p="${i}">${esc(P[i].n)}${P[i].a?' <small>(A)</small>':''}${P[i].pl?`<small>${esc(plc(P[i].pl))}</small>`:''}${P[i].e?'<small>line ended</small>':''}</button>`;
+const nm=(i,x='')=>`<button class="nm ${x}" data-p="${i}">${esc(P[i].n)}${i?'':'<small>(Goyand ji)</small>'}${P[i].a?' <small>(A)</small>':''}${P[i].pl?`<small>${esc(plc(P[i].pl))}</small>`:''}${P[i].e?'<small>line ended</small>':''}</button>`;
 /* ---------- top-to-bottom layout, shared by the page, the image and the PDF ---------- */
 const RH=92,GAP=14,wideScreen=matchMedia('(min-width:760px)');
-const label=i=>P[i].n+(P[i].a?' (A)':''),under2=i=>{const[a,b]=cityOf(P[i].pl);return a?(b?[a,'from '+b]:[a]):P[i].e?['line ended']:[]};
+/* the 1891 history spells Govind ji as Goyand ji */
+const inBook=i=>i?'':' (Goyand ji)',label=i=>P[i].n+(P[i].a?' (A)':''),under2=i=>{if(!i)return['(Goyand ji)'];const[a,b]=cityOf(P[i].pl);return a?(b?[a,'from '+b]:[a]):P[i].e?['line ended']:[]};
 /* kids(i): children to draw. size(i): {w,h}. Subtrees slide together until any row would touch; a parent sits over the middle of its children. */
 function layout(root,kids,size){
   const g0=P[root].g,at={};
@@ -397,18 +398,20 @@ function pinch(n,start,move){
   n.addEventListener('gesturestart',e=>{if(!mag())e.preventDefault()})}
 /* the line before Govind ji, from the 1891 history. These men have no number: Govind ji stays the 1st generation, so no link or number changes. */
 const BEFORE='Hamirsingh,Mundas,Rajsi,Mulchand,Vijairav,Sarang,Askaran,Damodardas,Keshavdas,Jaswantsingh,Gangadhar,Mathuradas,Sujansingh,Sangji,Thakurdas,Valji,Sadaram,Devchand,Pachan,Surajmal'.split(',');
+/* Govind ji is the 1st generation, so these count back from him */
+const goBefore=j=>BEFORE.length-j+' before';
 /* the live chart: drag to move, buttons or Ctrl and wheel to zoom */
 function chart(box,root,stop,side,who){
   const shut=new Set(),mine=who!=null&&who!==root?new Set(up(who)):null;let z=1,T,hl=-1,low=.12,za=0;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const kids=i=>(stop&&stop.has(i))||shut.has(i)?[]:P[i].k;let PX=side?7:70,PT=side?40:30,old=false,B=0;
   /* above Govind ji (or to his left on a phone): one button, which opens the names before him */
-  const before=()=>{if(root)return'';const n=T.at[0],y0=side?n.y+n.h/2+PT:n.y+PT,x0=n.x+PX,W=t=>Math.ceil(inkW(t,0)+20),out=[],at=(tag,cl,t,x,y,w,h,a='')=>out.push(`<${tag} class="an${cl}" ${a} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${t}</${tag}>`);let d='';
+  const before=()=>{if(root)return'';const n=T.at[0],y0=side?n.y+n.h/2+PT:n.y+PT,x0=n.x+PX,W=t=>Math.ceil(Math.max(side&&old?86:0,inkW(t,0)+20)),out=[],gl=[],at=(tag,cl,t,x,y,w,h,a='')=>out.push(`<${tag} class="an${cl}" ${a} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${t}</${tag}>`);let d='';
     if(!old){const w=side?W('Govind ji'):W('Before Govind ji');side?at('button','','Before<br>Govind ji',7,y0-25,w,50,'data-bef aria-expanded="false"'):at('button','','Before Govind ji',x0-w/2,y0-46,w,32,'data-bef aria-expanded="false"');d=side?`M${7+w} ${y0}H${x0-n.w/2}`:`M${x0} ${y0-14}V${y0}`}
-    else{const S='From the 1891 history',go='data-go="history"';if(side){let x=7,w=W(S);at('button',' src',S,x,y0-22,w,44,go);x+=w+16;BEFORE.forEach(t=>{const w=W(t);at('span','',t,x,y0-20,w,40);d+=`M${x+w} ${y0}h16`;x+=w+16});d+=`M${x-16} ${y0}H${x0-n.w/2}`}
-      else{const top=y0-B+4,w=W(S);at('button',' src',S,x0-w/2,top,w,32,go);BEFORE.forEach((t,j)=>{const w=W(t),y=top+(j+1)*46;at('span','',t,x0-w/2,y,w,32);d+=`M${x0} ${y+32}v14`});d+=`M${x0} ${y0-22}V${y0}`}
+    else{const S='From the 1891 history',go='data-go="history"';if(side){let x=7,w=W(S);at('button',' src',S,x,y0-22,w,44,go);x+=w+16;BEFORE.forEach((t,j)=>{const w=W(t);gl.push(`<span style="left:${x}px">${goBefore(j)}</span>`);at('span','',t,x,y0-20,w,40);d+=`M${x+w} ${y0}h16`;x+=w+16});d+=`M${x-16} ${y0}H${x0-n.w/2}`}
+      else{const top=y0-B+4,w=W(S);at('button',' src',S,x0-w/2,top,w,32,go);BEFORE.forEach((t,j)=>{const w=W(t),y=top+(j+1)*46;gl.push(`<span style="top:${y+2}px">${goBefore(j)}</span>`);at('span','',t,x0-w/2,y,w,32);d+=`M${x0} ${y+32}v14`});d+=`M${x0} ${y0-22}V${y0}`}
       out.push(`<button class="fd" data-bef aria-expanded="true" aria-label="Hide the names before Govind ji" style="left:${side?x0-n.w/2-34:x0}px;top:${side?y0:y0-22}px"><i>−</i></button>`)}
-    return`<svg width="${T.W+PX+30}" height="${T.H+PT}" aria-hidden="true"><path d="${d}"/></svg>`+out.join('')};
-  const room=()=>{if(root)return 0;const W=t=>Math.ceil(inkW(t,0)+20);return side?(old?[...BEFORE,'From the 1891 history'].reduce((a,t)=>a+W(t)+16,28):W('Govind ji')+16):old?BEFORE.length*46+68:36};
+    return`<svg width="${T.W+PX+30}" height="${T.H+PT}" aria-hidden="true"><path d="${d}"/></svg>`+(gl.length?`<div class="gl">${gl.join('')}</div>`:'')+out.join('')};
+  const room=()=>{if(root)return 0;const W=t=>Math.ceil(Math.max(side&&old?86:0,inkW(t,0)+20));return side?(old?[...BEFORE,'From the 1891 history'].reduce((a,t)=>a+W(t)+16,28):W('Govind ji')+16):old?BEFORE.length*46+68:36};
   /* on a phone, start with the line to the chosen person and their own family open */
   if(who!=null&&(side||P[root].c>60)){const gp=up(who)[2]??up(who)[1],near=side&&gp!=null&&P[gp].c<=40&&up(who).indexOf(root)>=up(who).indexOf(gp)?under(gp):[];const open=new Set([...up(who),...near,...(P[who].c<=40?under(who):side?[]:P[who].k.filter(k=>P[who].k.length<4))]);under(root).forEach(i=>P[i].k.length&&!open.has(i)&&shut.add(i))}
   box.innerHTML=`<div class="chart${side?' side':''}" tabindex="0" role="region" aria-label="Family chart, ${side?'left to right':'top to bottom'}"><div class="zoom"><div class="sheet"></div></div></div>`;
@@ -470,7 +473,7 @@ const BOOK=P.map(q=>{const n=q.n.toLowerCase(),rest=(of(q).join(' ')+' '+q.near+
 const far=(a,b,m)=>{if(Math.abs(a.length-b.length)>m)return m+1;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]};
 /* returns people, best first. near: they only sound or look alike. city: the words name a city, not a person */
 /* older names people still use for a city */
-const OLD=[[/मुंबई|मुम्बई|बंबई|बम्बई|bombay/g,'mumbai'],[/बेंगलुरु|बैंगलोर|बंगलौर|bengaluru/g,'bangalore'],[/मद्रास|चेन्नई|madras/g,'chennai'],[/कलकत्ता|calcutta/g,'kolkata'],[/गोव(?:िं|िन्)द\s*जी|govindji/g,'govind ji']];
+const OLD=[[/^(goyand|गोयंद|गोयन्द)\s*(ji|जी)?$/,'govind ji'],[/मुंबई|मुम्बई|बंबई|बम्बई|bombay/g,'mumbai'],[/बेंगलुरु|बैंगलोर|बंगलौर|bengaluru/g,'bangalore'],[/मद्रास|चेन्नई|madras/g,'chennai'],[/कलकत्ता|calcutta/g,'kolkata'],[/गोव(?:िं|िन्)द\s*जी|govindji/g,'govind ji']];
 function search(t){
   t=OLD.reduce((x,[a,b])=>x.replace(a,b),t.trim().toLowerCase());const hindi=/[\u0900-\u097f]/.test(t);let w=words(t);const k=w.filter(x=>!SKIP.has(latin(x)));if(k.length)w=k;if(!w.length)return{people:[]};
   const run=(w,N,K,on)=>{const hit=[];BOOK.forEach((b,i)=>{const at=w.findIndex(x=>on(b[N],x));if(at<0||!w.every((x,j)=>j===at||on(b[N],x)||on(b[K],x)))return;
@@ -521,8 +524,10 @@ function join(ids){ // smallest tree holding all of ids
   return{root,set}}
 function below(root,depth){const set=new Set(),go=(i,d)=>{set.add(i);if(d>1)P[i].k.forEach(k=>go(k,d-1))};go(root,depth);return{root,set}}
 const kidsIn=(i,s)=>P[i].k.filter(k=>s.has(k));
+/* in the image and the PDF, the names before Govind ji stand above him: rows of 46 under a line that says where they are from */
+const OLDH=BEFORE.length*46+30;
 function draw(cv,X,title){
-  const T=layout(X.root,i=>kidsIn(i,X.set),sizer(inkW,30,17)),PL=74,PT=104,ctx=cv.getContext('2d');
+  const T=layout(X.root,i=>kidsIn(i,X.set),sizer(inkW,30,17)),PL=74,PT=104+(X.root?0:OLDH),ctx=cv.getContext('2d');
   ctx.font='32px "Rozha One",Mukta,serif';
   const W=Math.max(T.W+PL+28,ctx.measureText(title).width+56,360),Hh=PT+T.H+40,dx=PL+Math.max(0,(W-PL-28-T.W)/2);
   const sc=Math.min(2,Math.sqrt(16e6/(W*Hh)),16000/Hh,16000/W);
@@ -536,13 +541,15 @@ function draw(cv,X,title){
   ctx.textAlign='center';ctx.lineWidth=1.5;
   T.nodes.forEach(n=>{const x=n.x+dx,y=n.y+PT,top=n.i===X.root;ctx.fillStyle=top?'#930c2f':'#ffffff';ctx.beginPath();ctx.roundRect?ctx.roundRect(x-n.w/2,y,n.w,n.h,8):ctx.rect(x-n.w/2,y,n.w,n.h);ctx.fill();ctx.stroke();
     ctx.font=FB;ctx.fillStyle=top?'#fff1e0':'#2b0a18';ctx.fillText(label(n.i),x,y+16);ctx.font=FS;if(!top)ctx.fillStyle='#75535f';under2(n.i).forEach((t,j)=>ctx.fillText(t,x,y+34+j*17))});
+  if(!X.root){const x=T.at[0].x+dx;ctx.font=FS;ctx.fillStyle='#75535f';ctx.fillText('From the 1891 history',x,PT-OLDH+8);
+    BEFORE.forEach((t,j)=>{const y=PT-OLDH+30+j*46;ctx.font=FB;const w=ctx.measureText(t).width+20;ctx.textAlign='start';ctx.font=FS;ctx.fillStyle='#75535f';ctx.fillText(goBefore(j),16,y+16);ctx.textAlign='center';ctx.font=FB;ctx.setLineDash([4,3]);ctx.beginPath();ctx.roundRect?ctx.roundRect(x-w/2,y,w,30,8):ctx.rect(x-w/2,y,w,30);ctx.fillStyle='#ffffff';ctx.fill();ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(x,y+30);ctx.lineTo(x,y+46);ctx.stroke();ctx.fillStyle='#2b0a18';ctx.fillText(t,x,y+16)})}
   ctx.textAlign='start';ctx.font=FS;ctx.fillStyle='#75535f';ctx.fillText('Godani Vanshavali',28,Hh-18);
   return dx+T.at[X.root].x}
 /* one-page PDF drawn with real text and lines, so it stays sharp at any size. HW: Helvetica letter widths, plain then bold. */
 const HW=[[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584],[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584]];
 function asPdf(X,title){
   const tw=(t,z,b)=>[...t].reduce((a,c)=>a+(HW[b][c.charCodeAt(0)-32]??556),0)*z/1000,wd=(t,small)=>small?tw(t,12,0):tw(t,14.5,1);
-  const T=layout(X.root,i=>kidsIn(i,X.set),sizer(wd,30,17)),PL=74,PT=104,W=Math.max(T.W+PL+28,tw(title,30,1)+56,420),Hh=PT+T.H+40,dx=PL+Math.max(0,(W-PL-28-T.W)/2),s=Math.min(.75,14000/W,14000/Hh);
+  const T=layout(X.root,i=>kidsIn(i,X.set),sizer(wd,30,17)),PL=74,PT=104+(X.root?0:OLDH),W=Math.max(T.W+PL+28,tw(title,30,1)+56,420),Hh=PT+T.H+40,dx=PL+Math.max(0,(W-PL-28-T.W)/2),s=Math.min(.75,14000/W,14000/Hh);
   const n=v=>+v.toFixed(2),o=[`${n(s*1e3)/1e3} 0 0 ${n(s*1e3)/1e3} 0 0 cm`],col=h=>[1,3,5].map(i=>n(parseInt(h.slice(i,i+2),16)/255)).join(' ');
   const rect=(x,y,w,h,c,op='f')=>o.push(`${col(c)} rg ${n(x)} ${n(Hh-y-h)} ${n(w)} ${n(h)} re ${op}`);
   const txt=(t,x,y,z,b,c,mid)=>o.push(`BT ${col(c)} rg /F${b+1} ${z} Tf ${n(mid?x-tw(t,z,b)/2:x)} ${n(Hh-y)} Td (${t.replace(/[^\x20-\x7e]/g,'?').replace(/[\\()]/g,'\\$&')}) Tj ET`);
@@ -550,6 +557,8 @@ function asPdf(X,title){
   txt(title,28,58,30,1,'#930c2f');for(let g=T.g0;g<=T.g1;g++)txt(ord(g),16,PT+19+(g-T.g0)*RH,12,0,'#75535f');
   o.push(`${col('#930c2f')} RG 1.6 w`);wires(T).forEach(l=>o.push(`${n(l[0]+dx)} ${n(Hh-l[1]-PT)} m ${n(l[2]+dx)} ${n(Hh-l[3]-PT)} l S`));
   T.nodes.forEach(q=>{const x=q.x+dx,y=q.y+PT,top=q.i===X.root;rect(x-q.w/2,y,q.w,q.h,top?'#930c2f':'#ffffff','B');txt(label(q.i),x,y+20,14.5,1,top?'#fff1e0':'#2b0a18',1);under2(q.i).forEach((t,j)=>txt(t,x,y+38+j*17,12,0,top?'#fff1e0':'#75535f',1))});
+  if(!X.root){const x=T.at[0].x+dx;txt('From the 1891 history',x,PT-OLDH+12,12,0,'#75535f',1);
+    BEFORE.forEach((t,j)=>{const y=PT-OLDH+30+j*46,w=tw(t,14.5,1)+20;txt(goBefore(j),16,y+19,12,0,'#75535f');o.push(`[4 3] 0 d ${col('#930c2f')} RG`);rect(x-w/2,y,w,30,'#ffffff','B');o.push(`[] 0 d ${n(x)} ${n(Hh-y-30)} m ${n(x)} ${n(Hh-y-46)} l S`);txt(t,x,y+20,14.5,1,'#2b0a18',1)})}
   txt('Godani Vanshavali',28,Hh-16,12,0,'#75535f');
   const body=o.join('\n'),ob=['<</Type/Catalog/Pages 2 0 R>>','<</Type/Pages/Kids[3 0 R]/Count 1>>',`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${n(W*s)} ${n(Hh*s)}]/Contents 6 0 R/Resources<</Font<</F1 4 0 R/F2 5 0 R>>>>>>`,'<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>','<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>',`<</Length ${body.length}>>\nstream\n${body}\nendstream`];
   let d='%PDF-1.4\n';const at=ob.map((b,i)=>{const p=d.length;d+=`${i+1} 0 obj\n${b}\nendobj\n`;return p}),x=d.length;
@@ -557,8 +566,8 @@ function asPdf(X,title){
   return new Blob([d],{type:'application/pdf'})}
 const fileName=t=>t.replace(/[^\w ]+/g,'').trim().slice(0,60);
 const order=X=>{const o=[],go=i=>{o.push(i);kidsIn(i,X.set).forEach(go)};go(X.root);return o};
-const asText=(X,t)=>`*${t}*\n`+order(X).map(i=>'   '.repeat(P[i].g-P[X.root].g)+(i===X.root?'':'└ ')+P[i].n+(P[i].pl?` (${P[i].pl})`:'')).join('\n');
-const asCsv=X=>'\ufeff'+[['ID','Name','Generation','Father ID','Father','Lives in','Family from','Adopted (A)','Line ended'],...order(X).map(i=>{const q=P[i],[a,b]=cityOf(q.pl);return[i+1,q.n,q.g,q.p<0?'':q.p+1,q.p<0?'':P[q.p].n,a||'',b||a||'',q.a?'Yes':'',q.e?'Yes':'']})].map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+const asText=(X,t)=>`*${t}*\n`+order(X).map(i=>'   '.repeat(P[i].g-P[X.root].g)+(i===X.root?'':'└ ')+P[i].n+inBook(i)+(P[i].pl?` (${P[i].pl})`:'')).join('\n');
+const asCsv=X=>'\ufeff'+[['ID','Name','Generation','Father ID','Father','Lives in','Family from','Adopted (A)','Line ended'],...order(X).map(i=>{const q=P[i],[a,b]=cityOf(q.pl);return[i+1,q.n+inBook(i),q.g,q.p<0?'':q.p+1,q.p<0?'':P[q.p].n,a||'',b||a||'',q.a?'Yes':'',q.e?'Yes':'']})].map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');
 let saver=null;const hosted=!!window.claude?.use;
 if(hosted)window.claude.use('downloads').then(d=>{saver=d}).catch(()=>{});
 async function save(name,data,say){
@@ -697,7 +706,7 @@ L.push({id:'tree',t:'Family tree',h:()=>own==null?`<h2>Find your tree</h2><div c
  $('[data-chg]',e).onclick=()=>{pick();$('#tname',e).focus()};$('#tfrom',e).onchange=v=>openTree(own,+v.target.value);family(e,root,null,own)}});
 L.push({id:'roots',t:'The first generations',h:()=>`<h2>From Govind ji to the branches</h2><p>Govind ji had two sons, Akheraj and Tharudas. Tap a coloured name to open that branch.</p><div class="bar">${act('pdf','PDF of this chart','data-pdf="roots"','')}${act('pdf','PDF of the whole family','data-pdf="all"')}</div>${stage(1)}`,on:e=>family(e,0,new Set(H))});
 L.push({id:'line',t:'Your line',h:()=>`<h2>Your line from Govind ji</h2><div class="ex"><div><div id="lp"></div><div class="bar" id="lbar"><button class="go" id="lcopy">Copy as text</button><button class="go alt" id="lex">Save as image</button></div></div><div id="lout"></div></div>`,
- on:e=>{const r=()=>{$('#lbar',e).hidden=st.line==null;if(st.line==null){$('#lout',e).innerHTML=WAIT.line();return}const a=up(st.line).reverse();$('#lout',e).innerHTML=`<div class="cloth"><div><details class="bef"><summary>Before Govind ji</summary><p>${BEFORE.join(' → ')} → Govind ji</p>${b91('1891 history, page 3',18)+b91()}</details><ol class="des">${a.map(i=>`<li><small>${ord(P[i].g)}</small>${nm(i)}</li>`).join('')}</ol></div><canvas aria-hidden="true"></canvas></div>`;beside('#lout canvas',e,st.line);mark('line')};
+ on:e=>{const r=()=>{$('#lbar',e).hidden=st.line==null;if(st.line==null){$('#lout',e).innerHTML=WAIT.line();return}const a=up(st.line).reverse();$('#lout',e).innerHTML=`<div class="cloth"><div><details class="bef"><summary>Before Govind ji</summary><ol>${BEFORE.map((t,j)=>`<li><small>${goBefore(j)}</small>${t}</li>`).join('')}</ol>${b91('1891 history, page 3',18)+b91()}</details><ol class="des">${a.map(i=>`<li><small>${ord(P[i].g)}</small>${nm(i)}</li>`).join('')}</ol></div><canvas aria-hidden="true"></canvas></div>`;beside('#lout canvas',e,st.line);mark('line')};
  picker($('#lp',e),'lname','Whose line?',i=>{st.line=i;r()},st.line??undefined);r();const X=()=>({root:0,set:new Set(up(st.line))}),say=toast;
  $('#lcopy',e).onclick=()=>copy(asText(X(),'Line of '+P[st.line].n),say);
  $('#lex',e).onclick=()=>{st.mode='many';st.many=[0,st.line];go('extract')}}});
@@ -900,7 +909,7 @@ function go(id,after){
 function person(i){
   const q=P[i],sib=q.p>=0?P[q.p].k.filter(k=>k!==i):[],b=a=>a.map(k=>`<button data-p="${k}">${esc(P[k].n)}</button>`).join('');
   const row=(t,v)=>v?`<dt>${t}</dt><dd>${v}</dd>`:'';
-  dlg.innerHTML=`<button class="x" data-x aria-label="Close">${ic('x')}</button><h2>${esc(q.n)}</h2><p>${ord(q.g)} generation${q.a?', adopted (A)':''}${q.e?', line ended':''}</p><dl>${row('Father',q.p>=0?b([q.p]):'Surajmal, in the 1891 history')}${row('Siblings',b(sib))}${row('Children',b(q.k))}${row('Grandchildren',b(q.k.flatMap(k=>P[k].k)))}${row('Lives in',esc(plc(q.pl)))}${row('Family',q.c>1&&`${q.c-1} descendants`)}</dl>
+  dlg.innerHTML=`<button class="x" data-x aria-label="Close">${ic('x')}</button><h2>${esc(q.n+inBook(i))}</h2><p>${ord(q.g)} generation${q.a?', adopted (A)':''}${q.e?', line ended':''}</p><dl>${row('Father',q.p>=0?b([q.p]):'Surajmal, in the 1891 history')}${row('Siblings',b(sib))}${row('Children',b(q.k))}${row('Grandchildren',b(q.k.flatMap(k=>P[k].k)))}${row('Lives in',esc(plc(q.pl)))}${row('Family',q.c>1&&`${q.c-1} descendants`)}</dl>
 <div class="pick"><button class="go" data-in="${i}">Open this tree</button><button class="go alt" data-ex="${i}">Extract this family</button><button class="go alt" data-ln="${i}">Line from Govind ji</button><button class="go alt" data-rl="${i}">How are we related?</button><button class="go alt" data-sp="${i}">Share</button><button class="go alt" data-ad="${i}">Add or update a member</button></div>`;
   sheet(dlg);dlg.scrollTop=0;const h=$('h2',dlg);h.id='dt';h.tabIndex=-1;h.focus({preventScroll:true})}
 document.addEventListener('click',ev=>{
