@@ -261,6 +261,7 @@ fieldset :checked+span::after{content:"";position:absolute;left:50%;bottom:4px;t
 .pair label,#lp>label,.hd+.in>.ex>div>fieldset:first-child,.hd+.in>.duo>div>fieldset:first-child,#tp>label{margin-top:0}#lout>.cloth{margin-top:0}.hd>p{max-width:92ch}@media(max-width:600px){.pair:has(input)>:last-child label{margin-top:14px}}
 /* while a person is being changed, the old answer steps back */
 .pair:has(input)~#rout .said,.pair:has(input)~#rout .next,.pair:has(input)~#rout .cmp{opacity:.35;pointer-events:none}
+.by{padding:4px 20px 30px;text-align:center;text-wrap:balance;color:var(--soft)}.by b{color:var(--ink);font-weight:600}
 /* large text */
 dialog dl{grid-template-columns:max-content minmax(0,1fr)!important}
 #home{flex:0 1 auto!important;min-width:0;display:block!important;overflow:hidden;text-overflow:ellipsis}
@@ -645,7 +646,7 @@ const DO=[['related','How are we related?','Choose two people and see both lines
  ['update','Add or update a member','Send a new name or a change on WhatsApp.',knots('M30 11 12 31M30 11v20M30 11l18 20M30 31v18',[[30,11],[12,31],[30,31],[48,31]],'M48 43v14M41 50h14')]];
 L.push({id:'cover',t:'Home',h:()=>`<div class="hero"><div><h1 lang="hi">गोदानी वंशावली</h1><p>${P.length.toLocaleString('en-IN')} names, ${MAXG} generations, all from Govindji.</p><div class="srch" id="fp"></div></div>
 <div class="cloud"><canvas role="img" aria-label="Every name in the family as a dot, on a tree of ${MAXG} generations growing from Govindji"></canvas><div class="cap"></div></div></div>
-<div class="do"><div>${DO.map(x=>`<button data-go="${x[0]}">${x[3]}<b>${x[1]}</b><span>${x[2]}</span></button>`).join('')}</div><div class="less">${['facts','roots','cities','index','share'].map(x=>`<button data-go="${x}">${PAGE[x]}</button>`).join('')}</div></div>${fx.list.length?`<button class="due" data-go="update"><b>You have a change to send</b><span>Open</span></button>`:''}<div class="end"></div>`,
+<div class="do"><div>${DO.map(x=>`<button data-go="${x[0]}">${x[3]}<b>${x[1]}</b><span>${x[2]}</span></button>`).join('')}</div><div class="less">${['facts','roots','cities','index','share'].map(x=>`<button data-go="${x}">${PAGE[x]}</button>`).join('')}</div></div>${fx.list.length?`<button class="due" data-go="update"><b>You have a change to send</b><span>Open</span></button>`:''}<footer class="by">This site is developed and maintained by <b>Govind Godani</b>, son of <b>Ravi Godani</b>.</footer><div class="end"></div>`,
  on:e=>{const cv=$('canvas',e),cap=$('.cap',e),c=cloud(cv,matchMedia('(prefers-reduced-motion:reduce)').matches,opened);opened=true;let held=-1;
   const tell=(i,turn,anew)=>{c.light(i,turn,anew);cap.innerHTML=i<0?'Each dot is a person. Drag to turn the tree, tap a dot to see who it is.':`<span><b>${esc(P[i].n)}</b> ${esc(sub(P[i]))}</span>${i===held?`<button class="go" data-in="${i}" aria-label="Open tree of ${esc(P[i].n)}, ${esc(sub(P[i]))}">Open tree</button>`:''}`};tell(-1);
   const open=i=>{if(e.dataset.off)return;e.dataset.off=1;tell(i);c.dive(i,()=>openTree(i))};
