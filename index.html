@@ -807,7 +807,7 @@ L.push({id:'share',t:'Share with family',h:()=>`<h2>Share with family</h2><div c
 <div id="sgo"><div class="note" id="smsg"></div><div class="bar"><a class="go" id="swa" target="_blank" rel="noopener">Send on WhatsApp</a><button class="go alt" id="slink">Copy link</button><button class="go alt" id="scopy">Copy message</button></div></div>
 <h3>Send one family as a file</h3><div class="bar"><button class="go alt" data-go="extract">Choose a tree</button></div></div>${POT}</div>`,
  on:e=>{const o=$('#sopt',e),say=toast,tr=beside('.pot canvas',e);let url,text;
- const r=()=>{say('');tr?.light(st.sh==='one'&&st.one!=null?st.one:-1,1);const none=st.sh==='one'&&st.one==null;$('#sgo',e).hidden=none;if(none)return;const q=P[st.one];let h='',t=`गोदानी वंशावली, our family tree. ${P.length.toLocaleString('en-IN')} names, ${MAXG} generations. Find yours:`;
+ const r=()=>{say('');tr?.light(st.sh==='one'&&st.one!=null?st.one:-1,1);const none=st.sh==='one'&&st.one==null;$('#sgo',e).hidden=none;if(none)return;const q=P[st.one];let h='',t=`गोदानी वंशावली, our family tree. ${(P.length+BEFORE.length).toLocaleString("en-IN")} names, ${MAXG+BEFORE.length} generations, from Hamirsingh to today. Find yours:`;
   if(st.sh==='one'){h='p-'+(st.one+1);t=`Godani Vanshavali: ${q.n}, ${sub(q)}.`}
   url=link(h);text=t+'\n'+url;$('#smsg',e).innerHTML=esc(text).replace(/[\u0900-\u097f]+(?: [\u0900-\u097f]+)*/g,'<span lang="hi">$&</span>');$('#swa',e).href='https://wa.me/?text='+encodeURIComponent(text)};
  const opts=()=>{o.innerHTML='';
