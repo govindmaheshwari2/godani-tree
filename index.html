@@ -182,7 +182,7 @@ ol.des li:not(:last-child)::after{content:"";position:absolute;left:9.5px;top:50
 ol.des li:last-child::before{width:20px;height:20px;background:var(--mari);box-shadow:0 0 0 5px color-mix(in srgb,var(--mari) 34%,#0000)}
 ol.des li:is(:first-child,:last-child) .nm{font:400 32px/1.15 "Rozha One",serif;color:var(--mari)}ol.des li .nm small{font-family:Mukta,sans-serif;color:var(--knot)}ol.des li .nm:hover{background:#0003}
 ol.des li>small{color:#ffd9cb;font-size:16px}
-.towns{columns:2 360px;column-gap:56px}.towns details{scroll-margin-top:12px;break-inside:avoid}
+.towns{display:grid;gap:0 56px;align-items:start}@media(min-width:860px){.towns{grid-template-columns:repeat(2,minmax(0,1fr))}}.towns details{scroll-margin-top:12px}.towns summary{display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-height:58px;padding-right:42px}.towns summary b{font:400 25px/1.3 "Rozha One",Mukta,serif;color:var(--red)}.towns summary span{margin:0;flex:none;font-size:16px}.towns summary::after{top:23px}.towns details[open] summary::after{top:28px}
 /* one dot for each name */
 .dots{margin-top:14px}.dots>div{display:grid;grid-template-columns:3em minmax(0,1fr) 3em;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--fold)}.dots span{color:var(--soft)}.dots b{text-align:end;font-weight:600}
 .dots p{margin:0;max-width:none;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s);width:calc(var(--n)*(var(--d) + var(--s)));max-width:100%;margin:auto;--n:50;--d:3.4px;--s:1.5px}@media(min-width:1000px){.dots p{--n:125;--d:5.5px;--s:3px}}.dots i{width:var(--d);aspect-ratio:1;border-radius:50%;background:light-dark(#c98a9c,#a35d73)}.dots .m i{background:var(--red)}.dots .m :is(span,b){color:var(--red);font-weight:600}
@@ -216,7 +216,7 @@ dl{display:grid;grid-template-columns:5em minmax(0,1fr);gap:10px 10px;margin:16p
 .pot{display:none}
 @media(min-width:1100px){
 .hero{min-height:min(calc(100dvh - 96px),1000px)}.hero h1{font-size:clamp(84px,9.4vw,186px)}.cloud canvas{width:min(100%,calc(100dvh - 170px),900px)}
-#lout>.cloth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 24px;align-items:start}#lout canvas{width:100%;max-width:620px;aspect-ratio:1;position:sticky;top:20px;justify-self:end;display:block}ol.des li:last-child .nm small{white-space:nowrap}
+#lout>.cloth:not(.rest){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 24px;align-items:start}#lout canvas{width:100%;max-width:620px;aspect-ratio:1;position:sticky;top:20px;justify-self:end;display:block}ol.des li:last-child .nm small{white-space:nowrap}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;align-items:start}
 .pot{display:grid;justify-items:center;margin:0;padding-bottom:30px}.pot canvas{width:min(100%,560px,calc(100dvh - 300px));aspect-ratio:1;display:block}
 .do>div:first-child{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:repeat(3,1fr)}
@@ -226,7 +226,7 @@ dl{display:grid;grid-template-columns:5em minmax(0,1fr);gap:10px 10px;margin:16p
 .do button:first-child svg path{stroke:#ffffff59}.do button:first-child svg circle{fill:var(--knot)}.do button:first-child svg :is(.y,.g){fill:var(--mari)}
 }
 @media(max-width:1099px){#lout canvas{display:none}}
-@media(min-width:1500px){.in{max-width:1500px}.ex{grid-template-columns:420px minmax(0,1fr)}}
+@media(min-width:1500px){.in{max-width:1728px}.ex{grid-template-columns:420px minmax(0,1fr)}}
 .sel{box-shadow:inset 4px 0 0 light-dark(#0000,#ffb81c)}
 .hero input{background:#fffaf6;color:#2b0a18}.hero input::placeholder{color:#75535f}
 /* a chosen option is marigold, like a chosen person; a button that acts is red */
@@ -242,7 +242,7 @@ fieldset :checked+span{background:var(--hi);color:var(--ink);box-shadow:inset 0 
 @media(max-width:600px){.bar:not(.acts)>.go{flex:1 1 auto;padding-inline:10px}}
 /* interesting facts */
 .facts q{quotes:none;white-space:nowrap}.facts{display:grid;gap:14px;margin:18px 0 34px}.facts>section{background:var(--card);border-radius:18px;padding:22px 20px;display:flex;flex-direction:column;align-items:flex-start}.facts h3{font-size:clamp(25px,7vw,30px);line-height:1.14;margin:0;text-wrap:balance}.facts p{margin:8px 0 0;max-width:56ch}.facts .go{margin-top:16px}
-.sp{display:block;width:100%;min-width:0;margin-bottom:20px;overflow:visible}.sp path{fill:none;stroke:var(--red);stroke-width:6.4;stroke-linecap:round}.sp .w{stroke:light-dark(#dcb9c4,#6f3349);stroke-width:1.6}.sp .y{stroke:var(--mari)}section>.sp{max-width:300px}.facts .meet path:not(.w){stroke-width:13}.first .y{stroke-width:9!important}
+.sp{display:block;width:100%;min-width:0;margin-bottom:20px;overflow:visible}.sp path{fill:none;stroke:var(--red);stroke-width:6.4;stroke-linecap:round}.sp .w{stroke:light-dark(#dcb9c4,#6f3349);stroke-width:1.6}.sp .y{stroke:var(--mari)}section>.sp{max-width:300px}.facts>section>.sp[style]{flex:none!important;max-width:calc(var(--c)*12px)}.facts .meet path:not(.w){stroke-width:13}.first .y{stroke-width:9!important}
 .facts .red{background:var(--weave),var(--cloth);color:var(--knot)}.facts .red :is(h3,p){color:inherit}.facts .red h3{color:var(--mari);font-size:clamp(31px,8.6vw,54px)}.sides{display:flex;gap:16px;width:100%}.red .sp path{stroke:var(--knot)}.red .sp path.y{stroke:var(--mari)}
 .facts .mari{background:var(--mari);color:#2b0a18}.facts .mari :is(h3,p){color:#2b0a18}.mari .sp path{stroke:#760723}.mari .sp .w{stroke:#a4660a}.mari .sp .y{stroke:#fff}.mari .sp path:not(.w){stroke-width:11}
 .ends{width:100%;margin-bottom:20px}.ends div{display:grid;grid-template-columns:3.4em repeat(16,minmax(0,1fr));align-items:center;justify-items:center}.ends b{justify-self:start;font-weight:600}.ends i{width:calc(var(--v)*min(100%,46px)*1.25);aspect-ratio:1;border-radius:50%;background:light-dark(#c98a9c,#a35d73);margin:3px 0}.ends .m{background:var(--red)}.ends small{color:var(--soft);font-size:12px}
@@ -253,8 +253,9 @@ fieldset :checked+span{background:var(--hi);color:var(--ink);box-shadow:inset 0 
 /* pages waiting for a name */
 .rest{display:grid;place-items:center;margin-top:26px;padding:clamp(26px,5vw,56px) 20px calc(clamp(26px,5vw,56px) + 26px)}.rest svg{width:min(100%,520px);max-height:min(46dvh,420px)}.rest path{fill:none;stroke:#ffffff52;stroke-width:1.3}.rest circle{fill:var(--knot)}.rest .y{fill:var(--mari)}.rest .f{stroke:var(--mari);stroke-width:1.3;stroke-dasharray:.1 3.4;stroke-linecap:round;stroke-width:1.8}
 .ex .rest{margin-top:0}
-@media(max-width:1099px){.seek .pot{display:grid;justify-items:center;margin-top:24px;padding:8px 0 44px}.seek .pot canvas{width:min(100%,44dvh);aspect-ratio:1;display:block}}
+@media(max-width:1099px){.ask:has(#fform:not(:empty)) .pot,.ask #yl:not([hidden])+.pot{display:none!important}:is(.seek,.ask) .pot{display:grid;justify-items:center;margin-top:24px;padding:8px 0 44px}:is(.seek,.ask) .pot canvas{width:min(100%,44dvh);aspect-ratio:1;display:block}}
 .big{font:400 clamp(84px,9vw,128px)/.95 "Rozha One",serif;color:var(--red);margin:6px 0 10px;break-after:avoid}
+.pair label,#lp>label,.hd+.in>.ex>div>fieldset:first-child,.hd+.in>.duo>div>fieldset:first-child,#tp>label{margin-top:0}#lout>.cloth{margin-top:0}.hd>p{max-width:92ch}@media(max-width:600px){.pair:has(input)>:last-child label{margin-top:14px}}
 /* large text */
 dialog dl{grid-template-columns:max-content minmax(0,1fr)!important}
 #home{flex:0 1 auto!important;min-width:0;display:block!important;overflow:hidden;text-overflow:ellipsis}
@@ -692,10 +693,10 @@ keep();
 const who=i=>`${P[i].n}, ${sub(P[i])} (no. ${i+1})`;
 const now=(i,w)=>w==='Name'?P[i].n:w==='City'?plc(P[i].pl)||'no city yet':w==='Father'?(P[i].p>=0?P[P[i].p].n:'none'):w==='Children or siblings'?'children '+(P[i].k.map(k=>P[k].n).join(', ')||'none'):'';
 L.push({id:'update',t:'Add or update a member',h:()=>`<h2>Add or update a member</h2><p>Make a list here and send it on WhatsApp. Someone in the family then puts it in the book by hand.</p>
-<div class="duo"><div><fieldset><legend>What would you like to do?</legend>${[['add','Add a new member'],['fix','Update a member']].map(m=>`<label><input type="radio" name="fm" id="f-${m[0]}" value="${m[0]}" ${fx.mode===m[0]?'checked':''}><span>${m[1]}</span></label>`).join('')}</fieldset>
+<div class="duo ask"><div><fieldset><legend>What would you like to do?</legend>${[['add','Add a new member'],['fix','Update a member']].map(m=>`<label><input type="radio" name="fm" id="f-${m[0]}" value="${m[0]}" ${fx.mode===m[0]?'checked':''}><span>${m[1]}</span></label>`).join('')}</fieldset>
 <div id="fwho"></div><form id="fform" autocomplete="off"></form></div>
 <div><div id="yl"><h3>Your list</h3><div id="flist"></div></div>${POT}</div></div>`,
- on:e=>{const F=$('#fform',e),T=$('#flist',e),tr=beside('.pot canvas',e);
+ on:e=>{const F=$('#fform',e),T=$('#flist',e),tr=beside('.pot canvas',e,null,1);
  const text=()=>'Godani Vanshavali: additions and updates\n'+(fx.by.trim()?'From: '+fx.by.trim()+'\n':'')+fx.list.map((t,i)=>`${i+1}. ${t}`).join('\n');
  const list=()=>{keep();$('#yl',e).hidden=!fx.list.length;if(!fx.list.length){T.innerHTML='';return}
   T.innerHTML=`<ol class="todo">${fx.list.map((t,i)=>`<li class="sel"><span>${esc(t)}</span><button data-rf="${i}">Remove</button></li>`).join('')}</ol><label for="fby">Your name, so they know who sent it</label><input id="fby" value="${esc(fx.by)}"><div class="bar"><a class="go" id="fwa" target="_blank" rel="noopener">Send on WhatsApp</a><button class="go alt" id="fcopy">Copy message</button><button class="go alt" id="fclear">Clear list</button></div><p id="fnote">Send it to the family group or to whoever updates the book.</p>`;$('#fwa',T).addEventListener('click',()=>{const n=$('#fnote',T);n.innerHTML='<b>Did you send it?</b><span class="bar"><button class="go" data-sent>Yes, clear my list</button><button class="go alt" data-unsent>Not yet</button></span>';$('[data-sent]',n).onclick=()=>{fx.list=[];list();toast('Thank you.')};$('[data-unsent]',n).onclick=()=>n.textContent='Send it to the family group or to whoever updates the book.'});
@@ -729,10 +730,10 @@ L.push({id:'share',t:'Share with family',h:()=>`<h2>Share with family</h2><div c
   if(st.sh==='one')picker(o,'sone','Person',i=>{st.one=st.from=i;st.depth=99;r()},st.one??undefined)};
  $$('[name=sh]',e).forEach(b=>b.onchange=()=>{st.sh=b.value;opts();r()});opts();r();
  $('#slink',e).onclick=()=>copy(url,say);$('#scopy',e).onclick=()=>copy(text,say)}});
-L.push({id:'cities',t:'Cities',h:()=>`<h2>Where the family is</h2><p>Cities are from the 2021 chart.</p><div class="towns">${cities.map(c=>`<details data-c="${esc(c)}"><summary><b>${esc(c)}</b><span>${city[c].l.length?city[c].l.length+(city[c].l.length>1?' live here':' lives here'):city[c].f.length+' came from here'}</span></summary><div class="res"></div></details>`).join('')}</div>`,
+L.push({id:'cities',t:'Cities',h:()=>`<h2>Where the family is</h2><p>Cities are from the 2021 chart.</p><div class="towns">${[cities.slice(0,Math.ceil(cities.length/2)),cities.slice(Math.ceil(cities.length/2))].map(h=>`<div>${h.map(c=>`<details data-c="${esc(c)}"><summary><b>${esc(c)}</b><span>${city[c].l.length?city[c].l.length+(city[c].l.length>1?' live here':' lives here'):city[c].f.length+' came from here'}</span></summary><div class="res"></div></details>`).join('')}</div>`).join('')}</div>`,
  on:e=>$$('details',e).forEach(d=>{const fill=()=>{const c=city[d.dataset.c];if($('.res',d).innerHTML)return;$('.res',d).innerHTML=`<div class="bar"><button class="go alt" data-xc="${esc(d.dataset.c)}">Extract this city’s tree</button></div>`+c.l.map(card).join('')+(c.f.length&&c.l.length?'<p><b>Came from here, living elsewhere</b></p>':'')+c.f.map(card).join('')};d.ontoggle=()=>{if(d.open){fill();st.c=d.dataset.c}else if(st.c===d.dataset.c)st.c=null;mark('cities')};if(d.dataset.c===st.c){fill();d.open=true;requestAnimationFrame(()=>{const l=d.closest('.leaf');if(l&&!l.scrollTop)d.scrollIntoView({block:'start'})})}})});
 /* n dots as one path, filled column by column */
-const spots=(n,rows,k='')=>{const c=Math.ceil(n/rows);let d='';for(let i=0;i<n;i++)d+=`M${(i/rows|0)*10+5} ${i%rows*10+5}h.01`;return`<svg class="sp ${k}" viewBox="0 0 ${c*10} ${rows*10}" style="flex:${c}" aria-hidden="true"><path d="${d}"/>${k==='first'?'<path class="y" d="M5 5h.01"/>':''}</svg>`};
+const spots=(n,rows,k='')=>{let m=rows;for(let r=rows;r<=rows+4;r++)if((r-n%r)%r<(m-n%m)%m)m=r;rows=m;const c=Math.ceil(n/rows);let d='';for(let i=0;i<n;i++)d+=`M${(i/rows|0)*10+5} ${i%rows*10+5}h.01`;return`<svg class="sp ${k}" viewBox="0 0 ${c*10} ${rows*10}" style="flex:${c};--c:${c}" aria-hidden="true"><path d="${d}"/>${k==='first'?'<path class="y" d="M5 5h.01"/>':''}</svg>`};
 const chain=n=>`<svg class="sp" viewBox="0 0 ${n*20} 20" aria-hidden="true"><path class="w" d="M10 10H${n*20-10}"/><path d="${Array.from({length:n},(_,i)=>`M${i*20+10} 10h.01`).join('')}"/><path class="y" d="M10 10h.01M${n*20-10} 10h.01"/></svg>`;
 const and=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1],num=n=>n.toLocaleString('en-IN'),NUM=['no','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'],say9=n=>NUM[n]||num(n);
 /* what the whole family shares. Every fact is worked out from the book, so it stays true when names are added.
@@ -744,7 +745,7 @@ L.push({id:'facts',t:'Interesting facts',h:()=>{
  const end=['das','lal','kumar'].map(x=>{const v=g.map((_,i)=>P.filter(q=>q.g===i+1&&q.n.toLowerCase().endsWith(x)).length);return{x,v,at:v.indexOf(Math.max(...v))+1}});
  const f=(k,h,t,pic='',b='')=>`<section class="${k}">${pic}<h3>${h}</h3><p>${t}</p>${b}</section>`,go1=(a,t)=>`<button class="go alt" ${a}>${t}</button>`;
  return `<h2>Interesting facts</h2><p>What all of us have in common.</p><div class="facts">`
- +f('red wide','We all come from Govindji',`${num(P.length)} names, and every line goes back to him. He is the one yellow dot.`,`<div class="sides">${spots(P.length,17,'first')}</div>`)
+ +f('red wide','We all come from Govindji',`${num(P.length)} names, and every line goes back to him. He is the one yellow dot.`,`<div class="sides">${spots(P.length,innerWidth<600?32:11,'first')}</div>`)
  +f('mari','Any two of us are related','Pick any two names in the book. Go up far enough and both lines meet.','<svg class="sp meet" viewBox="0 0 200 74" aria-hidden="true"><path class="w" d="M20 62 60 37 100 12 140 37 180 62"/><path d="M20 62h.01M60 37h.01M140 37h.01M180 62h.01"/><path class="y" d="M100 12h.01"/></svg>',go1('data-go="related"','Try it with two names'))
  +f('',`${say9(MAXG)[0].toUpperCase()+say9(MAXG).slice(1)} generations, one line`,`The youngest names here are ${MAXG-1} steps from Govindji, and the book has every name in between.`,chain(MAXG),go1('data-go="line"','See your line'))
  +f('',`One family, ${cities.length} cities`,'Wherever you are, there may be a Godani closer than you think.',spots(cities.length,5),go1('data-go="cities"','Find family in a city'))
