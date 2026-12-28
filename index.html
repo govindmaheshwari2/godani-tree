@@ -177,11 +177,11 @@ html:not(.mag) .chart{touch-action:pan-x pan-y}
 .res{margin-top:4px}.res button{display:block;width:100%;padding:9px 10px;border-bottom:1px solid var(--fold);min-height:50px;line-height:1.3;font-weight:600}.res button:hover,.res button:focus-visible{background:var(--hi)}.res button:focus-visible{outline-offset:-3px}.res small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
 .sel{background:var(--hi);padding:10px 14px;border-radius:10px;display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:6px}.sel button{text-decoration:underline;text-underline-offset:4px;min-height:44px;margin:-6px -8px;padding:0 8px;flex:none;font-weight:600}
 ol.des{list-style:none;padding:0;margin:0}#lout>.cloth{margin:4px 0 0;padding-bottom:40px}
-ol.des li{display:grid;grid-template-columns:22px 2.8em minmax(0,1fr);gap:0 10px;align-items:center;min-height:46px;position:relative;font-size:20px}
+ol.des li{display:grid;grid-template-columns:22px 2.3em minmax(0,1fr);gap:0 10px;align-items:center;min-height:46px;position:relative;font-size:20px}
 ol.des li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--knot);justify-self:center;z-index:1}
 ol.des li:not(:last-child)::after{content:"";position:absolute;left:9.5px;top:50%;width:3px;height:100%;background:var(--mari)}
 ol.des li:last-child::before{width:20px;height:20px;background:var(--mari);box-shadow:0 0 0 5px color-mix(in srgb,var(--mari) 34%,#0000)}
-ol.des li:is(:first-child,:last-child) .nm{font:400 32px/1.15 "Rozha One",serif;color:var(--mari)}ol.des li:first-child .nm small{display:block;line-height:1.3;margin:0}ol.des li .nm small{font-family:Mukta,sans-serif;color:var(--knot)}ol.des li .nm:hover{background:#0003}
+ol.des li:is(:first-child,:last-child) .nm{font:400 clamp(21px,7.2vw,32px)/1.15 "Rozha One",serif;color:var(--mari)}ol.des li:first-child .nm small{display:block;line-height:1.3;margin:0}ol.des li .nm small{font-family:Mukta,sans-serif;color:var(--knot)}ol.des li .nm:hover{background:#0003}
 ol.des li>small{color:#ffd9cb;font-size:16px}
 .towns{display:grid;gap:0 56px;align-items:start}@media(min-width:860px){.towns{grid-template-columns:repeat(2,minmax(0,1fr))}}.towns details{scroll-margin-top:12px}.towns summary{display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-height:58px;padding-right:42px}.towns summary b{font:400 25px/1.3 "Rozha One",Mukta,serif;color:var(--red)}.towns summary span{margin:0;flex:none;font-size:16px}.towns summary::after{top:23px}.towns details[open] summary::after{top:28px}
 /* one dot for each name */
@@ -355,6 +355,8 @@ const nm=(i,x='')=>`<button class="nm ${x}" data-p="${i}">${esc(P[i].n)}${i?'':'
 /* ---------- top-to-bottom layout, shared by the page, the image and the PDF ---------- */
 const RH=92,GAP=14,wideScreen=matchMedia('(min-width:760px)');
 /* the 1891 history spells Govind ji as Goyand ji */
+/* generations are counted from Hamirsingh, as in the 1891 history, which makes Govind ji the 21st */
+const gen=g=>ord(g+BEFORE.length);
 const inBook=i=>i?'':' (Goyand ji)',label=i=>P[i].n+(P[i].a?' (A)':''),under2=i=>{if(!i)return['(Goyand ji)'];const[a,b]=cityOf(P[i].pl);return a?(b?[a,'from '+b]:[a]):P[i].e?['line ended']:[]};
 /* kids(i): children to draw. size(i): {w,h}. Subtrees slide together until any row would touch; a parent sits over the middle of its children. */
 function layout(root,kids,size){
@@ -396,10 +398,8 @@ function pinch(n,start,move){
   n.addEventListener('touchmove',e=>{if(!s||e.touches.length!==2)return;if(e.cancelable)e.preventDefault();last=at(e);if(!f)f=requestAnimationFrame(()=>{f=0;if(s)move(last[0]/s[0],last[1],last[2])})},{passive:false});
   const end=()=>{s=null};n.addEventListener('touchend',end);n.addEventListener('touchcancel',end);
   n.addEventListener('gesturestart',e=>{if(!mag())e.preventDefault()})}
-/* the line before Govind ji, from the 1891 history. These men have no number: Govind ji stays the 1st generation, so no link or number changes. */
+/* the line before Govind ji, from the 1891 history. They are not in D: people in shared links are numbered from Govind ji. */
 const BEFORE='Hamirsingh,Mundas,Rajsi,Mulchand,Vijairav,Sarang,Askaran,Damodardas,Keshavdas,Jaswantsingh,Gangadhar,Mathuradas,Sujansingh,Sangji,Thakurdas,Valji,Sadaram,Devchand,Pachan,Surajmal'.split(',');
-/* Govind ji is the 1st generation, so these count back from him */
-const goBefore=j=>BEFORE.length-j+' before';
 /* the live chart: drag to move, buttons or Ctrl and wheel to zoom */
 function chart(box,root,stop,side,who){
   const shut=new Set(),mine=who!=null&&who!==root?new Set(up(who)):null;let z=1,T,hl=-1,low=.12,za=0;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -407,8 +407,8 @@ function chart(box,root,stop,side,who){
   /* above Govind ji (or to his left on a phone): one button, which opens the names before him */
   const before=()=>{if(root)return'';const n=T.at[0],y0=side?n.y+n.h/2+PT:n.y+PT,x0=n.x+PX,W=t=>Math.ceil(Math.max(side&&old?86:0,inkW(t,0)+20)),out=[],gl=[],at=(tag,cl,t,x,y,w,h,a='')=>out.push(`<${tag} class="an${cl}" ${a} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${t}</${tag}>`);let d='';
     if(!old){const w=side?W('Govind ji'):W('Before Govind ji');side?at('button','','Before<br>Govind ji',7,y0-25,w,50,'data-bef aria-expanded="false"'):at('button','','Before Govind ji',x0-w/2,y0-46,w,32,'data-bef aria-expanded="false"');d=side?`M${7+w} ${y0}H${x0-n.w/2}`:`M${x0} ${y0-14}V${y0}`}
-    else{const S='From the 1891 history',go='data-go="history"';if(side){let x=7,w=W(S);at('button',' src',S,x,y0-22,w,44,go);x+=w+16;BEFORE.forEach((t,j)=>{const w=W(t);gl.push(`<span style="left:${x}px">${goBefore(j)}</span>`);at('span','',t,x,y0-20,w,40);d+=`M${x+w} ${y0}h16`;x+=w+16});d+=`M${x-16} ${y0}H${x0-n.w/2}`}
-      else{const top=y0-B+4,w=W(S);at('button',' src',S,x0-w/2,top,w,32,go);BEFORE.forEach((t,j)=>{const w=W(t),y=top+(j+1)*46;gl.push(`<span style="top:${y+2}px">${goBefore(j)}</span>`);at('span','',t,x0-w/2,y,w,32);d+=`M${x0} ${y+32}v14`});d+=`M${x0} ${y0-22}V${y0}`}
+    else{const S='From the 1891 history',go='data-go="history"';if(side){let x=7,w=W(S);at('button',' src',S,x,y0-22,w,44,go);x+=w+16;BEFORE.forEach((t,j)=>{const w=W(t);gl.push(`<span style="left:${x}px">${ord(j+1)}</span>`);at('span','',t,x,y0-20,w,40);d+=`M${x+w} ${y0}h16`;x+=w+16});d+=`M${x-16} ${y0}H${x0-n.w/2}`}
+      else{const top=y0-B+4,w=W(S);at('button',' src',S,x0-w/2,top,w,32,go);BEFORE.forEach((t,j)=>{const w=W(t),y=top+(j+1)*46;gl.push(`<span style="top:${y+2}px">${ord(j+1)}</span>`);at('span','',t,x0-w/2,y,w,32);d+=`M${x0} ${y+32}v14`});d+=`M${x0} ${y0-22}V${y0}`}
       out.push(`<button class="fd" data-bef aria-expanded="true" aria-label="Hide the names before Govind ji" style="left:${side?x0-n.w/2-34:x0}px;top:${side?y0:y0-22}px"><i>−</i></button>`)}
     return`<svg width="${T.W+PX+30}" height="${T.H+PT}" aria-hidden="true"><path d="${d}"/></svg>`+(gl.length?`<div class="gl">${gl.join('')}</div>`:'')+out.join('')};
   const room=()=>{if(root)return 0;const W=t=>Math.ceil(Math.max(side&&old?86:0,inkW(t,0)+20));return side?(old?[...BEFORE,'From the 1891 history'].reduce((a,t)=>a+W(t)+16,28):W('Govind ji')+16):old?BEFORE.length*46+68:36};
@@ -420,7 +420,7 @@ function chart(box,root,stop,side,who){
   const draw=()=>{T=(side?layoutSide:layout)(root,kids,sizer(inkW,side?40:30,17));B=room();side?PX=7+B:PT=30+B;const w=T.W+PX+(side?0:30),h=T.H+PT;v.style.height=side?Math.round(Math.min(innerHeight*.7,Math.max(270,h+76)))+'px':Math.round(Math.max(420,Math.min(innerHeight-318,h*Math.max(1,z)+84)))+'px';s.style.width=w+'px';s.style.height=h+'px';s.style.setProperty('--rh',RH+'px');
     s.innerHTML=Array.from({length:T.g1-T.g0+1},(_,j)=>side?`<div class="band" style="left:${j?PX+T.col[j]-14:B}px;width:${T.col[j+1]-T.col[j]+(j?0:PX-B-14)}px;height:${Math.max(h+4000,8000)}px"></div>`:`<div class="band" style="top:${PT-14+j*RH}px;width:${Math.max(w+4000,8000)}px"></div>`).join('')
      +`<svg width="${w}" height="${h}" aria-hidden="true"><path d="${elbows(T,side,PX,PT)}"/>${mine?`<path class="me" d="${elbows(T,side,PX,PT,mine)}"/>`:''}</svg>`
-     +`<div class="gl" aria-hidden="true">${Array.from({length:T.g1-T.g0+1},(_,j)=>`<span style="${side?`left:${j?PX+T.col[j]-13:B}px`:`top:${PT-13+j*RH}px`}">${ord(T.g0+j)}</span>`).join('')}</div>`
+     +`<div class="gl" aria-hidden="true">${Array.from({length:T.g1-T.g0+1},(_,j)=>`<span style="${side?`left:${j?PX+T.col[j]-13:B}px`:`top:${PT-13+j*RH}px`}">${gen(T.g0+j)}</span>`).join('')}</div>`
      +T.nodes.map(n=>{const q=P[n.i],c=stop&&stop.has(n.i),st=`left:${n.x+PX-n.w/2}px;top:${n.y+PT}px;width:${n.w}px;height:${n.h}px`,cl=(n.i===root?' top':'')+(c?' chap':'')+(n.i===hl?' hl':mine?.has(n.i)?' up':'');
        return `<button class="bx nm${cl}" style="${st}" ${c?`data-br="${n.i}"`:`data-p="${n.i}"`}>${esc(label(n.i))}${under2(n.i).map(t=>`<small>${esc(t)}</small>`).join('')}</button>`
         +(q.k.length&&!c&&n.i!==root?`<button class="fd" data-t="${n.i}" aria-expanded="${!shut.has(n.i)}" aria-label="Show or hide the family of ${esc(q.n)}" style="left:${n.x+PX+(side?n.w/2:0)}px;top:${n.y+PT+(side?n.h/2:n.h)}px"><i>${shut.has(n.i)?'+':'−'}</i></button>`:'')}).join('')+before();size()};
@@ -536,13 +536,13 @@ function draw(cv,X,title){
   for(let g=T.g0;g<=T.g1;g++){const y=PT-14+(g-T.g0)*RH;if((g-T.g0)%2===0){ctx.fillStyle='#f8f0f3';ctx.fillRect(0,y,W,RH)}}
   ctx.fillStyle='#930c2f';ctx.fillRect(0,0,W,10);
   ctx.textBaseline='middle';ctx.font='32px "Rozha One",Mukta,serif';ctx.fillText(title,28,50);
-  ctx.font=FS;ctx.fillStyle='#75535f';for(let g=T.g0;g<=T.g1;g++)ctx.fillText(ord(g),16,PT+15+(g-T.g0)*RH);
+  ctx.font=FS;ctx.fillStyle='#75535f';for(let g=T.g0;g<=T.g1;g++)ctx.fillText(gen(g),16,PT+15+(g-T.g0)*RH);
   ctx.strokeStyle='#930c2f';ctx.lineWidth=1.6;ctx.beginPath();wires(T).forEach(l=>{ctx.moveTo(l[0]+dx,l[1]+PT);ctx.lineTo(l[2]+dx,l[3]+PT)});ctx.stroke();
   ctx.textAlign='center';ctx.lineWidth=1.5;
   T.nodes.forEach(n=>{const x=n.x+dx,y=n.y+PT,top=n.i===X.root;ctx.fillStyle=top?'#930c2f':'#ffffff';ctx.beginPath();ctx.roundRect?ctx.roundRect(x-n.w/2,y,n.w,n.h,8):ctx.rect(x-n.w/2,y,n.w,n.h);ctx.fill();ctx.stroke();
     ctx.font=FB;ctx.fillStyle=top?'#fff1e0':'#2b0a18';ctx.fillText(label(n.i),x,y+16);ctx.font=FS;if(!top)ctx.fillStyle='#75535f';under2(n.i).forEach((t,j)=>ctx.fillText(t,x,y+34+j*17))});
   if(!X.root){const x=T.at[0].x+dx;ctx.font=FS;ctx.fillStyle='#75535f';ctx.fillText('From the 1891 history',x,PT-OLDH+8);
-    BEFORE.forEach((t,j)=>{const y=PT-OLDH+30+j*46;ctx.font=FB;const w=ctx.measureText(t).width+20;ctx.textAlign='start';ctx.font=FS;ctx.fillStyle='#75535f';ctx.fillText(goBefore(j),16,y+16);ctx.textAlign='center';ctx.font=FB;ctx.setLineDash([4,3]);ctx.beginPath();ctx.roundRect?ctx.roundRect(x-w/2,y,w,30,8):ctx.rect(x-w/2,y,w,30);ctx.fillStyle='#ffffff';ctx.fill();ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(x,y+30);ctx.lineTo(x,y+46);ctx.stroke();ctx.fillStyle='#2b0a18';ctx.fillText(t,x,y+16)})}
+    BEFORE.forEach((t,j)=>{const y=PT-OLDH+30+j*46;ctx.font=FB;const w=ctx.measureText(t).width+20;ctx.textAlign='start';ctx.font=FS;ctx.fillStyle='#75535f';ctx.fillText(ord(j+1),16,y+16);ctx.textAlign='center';ctx.font=FB;ctx.setLineDash([4,3]);ctx.beginPath();ctx.roundRect?ctx.roundRect(x-w/2,y,w,30,8):ctx.rect(x-w/2,y,w,30);ctx.fillStyle='#ffffff';ctx.fill();ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(x,y+30);ctx.lineTo(x,y+46);ctx.stroke();ctx.fillStyle='#2b0a18';ctx.fillText(t,x,y+16)})}
   ctx.textAlign='start';ctx.font=FS;ctx.fillStyle='#75535f';ctx.fillText('Godani Vanshavali',28,Hh-18);
   return dx+T.at[X.root].x}
 /* one-page PDF drawn with real text and lines, so it stays sharp at any size. HW: Helvetica letter widths, plain then bold. */
@@ -554,11 +554,11 @@ function asPdf(X,title){
   const rect=(x,y,w,h,c,op='f')=>o.push(`${col(c)} rg ${n(x)} ${n(Hh-y-h)} ${n(w)} ${n(h)} re ${op}`);
   const txt=(t,x,y,z,b,c,mid)=>o.push(`BT ${col(c)} rg /F${b+1} ${z} Tf ${n(mid?x-tw(t,z,b)/2:x)} ${n(Hh-y)} Td (${t.replace(/[^\x20-\x7e]/g,'?').replace(/[\\()]/g,'\\$&')}) Tj ET`);
   rect(0,0,W,Hh,'#ffffff');for(let g=T.g0;g<=T.g1;g+=2)rect(0,PT-14+(g-T.g0)*RH,W,RH,'#f8f0f3');rect(0,0,W,10,'#930c2f');
-  txt(title,28,58,30,1,'#930c2f');for(let g=T.g0;g<=T.g1;g++)txt(ord(g),16,PT+19+(g-T.g0)*RH,12,0,'#75535f');
+  txt(title,28,58,30,1,'#930c2f');for(let g=T.g0;g<=T.g1;g++)txt(gen(g),16,PT+19+(g-T.g0)*RH,12,0,'#75535f');
   o.push(`${col('#930c2f')} RG 1.6 w`);wires(T).forEach(l=>o.push(`${n(l[0]+dx)} ${n(Hh-l[1]-PT)} m ${n(l[2]+dx)} ${n(Hh-l[3]-PT)} l S`));
   T.nodes.forEach(q=>{const x=q.x+dx,y=q.y+PT,top=q.i===X.root;rect(x-q.w/2,y,q.w,q.h,top?'#930c2f':'#ffffff','B');txt(label(q.i),x,y+20,14.5,1,top?'#fff1e0':'#2b0a18',1);under2(q.i).forEach((t,j)=>txt(t,x,y+38+j*17,12,0,top?'#fff1e0':'#75535f',1))});
   if(!X.root){const x=T.at[0].x+dx;txt('From the 1891 history',x,PT-OLDH+12,12,0,'#75535f',1);
-    BEFORE.forEach((t,j)=>{const y=PT-OLDH+30+j*46,w=tw(t,14.5,1)+20;txt(goBefore(j),16,y+19,12,0,'#75535f');o.push(`[4 3] 0 d ${col('#930c2f')} RG`);rect(x-w/2,y,w,30,'#ffffff','B');o.push(`[] 0 d ${n(x)} ${n(Hh-y-30)} m ${n(x)} ${n(Hh-y-46)} l S`);txt(t,x,y+20,14.5,1,'#2b0a18',1)})}
+    BEFORE.forEach((t,j)=>{const y=PT-OLDH+30+j*46,w=tw(t,14.5,1)+20;txt(ord(j+1),16,y+19,12,0,'#75535f');o.push(`[4 3] 0 d ${col('#930c2f')} RG`);rect(x-w/2,y,w,30,'#ffffff','B');o.push(`[] 0 d ${n(x)} ${n(Hh-y-30)} m ${n(x)} ${n(Hh-y-46)} l S`);txt(t,x,y+20,14.5,1,'#2b0a18',1)})}
   txt('Godani Vanshavali',28,Hh-16,12,0,'#75535f');
   const body=o.join('\n'),ob=['<</Type/Catalog/Pages 2 0 R>>','<</Type/Pages/Kids[3 0 R]/Count 1>>',`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${n(W*s)} ${n(Hh*s)}]/Contents 6 0 R/Resources<</Font<</F1 4 0 R/F2 5 0 R>>>>>>`,'<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>','<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>',`<</Length ${body.length}>>\nstream\n${body}\nendstream`];
   let d='%PDF-1.4\n';const at=ob.map((b,i)=>{const p=d.length;d+=`${i+1} 0 obj\n${b}\nendobj\n`;return p}),x=d.length;
@@ -567,7 +567,7 @@ function asPdf(X,title){
 const fileName=t=>t.replace(/[^\w ]+/g,'').trim().slice(0,60);
 const order=X=>{const o=[],go=i=>{o.push(i);kidsIn(i,X.set).forEach(go)};go(X.root);return o};
 const asText=(X,t)=>`*${t}*\n`+order(X).map(i=>'   '.repeat(P[i].g-P[X.root].g)+(i===X.root?'':'└ ')+P[i].n+inBook(i)+(P[i].pl?` (${P[i].pl})`:'')).join('\n');
-const asCsv=X=>'\ufeff'+[['ID','Name','Generation','Father ID','Father','Lives in','Family from','Adopted (A)','Line ended'],...order(X).map(i=>{const q=P[i],[a,b]=cityOf(q.pl);return[i+1,q.n+inBook(i),q.g,q.p<0?'':q.p+1,q.p<0?'':P[q.p].n,a||'',b||a||'',q.a?'Yes':'',q.e?'Yes':'']})].map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+const asCsv=X=>'\ufeff'+[['ID','Name','Generation','Father ID','Father','Lives in','Family from','Adopted (A)','Line ended'],...order(X).map(i=>{const q=P[i],[a,b]=cityOf(q.pl);return[i+1,q.n+inBook(i),q.g+BEFORE.length,q.p<0?'':q.p+1,q.p<0?'':P[q.p].n,a||'',b||a||'',q.a?'Yes':'',q.e?'Yes':'']})].map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');
 let saver=null;const hosted=!!window.claude?.use;
 if(hosted)window.claude.use('downloads').then(d=>{saver=d}).catch(()=>{});
 async function save(name,data,say){
@@ -595,7 +595,7 @@ function hashOf(id){
   if(id==='cities'&&st.c)return'cities-'+encodeURIComponent(st.c);
   return id}
 const mark=id=>{if(L[cur]?.id===id)try{history.replaceState(history.state,'','#'+hashOf(id))}catch(_){}};
-const L=[],PAGE={history:'Our history',roots:'The first generations',cities:'Cities',facts:'Interesting facts',index:'Name index',share:'Share with family'};
+const L=[],PAGE={history:'Our history',roots:'Govind ji to the branches',cities:'Cities',facts:'Interesting facts',index:'Name index',share:'Share with family'};
 /* the first page: the whole family as a tree in 3D. Every name is a dot, Govind ji is the root, each generation grows up and out.
    It opens seen from above, ring by ring, then swings down to stand as a tree. Drawn on a plain canvas. */
 /* SHAPE holds two places for each person and for the middle of the branch to them: flat rings, and the standing tree.
@@ -704,9 +704,9 @@ function openTree(i,from){own=i;root=from??topOf(i);go('tree')}
 L.push({id:'tree',t:'Family tree',h:()=>own==null?`<h2>Find your tree</h2><div class="duo seek"><div id="tp"></div>${POT}</div>`:`<div class="th"><div><h2>${esc(P[own].n)}’s family tree</h2><div id="tp"><p class="par">${esc(sub(P[own]).replace(/^c/,'C').replace(/^t/,'T'))}<button data-chg aria-label="Change person">Change</button></p></div></div><div><label for="tfrom">Start the tree from</label><select id="tfrom">${up(own).map((i,d)=>`<option value="${i}" ${i===root?'selected':''}>${esc(P[i].n)}${d?`, ${d===1?'one generation':d+' generations'} up`:''}</option>`).join('')}</select></div></div><div class="acts tools">${act('pdf','Get PDF',`data-pdf="${root}"`,'')}${act('share','Share',`data-sp="${own}"`)}${act('link','Copy link','data-cl')}${act('extract','Extract','data-xt')}</div>${stage(1)}`,
  on:e=>{const pick=()=>picker($('#tp',e),'tname',own==null?'Type your name':'Whose tree?',i=>{if(own==null)iam(i);openTree(i)});if(own==null){pick();beside('.pot canvas',e,null,true);return}
  $('[data-chg]',e).onclick=()=>{pick();$('#tname',e).focus()};$('#tfrom',e).onchange=v=>openTree(own,+v.target.value);family(e,root,null,own)}});
-L.push({id:'roots',t:'The first generations',h:()=>`<h2>From Govind ji to the branches</h2><p>Govind ji had two sons, Akheraj and Tharudas. Tap a coloured name to open that branch.</p><div class="bar">${act('pdf','PDF of this chart','data-pdf="roots"','')}${act('pdf','PDF of the whole family','data-pdf="all"')}</div>${stage(1)}`,on:e=>family(e,0,new Set(H))});
+L.push({id:'roots',t:'Govind ji to the branches',h:()=>`<h2>From Govind ji to the branches</h2><p>Govind ji had two sons, Akheraj and Tharudas. Tap a coloured name to open that branch.</p><div class="bar">${act('pdf','PDF of this chart','data-pdf="roots"','')}${act('pdf','PDF of the whole family','data-pdf="all"')}</div>${stage(1)}`,on:e=>family(e,0,new Set(H))});
 L.push({id:'line',t:'Your line',h:()=>`<h2>Your line from Govind ji</h2><div class="ex"><div><div id="lp"></div><div class="bar" id="lbar"><button class="go" id="lcopy">Copy as text</button><button class="go alt" id="lex">Save as image</button></div></div><div id="lout"></div></div>`,
- on:e=>{const r=()=>{$('#lbar',e).hidden=st.line==null;if(st.line==null){$('#lout',e).innerHTML=WAIT.line();return}const a=up(st.line).reverse();$('#lout',e).innerHTML=`<div class="cloth"><div><details class="bef"><summary>Before Govind ji</summary><ol>${BEFORE.map((t,j)=>`<li><small>${goBefore(j)}</small>${t}</li>`).join('')}</ol>${b91('1891 history, page 3',18)+b91()}</details><ol class="des">${a.map(i=>`<li><small>${ord(P[i].g)}</small>${nm(i)}</li>`).join('')}</ol></div><canvas aria-hidden="true"></canvas></div>`;beside('#lout canvas',e,st.line);mark('line')};
+ on:e=>{const r=()=>{$('#lbar',e).hidden=st.line==null;if(st.line==null){$('#lout',e).innerHTML=WAIT.line();return}const a=up(st.line).reverse();$('#lout',e).innerHTML=`<div class="cloth"><div><details class="bef"><summary>Before Govind ji</summary><ol>${BEFORE.map((t,j)=>`<li><small>${ord(j+1)}</small>${t}</li>`).join('')}</ol>${b91('1891 history, page 3',18)+b91()}</details><ol class="des">${a.map(i=>`<li><small>${gen(P[i].g)}</small>${nm(i)}</li>`).join('')}</ol></div><canvas aria-hidden="true"></canvas></div>`;beside('#lout canvas',e,st.line);mark('line')};
  picker($('#lp',e),'lname','Whose line?',i=>{st.line=i;r()},st.line??undefined);r();const X=()=>({root:0,set:new Set(up(st.line))}),say=toast;
  $('#lcopy',e).onclick=()=>copy(asText(X(),'Line of '+P[st.line].n),say);
  $('#lex',e).onclick=()=>{st.mode='many';st.many=[0,st.line];go('extract')}}});
@@ -715,7 +715,7 @@ L.push({id:'related',t:'How are we related?',h:()=>`<h2>How are we related?</h2>
   const box=(i,c='')=>`<button class="bx ${c}${i===st.a||i===st.b?' me':''}" data-p="${i}">${esc(label(i))}${under2(i).map(t=>`<small>${esc(t)}</small>`).join('')}</button>`,cell=(i,c,more)=>i==null?'<div></div>':`<div class="side ${c}${more!=null?' on':''}">${box(i)}</div>`;
   const cz=/ \(([^)]*cousin[^)]*)\)$/.exec(x.t),bare=cz?x.t.slice(0,cz.index):x.t,ans=bare.replace(', by generation',''),dg=P[st.a].g-P[st.b].g,elder=dg<0?st.a:st.b,more=[Math.abs(dg)>1&&cz&&!/generations/.test(ans)&&`${P[elder].n} is ${Math.abs(dg)} generations above`].filter(Boolean).map(t=>t+'.').join(' ');
   const lo=A.length>1?25:50,hi=B.length>1?75:50;
- $('#rout',e).innerHTML=`<div class="said"><div>${x.hi?`<p class="kin" lang="hi">${x.hi}</p>`:''}<p class="ans">${esc(ans)}</p>${more?`<p>${esc(more)}</p>`:''}${st.a===st.b||x.c===st.a||x.c===st.b?'':`<p>Nearest shared ancestor: <b>${esc(P[x.c].n)}</b>, ${ord(P[x.c].g)} generation.</p>`}</div><div class="bar"><a class="go" target="_blank" rel="noopener" id="rwa">Send on WhatsApp</a><button class="go alt" id="rlink">${ic('link')}Copy link</button></div></div>${st.a===st.b?'':`<div class="cmp"><small class="g0">${ord(g)}</small><div class="both">${box(x.c,'top')}</div><div class="split" style="margin-left:${lo}%;width:${hi-lo}%;background:linear-gradient(90deg,var(--red) ${lo===50?0:hi===50?100:50}%,var(--grn) 0)"></div>${Array.from({length:n-1},(_,j)=>`<small>${ord(g+j+1)}</small>${cell(A[j+1],'a',A[j+2])}${cell(B[j+1],'b',B[j+2])}`).join('')}</div>`}`;
+ $('#rout',e).innerHTML=`<div class="said"><div>${x.hi?`<p class="kin" lang="hi">${x.hi}</p>`:''}<p class="ans">${esc(ans)}</p>${more?`<p>${esc(more)}</p>`:''}${st.a===st.b||x.c===st.a||x.c===st.b?'':`<p>Nearest shared ancestor: <b>${esc(P[x.c].n)}</b>, ${gen(P[x.c].g)} generation.</p>`}</div><div class="bar"><a class="go" target="_blank" rel="noopener" id="rwa">Send on WhatsApp</a><button class="go alt" id="rlink">${ic('link')}Copy link</button></div></div>${st.a===st.b?'':`<div class="cmp"><small class="g0">${gen(g)}</small><div class="both">${box(x.c,'top')}</div><div class="split" style="margin-left:${lo}%;width:${hi-lo}%;background:linear-gradient(90deg,var(--red) ${lo===50?0:hi===50?100:50}%,var(--grn) 0)"></div>${Array.from({length:n-1},(_,j)=>`<small>${gen(g+j+1)}</small>${cell(A[j+1],'a',A[j+2])}${cell(B[j+1],'b',B[j+2])}`).join('')}</div>`}`;
   mark('related');const u=link(hashOf('related'));$('.said',e).insertAdjacentHTML('afterend',`<div class="bar next"><button class="go alt" data-in="${st.b}">Open ${esc(P[st.b].n)}’s tree</button><button class="go alt" data-clr>Compare two others</button></div>`);$('#rwa',e).href='https://wa.me/?text='+encodeURIComponent(ans+'\n'+(/shared ancestor/.test($('.said',e).textContent)?'Nearest shared ancestor: '+P[x.c].n+'\n':'')+'See both lines: '+u);$('#rlink',e).onclick=()=>copy(u,toast)};
  picker($('#ra',e),'na','First person',i=>{st.a=i;r()},st.a);picker($('#rb',e),'nb','Second person',i=>{st.b=i;r()},st.b);r()}});
 L.push({id:'extract',t:'Extract a tree',h:()=>`<h2>Extract a tree</h2><div class="ex"><div>
@@ -871,11 +871,11 @@ L.push({id:'facts',t:'Interesting facts',h:()=>{
  +f('mari','Any two of us are related','Pick any two names in the book. Go up far enough and both lines meet.','<svg class="sp meet" viewBox="0 0 200 74" aria-hidden="true"><path class="w" d="M20 62 60 37 100 12 140 37 180 62"/><path d="M20 62h.01M60 37h.01M140 37h.01M180 62h.01"/><path class="y" d="M100 12h.01"/></svg>',go1('data-go="related"','Try it with two names'))
  +f('',`${say9(MAXG)[0].toUpperCase()+say9(MAXG).slice(1)} generations, one line`,`The youngest names here are ${MAXG-1} steps from Govind ji, and the book has every name in between.`,chain(MAXG),go1('data-go="line"','See your line'))
  +f('',`One family, ${cities.length} cities`,'Wherever you are, there may be a Godani closer than you think.',spots(cities.length,5),go1('data-go="cities"','Find family in a city'))
- +f('',`${num(top)} brothers and cousins`,`Everyone in the ${ord(big)} generation is bhai to everyone else in it, from one end of the tree to the other.`,spots(top,10))
+ +f('',`${num(top)} brothers and cousins`,`Everyone in the ${gen(big)} generation is bhai to everyone else in it, from one end of the tree to the other.`,spots(top,10))
  +f('',`${num(many)} names we share`,`${often.length>1?`${and(often.map(esc))} are`:`${esc(often[0])} is`} shared the most, by ${say9(most)} people${often.length>1?' each':''}.`,spots(many,10),go1('data-go="index"','See all the names'))
- +(back?f('','A name we kept',`There was a ${esc(back.q.n)} in the ${ord(back.q.g-back.d)} generation. ${say9(back.d)[0].toUpperCase()+say9(back.d).slice(1)} generations later, the same line had a ${esc(back.q.n)} again.`,chain(back.d+1),go1(`data-ln="${back.q.i}"`,`See both ${esc(back.q.n)}s`)):'')
- +f('wide','First <q>-das</q>, then <q>-lal</q>, then <q>-kumar</q>',`Our names changed together. ${end.map((z,i)=>`<q>-${z.x}</q> ${i?'':'was most common '}in the ${ord(z.at)}${i?'':' generation'}`).join(', then ')}.`,`<div class="ends">${end.map(z=>`<div><b>-${z.x}</b>${z.v.map((v,i)=>`<i class="${i+1===z.at?'m':''}" style="--v:${Math.sqrt(v/50)}"></i>`).join('')}</div>`).join('')}<div aria-hidden="true"><b></b>${g.map((_,i)=>`<small>${i+1}</small>`).join('')}</div></div>`)
- +`</div><h3>How the family grew</h3><p>One dot for each name, from the chart drawn in 2021.</p><div class="dots">${g.map((v,i)=>`<div class="${v===top?'m':''}"><span>${ord(i+1)}</span><p aria-hidden="true">${'<i></i>'.repeat(v)}</p><b>${v}</b></div>`).join('')}</div>`}});
+ +(back?f('','A name we kept',`There was a ${esc(back.q.n)} in the ${gen(back.q.g-back.d)} generation. ${say9(back.d)[0].toUpperCase()+say9(back.d).slice(1)} generations later, the same line had a ${esc(back.q.n)} again.`,chain(back.d+1),go1(`data-ln="${back.q.i}"`,`See both ${esc(back.q.n)}s`)):'')
+ +f('wide','First <q>-das</q>, then <q>-lal</q>, then <q>-kumar</q>',`Our names changed together. ${end.map((z,i)=>`<q>-${z.x}</q> ${i?'':'was most common '}in the ${gen(z.at)}${i?'':' generation'}`).join(', then ')}.`,`<div class="ends">${end.map(z=>`<div><b>-${z.x}</b>${z.v.map((v,i)=>`<i class="${i+1===z.at?'m':''}" style="--v:${Math.sqrt(v/50)}"></i>`).join('')}</div>`).join('')}<div aria-hidden="true"><b></b>${g.map((_,i)=>`<small>${i+1}</small>`).join('')}</div></div>`)
+ +`</div><h3>How the family grew</h3><p>One dot for each name, from the chart drawn in 2021.</p><div class="dots">${g.map((v,i)=>`<div class="${v===top?'m':''}"><span>${gen(i+1)}</span><p aria-hidden="true">${'<i></i>'.repeat(v)}</p><b>${v}</b></div>`).join('')}</div>`}});
 L.push({id:'index',t:'Name index',h:()=>`<h2>Name index</h2><div class="ltr">${[...new Set(P.map(q=>q.n.replace('Dr. ','')[0]))].sort().map(l=>`<button aria-pressed="false">${l}</button>`).join('')}</div><div class="idx"></div>`,
  on:e=>{const r=l=>{$$('.ltr button',e).forEach(b=>b.setAttribute('aria-pressed',b.textContent===l));$('.idx',e).innerHTML=`<p class="big" aria-hidden="true">${l}</p>`+P.filter(q=>q.n.replace('Dr. ','')[0]===l).sort((a,b)=>a.n<b.n?-1:a.n>b.n?1:a.g-b.g).map(q=>`<div class="res">${card(q.i)}</div>`).join('')};$('.ltr',e).onclick=v=>{const b=v.target.closest('button');if(b){st.l=b.textContent;r(st.l);mark('index')}};r(st.l)}});
 
@@ -909,7 +909,7 @@ function go(id,after){
 function person(i){
   const q=P[i],sib=q.p>=0?P[q.p].k.filter(k=>k!==i):[],b=a=>a.map(k=>`<button data-p="${k}">${esc(P[k].n)}</button>`).join('');
   const row=(t,v)=>v?`<dt>${t}</dt><dd>${v}</dd>`:'';
-  dlg.innerHTML=`<button class="x" data-x aria-label="Close">${ic('x')}</button><h2>${esc(q.n+inBook(i))}</h2><p>${ord(q.g)} generation${q.a?', adopted (A)':''}${q.e?', line ended':''}</p><dl>${row('Father',q.p>=0?b([q.p]):'Surajmal, in the 1891 history')}${row('Siblings',b(sib))}${row('Children',b(q.k))}${row('Grandchildren',b(q.k.flatMap(k=>P[k].k)))}${row('Lives in',esc(plc(q.pl)))}${row('Family',q.c>1&&`${q.c-1} descendants`)}</dl>
+  dlg.innerHTML=`<button class="x" data-x aria-label="Close">${ic('x')}</button><h2>${esc(q.n+inBook(i))}</h2><p>${gen(q.g)} generation${q.a?', adopted (A)':''}${q.e?', line ended':''}</p><dl>${row('Father',q.p>=0?b([q.p]):'Surajmal, in the 1891 history')}${row('Siblings',b(sib))}${row('Children',b(q.k))}${row('Grandchildren',b(q.k.flatMap(k=>P[k].k)))}${row('Lives in',esc(plc(q.pl)))}${row('Family',q.c>1&&`${q.c-1} descendants`)}</dl>
 <div class="pick"><button class="go" data-in="${i}">Open this tree</button><button class="go alt" data-ex="${i}">Extract this family</button><button class="go alt" data-ln="${i}">Line from Govind ji</button><button class="go alt" data-rl="${i}">How are we related?</button><button class="go alt" data-sp="${i}">Share</button><button class="go alt" data-ad="${i}">Add or update a member</button></div>`;
   sheet(dlg);dlg.scrollTop=0;const h=$('h2',dlg);h.id='dt';h.tabIndex=-1;h.focus({preventScroll:true})}
 document.addEventListener('click',ev=>{
