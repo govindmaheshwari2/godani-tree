@@ -787,22 +787,19 @@ L.push({id:'update',t:'Add or update a member',h:()=>`<h2>Add or update a member
  const inp=(k,l,x='')=>`<label for="f${k}">${l}</label><input id="f${k}" data-k="${k}" value="${esc(fx[k])}" ${x}>`;
  const form=()=>{keep();tr?.light(fx.p??-1,1);if(fx.p==null){F.innerHTML='';return}
   F.innerHTML=(fx.mode==='add'?sel('frel',`New member is ${P[fx.p].n}’s`,REL,fx.rel)+inp('name','Name of the new member')+inp('born','Birth year, if you know it','inputmode="numeric" maxlength="4"')+inp('city','City they live in')
-   :sel('fwhat','What needs updating?',FIX,fx.what)+(now(fx.p,fx.what)?`<p>The book now says: <b>${esc(now(fx.p,fx.what))}</b></p>`:'')+inp('right','What should it be?'))+inp('by','Your name, so they know who sent it')+`<div class="bar"><button class="go">Send</button><button type="button" class="go alt" id="fwa">Send on WhatsApp</button></div><p class="msg" role="status"></p><button type="button" class="go alt again" hidden>${fx.mode==='add'?'Add another':'Update something else'}</button>`;
-  $('#fwa',F).onclick=()=>send(true);$('.again',F).onclick=()=>{form();$('#fwho label',e).textContent=ttl();$(fx.mode==='add'?'#fname':'#fright',F).focus()};
+   :sel('fwhat','What needs updating?',FIX,fx.what)+(now(fx.p,fx.what)?`<p>The book now says: <b>${esc(now(fx.p,fx.what))}</b></p>`:'')+inp('right','What should it be?'))+inp('by','Your name, so they know who sent it')+`<div class="bar"><button class="go">Send</button></div><p class="msg" role="status"></p><button type="button" class="go alt again" hidden>${fx.mode==='add'?'Add another':'Update something else'}</button>`;
+  $('.again',F).onclick=()=>{form();$('#fwho label',e).textContent=ttl();$(fx.mode==='add'?'#fname':'#fright',F).focus()};
   $$('[data-k]',F).forEach(x=>x.oninput=()=>{fx[x.dataset.k]=x.value;keep();$('.msg',F).textContent='';$('#fwho label',e).textContent=ttl()});
   const a=$('#frel',F),b=$('#fwhat',F);if(a)a.onchange=()=>{fx.rel=a.value;keep()};if(b)b.onchange=()=>{fx.what=b.value;form()}};
  const ttl=()=>fx.mode==='add'?'Father or husband of '+(fx.name.trim()||'the new member'):'Who would you like to update?';
  const pick=()=>picker($('#fwho',e),'fperson',esc(ttl()),i=>{fx.p=i;form()},fx.p??undefined);
- const send=async wa=>{const add=fx.mode==='add',k=add?'name':'right',val=k=>$('#f'+k,F).value.trim(),x=val(k),m=t=>$('.msg',F).textContent=t;
+ const send=async()=>{const add=fx.mode==='add',k=add?'name':'right',val=k=>$('#f'+k,F).value.trim(),x=val(k),m=t=>$('.msg',F).textContent=t;
   if(!x){m(add?'Enter the name of the new member.':'Enter what it should be.');$('#f'+k,F).focus();return}
   if(add&&val('born')&&!/^\d{4}$/.test(val('born'))){m('Enter the birth year as four digits, such as 2022.');$('#fborn',F).focus();return}
-  const by=val('by'),t=`Godani Vanshavali: ${add?'new member':'update'}\n${by?`From: ${by}\n`:''}`+(add?`ADD ${x}, ${fx.rel.toLowerCase()} of ${who(fx.p)}${val('born')?'. Born '+val('born'):''}${val('city')?'. Lives in '+val('city'):''}`:`UPDATE ${fx.what.toLowerCase()} of ${who(fx.p)}. ${now(fx.p,fx.what)?'Now: '+now(fx.p,fx.what)+'. ':''}Should be: ${x}`);
-  const done=(t,ok)=>{fx.name=fx.born=fx.right=fx.city='';keep();m(t);$('.msg',F).classList.toggle('ok',!!ok);$('.again',F).hidden=false;$('.again',F).scrollIntoView({block:'end'})};
-  /* what was typed stays on the screen, in case WhatsApp did not open, but it is not kept for the next visit */
-  if(wa){Object.assign(document.createElement('a'),{href:'https://wa.me/?text='+encodeURIComponent(t),target:'_blank',rel:'noopener'}).click();return done('In WhatsApp, choose the family group and send it.')}
-  const bar=$('.bar',F),b=$$('button',bar);b.forEach(x=>x.disabled=true);m('Sending…');
-  try{await post([add?'New member':'Update',who(fx.p),add?fx.rel:fx.what,x,add?val('born'):'',add?val('city'):'',by])}catch(_){b.forEach(x=>x.disabled=false);m('It could not be sent. Check your internet and try again, or send it on WhatsApp.');return}
-  if(!bar.isConnected)return;bar.hidden=true;done('Sent. Thank you!',1)};
+  const by=val('by');
+  const bar=$('.bar',F),b=$('button',bar);b.disabled=true;m('Sending…');
+  try{await post([add?'New member':'Update',who(fx.p),add?fx.rel:fx.what,x,add?val('born'):'',add?val('city'):'',by])}catch(_){b.disabled=false;m('It could not be sent. Check your internet and try again.');return}
+  if(!bar.isConnected)return;bar.hidden=true;fx.name=fx.born=fx.right=fx.city='';keep();m('Sent. Thank you!');$('.msg',F).classList.add('ok');const g=$('.again',F);g.hidden=false;g.scrollIntoView({block:'end'})};
  F.onsubmit=v=>{v.preventDefault();send()};
  $$('[name=fm]',e).forEach(b=>b.onchange=()=>{fx.mode=b.value;pick();form()});pick();form()}});
 
