@@ -610,15 +610,19 @@ const SHAPE=(()=>{const N=P.length,lf=[],az=[],flat=[],stand=[];for(let i=N;i--;
   P.forEach((q,i)=>{const t=(q.g-1)/(MAXG-1);flat.push(ring(an[i],t));stand.push(tree(dir[i],t))});
   P.forEach((q,i)=>{const p=Math.max(0,q.p),t=Math.max(0,(q.g-1.5)/(MAXG-1));let d=dir[i].map((v,j)=>v+dir[p][j]);const n=Math.hypot(...d)||1;d=d.map(v=>v/n);flat.push(q.g<5?flat[i].map((v,j)=>(v+flat[p][j])/2):ring((an[i]+an[p])/2,t));
     const m=tree(d,t),o=stand[i].map((v,j)=>(v+stand[p][j])/2);stand.push(m.map((v,j)=>o[j]+(v-o[j])*.5))});
-  return{flat,stand,az}})();
+  /* the names before Govind ji are one winding root under the tree. root[0] is his father Surajmal, the last is Hamirsingh */
+  const bend=t=>[.2*Math.sin(t*3*Math.PI)*Math.min(1,.35+t*2)*(1-.45*t),-.92-.56*t],n=BEFORE.length,run=[0],M=400;for(let m=1;m<=M;m++){const p=bend((m-1)/M),q=bend(m/M);run[m]=run[m-1]+Math.hypot(q[0]-p[0],q[1]-p[1])}
+  const root=BEFORE.map((_,j)=>bend(run.findIndex(v=>v>=run[M]*(j+1)/n-1e-9)/M));
+  return{flat,stand,az,root}})();
 let opened=false,kept=-1; /* the person last lit on Home, while the page is open */
 const FS_='Mukta,system-ui,sans-serif';
 function cloud(cv,calm,again){
-  const ctx=cv.getContext('2d'),TOP2=Math.PI/2,REST=.26,FAR=3.5,N=P.length,sx=new Float32Array(N),sy=new Float32Array(N),sz=new Float32Array(N),sp=new Float32Array(N),mx=new Float32Array(N),my=new Float32Array(N);let tag=null,up3=calm||again?1:0,grow=1,dive=null,lastPaint=0,turnTill=0;
+  const ctx=cv.getContext('2d'),TOP2=Math.PI/2,REST=.26,FAR=3.5,N=P.length,sx=new Float32Array(N),sy=new Float32Array(N),sz=new Float32Array(N),sp=new Float32Array(N),mx=new Float32Array(N),my=new Float32Array(N),RT=[];let tag=null,up3=calm||again?1:0,grow=1,dive=null,lastPaint=0,turnTill=0;
   const LIMB=P.map(q=>Math.min(5,Math.round(Math.log2(q.c)/1.6))),idx=P.map((_,i)=>i),clamp=(v,a,b)=>v<a?a:v>b?b:v,ease=t=>t<.5?4*t*t*t:1-(2-2*t)**3/2;
   let rise=null,S=0,R=0,lit=-1,front=calm||again?MAXG+1:0,rot=calm||again?.5:-1.1,el=calm||again?REST:TOP2,vel=0,aim=null,drift=!calm,seen=true,f=0,t0=0,last=0,intro=!calm&&!again;
-  const place=()=>{const ce=Math.cos(el),se=Math.sin(el),cr=Math.cos(rot),sr=Math.sin(rot),cx=S/2,cy=S/2+R*.07*up3,k=up3;
-    for(let i=0;i<2*N;i++){const a=SHAPE.flat[i],b=SHAPE.stand[i],X=a[0]+(b[0]-a[0])*k,h=a[1]+(b[1]-a[1])*k,Z=a[2]+(b[2]-a[2])*k,x=X*cr-Z*sr,z=X*sr+Z*cr,d=h*se+z*ce,p=FAR/(FAR-d),px=cx+x*p*R,py=cy-(h*ce-z*se)*p*R;
+  const place=()=>{const ce=Math.cos(el),se=Math.sin(el),cr=Math.cos(rot),sr=Math.sin(rot),cx=S/2,cy=S/2-R*.18*up3,k=up3,Q=R*(1-.14*k);
+    SHAPE.root.forEach(([x,h],j)=>{const p=FAR/(FAR-h*se);RT[j]=[cx+x*p*Q,cy-h*ce*p*Q]});
+    for(let i=0;i<2*N;i++){const a=SHAPE.flat[i],b=SHAPE.stand[i],X=a[0]+(b[0]-a[0])*k,h=a[1]+(b[1]-a[1])*k,Z=a[2]+(b[2]-a[2])*k,x=X*cr-Z*sr,z=X*sr+Z*cr,d=h*se+z*ce,p=FAR/(FAR-d),px=cx+x*p*Q,py=cy-(h*ce-z*se)*p*Q;
       if(i<N){sx[i]=px;sy[i]=py;sz[i]=d;sp[i]=p}else{const j=i-N,q=Math.max(0,P[j].p);mx[j]=2*px-(sx[j]+sx[q])/2;my[j]=2*py-(sy[j]+sy[q])/2}}};
   const thread=i=>{const q=P[i].p;ctx.moveTo(sx[q],sy[q]);ctx.quadraticCurveTo(mx[i],my[i],sx[i],sy[i])};
   const paint=()=>{if(!S)return;tag=null;place();const D=Math.min(2,devicePixelRatio||1),line=lit<0?null:up(lit),fam=line&&new Set([...line,...under(lit)]);
@@ -626,6 +630,10 @@ function cloud(cv,calm,again){
     if(dive&&lit>=0){const k=ease(dive.k),z=1+1.7*k;ctx.translate(S/2,S/2);ctx.scale(z,z);ctx.translate(-S/2-(sx[lit]-S/2)*k,-S/2-(sy[lit]-S/2)*k)}
     /* the ground under the root */
     const k=up3;if(k>0){ctx.save();ctx.translate(sx[0],sy[0]+4);ctx.scale(1,Math.max(.14,Math.sin(el)));const G=ctx.createRadialGradient(0,0,0,0,0,R*.6);G.addColorStop(0,`rgba(40,2,14,${.6*k})`);G.addColorStop(1,'rgba(40,2,14,0)');ctx.fillStyle=G;ctx.beginPath();ctx.arc(0,0,R*.6,0,7);ctx.fill();ctx.restore()}
+    /* the root: a smooth line through the 20 names, thinner as it goes back */
+    if(k>.02){const pt=[[sx[0],sy[0]],...RT],on=lit>=0&&!dive,mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];ctx.strokeStyle=on?'#ffb81c':'#f3b995';
+      for(let j=0;j<pt.length-1;j++){const a=j?mid(pt[j-1],pt[j]):pt[0],b=j<pt.length-2?mid(pt[j],pt[j+1]):pt[j+1];ctx.globalAlpha=k*k*.95;ctx.lineWidth=Math.max(1,R*(.034-.028*Math.sqrt(j/pt.length)));ctx.beginPath();ctx.moveTo(...a);ctx.quadraticCurveTo(...pt[j],...b);ctx.stroke()}
+      ctx.globalAlpha=k*k;RT.forEach(([x,y],j)=>{ctx.fillStyle=on||j%2?'#fff1e0':'#ffb81c';ctx.beginPath();ctx.arc(x,y,Math.max(1.5,R*.011),0,7);ctx.fill()});ctx.globalAlpha=1}
     /* branches, thick near the root */
     const B={};for(let i=1;i<N;i++){const g=P[i].g;if(g>front)continue;(B[(g<=4?2:clamp(Math.floor((sz[i]+1)*1.5),0,2))*6+LIMB[i]]||=[]).push(i)}
     for(const k of Object.keys(B).sort((a,b)=>a-b)){const w=k%6,z=k/6|0;ctx.beginPath();B[k].forEach(thread);ctx.lineWidth=Math.max(.6,R*[.0022,.005,.009,.015,.024,.036][w]);ctx.strokeStyle=['#b8454f','#d57a6c','#f3b995'][z];ctx.globalAlpha=(lit<0?1:.4)*[.55,.75,.95][z];ctx.stroke()}
@@ -667,7 +675,9 @@ function cloud(cv,calm,again){
     dive:(i,done)=>{if(calm||!seen||dive){if(!dive)done();return}settle();drift=false;lit=i;grow=1;cv.classList.add('dive');dive={k:0,done:()=>cv.isConnected&&done()};run()},
     /* the gold name, with room for a finger */
     onTag:e=>{const q=cv.getBoundingClientRect(),x=e.clientX-q.left,y=e.clientY-q.top;return !!tag&&x>tag[0]-8&&x<tag[0]+tag[2]+8&&y>tag[1]-8&&y<tag[1]+tag[3]+6},
-    near:e=>{const q=cv.getBoundingClientRect(),x=e.clientX-q.left,y=e.clientY-q.top;let b=-1,m=22**2;for(let i=0;i<N;i++){const v=(sx[i]-x)**2+(sy[i]-y)**2-sz[i]*14;if(v<m&&(sx[i]-x)**2+(sy[i]-y)**2<484){m=v;b=i}}return b}}}
+    near:e=>{const q=cv.getBoundingClientRect(),x=e.clientX-q.left,y=e.clientY-q.top;let b=-1,m=22**2;for(let i=0;i<N;i++){const v=(sx[i]-x)**2+(sy[i]-y)**2-sz[i]*14;if(v<m&&(sx[i]-x)**2+(sy[i]-y)**2<484){m=v;b=i}}
+      /* -2 and below: a name in the root */
+      if(up3===1)RT.forEach(([X,Y],j)=>{const v=(X-x)**2+(Y-y)**2;if(v<m){m=v;b=-2-j}});return b}}}
 /* small drawings made of the same dots and threads */
 const knots=(d,c,m='')=>`<svg viewBox="0 0 60 60" aria-hidden="true"><path d="${d}"/>${m&&`<path class="m" d="${m}"/>`}${c.map(([x,y,k=''])=>`<circle class="${k}" cx="${x}" cy="${y}" r="4.4"/>`).join('')}</svg>`;
 /* what a page will show, until someone is chosen */
@@ -681,16 +691,16 @@ const DO=[['related','How are we related?','Choose two people and see both lines
  ['extract','Extract a tree','Save one family as a PDF, an image or an Excel file.',knots('M30 9v13M30 22 13 36M30 22l17 14M13 36v14M47 36 38 50M47 36l9 14',[[30,9],[30,22],[13,36],[13,50],[47,36,'y'],[38,50,'y'],[56,50,'y']],'M28 28h34v30H28z')],
  ['line','Your line','Every name from Govind ji down to you.',knots('M20 9h22M20 23h26M20 37h20M20 51h28',[[10,9],[10,23],[10,37],[10,51,'y']],'M10 9v42')],
  ['update','Add or update a member','Send a new name or a change on WhatsApp.',knots('M30 11 12 31M30 11v20M30 11l18 20M30 31v18',[[30,11],[12,31],[30,31],[48,31]],'M48 43v14M41 50h14')]];
-L.push({id:'cover',t:'Home',h:()=>`<div class="hero"><div><h1 lang="hi">गोदानी वंशावली</h1><p>${P.length.toLocaleString('en-IN')} names, ${MAXG} generations, all from Govind ji.</p><div class="srch" id="fp"></div></div>
-<div class="cloud"><canvas role="img" aria-label="Every name in the family as a dot, on a tree of ${MAXG} generations growing from Govind ji"></canvas><div class="cap"></div></div></div>
+L.push({id:'cover',t:'Home',h:()=>`<div class="hero"><div><h1 lang="hi">गोदानी वंशावली</h1><p>${(P.length+BEFORE.length).toLocaleString('en-IN')} names, ${MAXG+BEFORE.length} generations, one family.</p><div class="srch" id="fp"></div></div>
+<div class="cloud"><canvas role="img" aria-label="Every name in the family as a dot, on a tree growing from Govind ji, with the ${BEFORE.length} names before him as its root"></canvas><div class="cap"></div></div></div>
 <div class="do"><div>${DO.map(x=>`<button data-go="${x[0]}">${x[3]}<b>${x[1]}</b><span>${x[2]}</span></button>`).join('')}</div><div class="less">${['history','facts','roots','cities','index','share'].map(x=>`<button data-go="${x}">${PAGE[x]}</button>`).join('')}</div></div>${fx.list.length?`<button class="due" data-go="update"><b>You have a change to send</b><span>Open</span></button>`:''}<footer class="by">This site is developed and maintained by <b>Govind Godani</b>, son of <b>Ravi Godani</b>.</footer><div class="end"></div>`,
  on:e=>{const cv=$('canvas',e),cap=$('.cap',e),c=cloud(cv,matchMedia('(prefers-reduced-motion:reduce)').matches,opened);opened=true;let held=-1;
-  const tell=(i,turn,anew)=>{c.light(i,turn,anew);cap.innerHTML=i<0?'Each dot is a person. Drag to turn the tree, tap a dot to see who it is.':`<span><b>${esc(P[i].n)}</b> ${esc(sub(P[i]))}</span>${i===held?`<button class="go" data-in="${i}" aria-label="Open tree of ${esc(P[i].n)}, ${esc(sub(P[i]))}">Open tree</button>`:''}`};tell(-1);
+  const tell=(i,turn,anew)=>{c.light(Math.max(-1,i),turn,anew);cap.innerHTML=i<-1?`<span><b>${BEFORE[BEFORE.length+1+i]}</b> ${ord(BEFORE.length+2+i)} generation, before Govind ji</span>`:i<0?'Each dot is a person, oldest at the root. Drag to turn, tap a dot to see who it is.':`<span><b>${esc(P[i].n)}</b> ${esc(sub(P[i]))}</span>${i===held?`<button class="go" data-in="${i}" aria-label="Open tree of ${esc(P[i].n)}, ${esc(sub(P[i]))}">Open tree</button>`:''}`};tell(-1);
   const open=i=>{if(e.dataset.off)return;e.dataset.off=1;tell(i);c.dive(i,()=>openTree(i))};
   /* a typed name lights up in the tree and stays there, until Open tree is pressed */
   const found=i=>{iam(i);kept=held=i;tell(i,1,1);$('[data-in]',cap).focus({preventScroll:true});const a=cv.getBoundingClientRect(),b=book.getBoundingClientRect();if(a.top<b.top||a.bottom>b.bottom-70)e.scrollBy({top:a.top<b.top?a.top-b.top-10:Math.min(a.top-b.top-10,a.bottom-b.bottom+90),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
   picker($('#fp',e),'fname','Type your name',found,undefined,true);cap.onclick=v=>{const b=v.target.closest('[data-in]');if(b){v.stopPropagation();open(+b.dataset.in)}};
-  cv.onclick=v=>{if(c.moved())return;if(held>=0&&c.onTag(v))return open(held);const i=c.near(v);if(i===held||i<0&&held>=0)return;kept=held=i;$('#fname',e).value='';$('.res',e).innerHTML='';tell(held,1)};cv.onpointermove=v=>{if(v.pointerType==='mouse'&&held<0&&!c.busy()){const i=c.near(v);if(i!==cv.was)tell(cv.was=i)}};cv.onpointerleave=()=>{if(held<0){cv.was=-1;tell(-1)}};
+  cv.onclick=v=>{if(c.moved())return;if(held>=0&&c.onTag(v))return open(held);const i=c.near(v);if(i<-1){kept=held=-1;$('#fname',e).value='';$('.res',e).innerHTML='';cv.was=i;return tell(i)}if(i===held||i<0&&held>=0)return;kept=held=i;$('#fname',e).value='';$('.res',e).innerHTML='';tell(held,1)};cv.onpointermove=v=>{if(v.pointerType==='mouse'&&held<0&&!c.busy()){const i=c.near(v);if(i!==cv.was)tell(cv.was=i)}};cv.onpointerleave=()=>{if(held<0){cv.was=-1;tell(-1)}};
   const res=$('.res',e),peek=v=>{const b=v.target.closest('[data-k]');if(b){held=-1;tell(+b.dataset.k,1)}};res.addEventListener('pointerover',peek);res.addEventListener('focusin',peek);
   $('#fname',e).addEventListener('input',()=>{res.style.maxHeight=Math.max(170,book.getBoundingClientRect().bottom-res.getBoundingClientRect().top-14)+'px';const b=$('[data-k]',res);kept=held=-1;tell(b?+b.dataset.k:-1,1)});if(kept>=0){held=kept;c.light(kept);tell(kept,1)}}});
 /* the tree being looked at */
