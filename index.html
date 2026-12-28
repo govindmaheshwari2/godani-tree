@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <style>[hidden]{display:none!important}</style>
 <title>Godani Vanshavali</title>
-<meta name="claude:search" content="An interactive family tree book of the Godani family, from Govindji through 16 generations. Type a name to open that person's family tree, see a line of descent, work out how two people are related, browse by city, and extract part of the tree as a PDF, image or Excel file. The first page shows every name as a dot on a tree in 3D that turns when dragged, on red bandhani cloth. A share page gives a link to the whole book or one person, and a form collects new members and updates into a message to send. Also called a vanshavali, genealogy or family tree.">
+<meta name="claude:search" content="The Godani family tree, from Govindji down through 16 generations. Type your name to see your family, find out how two people are related, or save a tree as a PDF, image or Excel file.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23930c2f'/%3E%3Cpath d='M9 22 16 10l7 12' fill='none' stroke='%23f3b995' stroke-width='2'/%3E%3Ccircle cx='16' cy='10' r='3.6' fill='%23930c2f' stroke='%23ffb81c' stroke-width='3'/%3E%3Ccircle cx='9' cy='22' r='3.4' fill='%23fff1e0'/%3E%3Ccircle cx='23' cy='22' r='3.4' fill='%23fff1e0'/%3E%3C/svg%3E">
 <meta property="og:title" content="Godani Vanshavali">
@@ -242,14 +242,19 @@ fieldset :checked+span{background:var(--hi);color:var(--ink);box-shadow:inset 0 
 @media(max-width:600px){.bar:not(.acts)>.go{flex:1 1 auto;padding-inline:10px}}
 /* interesting facts */
 .facts q{quotes:none;white-space:nowrap}.facts{display:grid;gap:14px;margin:18px 0 34px}.facts>section{background:var(--card);border-radius:18px;padding:22px 20px;display:flex;flex-direction:column;align-items:flex-start}.facts h3{font-size:clamp(25px,7vw,30px);line-height:1.14;margin:0;text-wrap:balance}.facts p{margin:8px 0 0;max-width:56ch}.facts .go{margin-top:16px}
-.sp{display:block;width:100%;min-width:0;margin-bottom:20px;overflow:visible}.sp path{fill:none;stroke:var(--red);stroke-width:6.4;stroke-linecap:round}.sp .w{stroke:light-dark(#dcb9c4,#6f3349);stroke-width:1.6}.sp .y{stroke:var(--mari)}section>.sp{max-width:300px}.fan path:not(.w){stroke-width:11}
-.facts .red{background:var(--weave),var(--cloth);color:var(--knot)}.facts .red :is(h3,p){color:inherit}.facts .red h3{color:var(--mari);font-size:clamp(31px,8.6vw,54px)}.sides{display:flex;gap:16px;width:100%}.red .sp path{stroke:var(--knot)}.red .sp.y path{stroke:var(--mari)}
+.sp{display:block;width:100%;min-width:0;margin-bottom:20px;overflow:visible}.sp path{fill:none;stroke:var(--red);stroke-width:6.4;stroke-linecap:round}.sp .w{stroke:light-dark(#dcb9c4,#6f3349);stroke-width:1.6}.sp .y{stroke:var(--mari)}section>.sp{max-width:300px}.facts .meet path:not(.w){stroke-width:13}.first .y{stroke-width:9!important}
+.facts .red{background:var(--weave),var(--cloth);color:var(--knot)}.facts .red :is(h3,p){color:inherit}.facts .red h3{color:var(--mari);font-size:clamp(31px,8.6vw,54px)}.sides{display:flex;gap:16px;width:100%}.red .sp path{stroke:var(--knot)}.red .sp path.y{stroke:var(--mari)}
 .facts .mari{background:var(--mari);color:#2b0a18}.facts .mari :is(h3,p){color:#2b0a18}.mari .sp path{stroke:#760723}.mari .sp .w{stroke:#a4660a}.mari .sp .y{stroke:#fff}.mari .sp path:not(.w){stroke-width:11}
 .ends{width:100%;margin-bottom:20px}.ends div{display:grid;grid-template-columns:3.4em repeat(16,minmax(0,1fr));align-items:center;justify-items:center}.ends b{justify-self:start;font-weight:600}.ends i{width:calc(var(--v)*min(100%,46px)*1.25);aspect-ratio:1;border-radius:50%;background:light-dark(#c98a9c,#a35d73);margin:3px 0}.ends .m{background:var(--red)}.ends small{color:var(--soft);font-size:12px}
 @media(min-width:700px){.facts{grid-template-columns:1fr 1fr;gap:18px}.facts .wide{grid-column:1/-1}.facts>section{padding:30px}.facts h3{font-size:32px}.facts>section>.go{margin-top:auto}.facts>section>p:has(+.go){margin-bottom:18px}}
 @media(min-width:1100px){.facts{grid-template-columns:repeat(3,1fr)}.facts .red{padding:40px 44px 44px}}
 @media(max-width:359px){#top{gap:0}#top button{padding-inline:6px}#home{font-size:19px!important}}
 @media(max-height:500px) and (min-width:600px){.hd{padding-block:6px 22px;margin-bottom:10px}.hd .par{margin:0}.th{grid-template-columns:1fr minmax(240px,320px)}.th label{margin:0}}
+/* large text */
+dialog dl{grid-template-columns:max-content minmax(0,1fr)!important}
+#home{flex:0 1 auto!important;min-width:0;display:block!important;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1099px){#tabs button{font-size:min(15px,4.1vw);min-width:0}}
+@media(max-width:600px){.pair{grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6em),1fr))}.pair .sel{height:auto}.pair .sel>span{min-width:0;overflow-wrap:anywhere}.said .bar{display:flex;flex-wrap:wrap}.said .bar .go{flex:1 1 auto;padding-inline:14px}.dd,#menu button{white-space:normal}#menu button span{overflow:visible}}
 /* browsers without light-dark(): anything written with it above needs a plain value here, last */
 @supports not (color:light-dark(red,blue)){.hero{background:var(--weave),radial-gradient(circle at 70% 50%,#ab1238,#0000 62%),var(--cloth)}.facts>section{background:#fff}.facts>.red{background:var(--weave),var(--cloth)}.facts>.mari{background:#ffb81c}.sel{box-shadow:none}}
 </style>
@@ -403,13 +408,13 @@ wideScreen.addEventListener('change',()=>el?.redo?.());
 const act=(k,t,a,alt=' alt')=>`<button class="go${alt}" ${a}>${ic(k)}${t}</button>`;
 const stage=fold=>`<div class="stage"><div class="fam"></div><div class="zooms">${fold?'<button class="go alt" data-fold>Open all</button>':''}<button class="go alt z" data-z="out" aria-label="Zoom out">−</button><button class="go alt z" data-z="in" aria-label="Zoom in">+</button><button class="go alt" data-z="fit">See all</button></div></div>`;
 const of=q=>[q.p>=0&&P[q.p],q.p>=0&&P[q.p].p>=0&&P[P[q.p].p]].filter(Boolean).map(x=>x.n);
-const sub=q=>{const f=of(q);return (f.length?'child of '+f.join(', of '):'the first ancestor')+(q.near?`; ${q.near}`:'')};
+const sub=q=>{const f=of(q);return (f.length?'child of '+f.join(', of '):'the first ancestor')+(q.near?`; ${q.pl?plc(q.pl):'family in '+q.near}`:'')};
 const card=i=>`<button data-p="${i}">${esc(P[i].n)}<small>${esc(sub(P[i]))}</small></button>`;
 const city={};P.forEach(q=>{const[a,b]=cityOf(q.pl);if(a){(city[a]??={l:[],f:[]}).l.push(q.i);if(b)(city[b]??={l:[],f:[]}).f.push(q.i)}});
 const cities=Object.keys(city).sort((a,b)=>city[b].l.length-city[a].l.length||city[b].f.length-city[a].f.length||(a<b?-1:1));
 /* spellings that sound the same get the same key: Shyam and Sham, Keertan and Kirtan. Hindi letters are read as English ones first. */
 const DEV=Object.fromEntries('क k,ख kh,ग g,घ gh,ङ n,च c,छ ch,ज j,झ jh,ञ n,ट t,ठ th,ड d,ढ dh,ण n,त t,थ th,द d,ध dh,न n,प p,फ ph,ब b,भ bh,म m,य y,र r,ल l,व v,श sh,ष sh,स s,ह h,ळ l,अ a,आ a,इ i,ई i,उ u,ऊ u,ए e,ऐ ai,ओ o,औ au,ऋ ri,ा a,ि i,ी i,ु u,ू u,े e,ै ai,ो o,ौ au,ृ ri,ं n,ँ n'.split(',').map(x=>x.split(' ')));
-const latin=t=>[...t.normalize('NFC').replace(/ढ़|ढ(?![\u0900-\u097f])/g,'र्ह').replace(/ड़/g,'र').replace(/़/g,'')].map((c,i,a)=>{const l=DEV[c];if(l==null)return c==='्'?'':c;return /[क-ह]/.test(c)&&!/[ा-ौृ्]/.test(a[i+1]||'')?l+'a':l}).join('');
+const latin=t=>[...t.normalize('NFC').replace(/सिंह/g,'सिंग').replace(/ढ़|ढ(?![\u0900-\u097f])/g,'र्ह').replace(/ड़/g,'र').replace(/़/g,'')].map((c,i,a)=>{const l=DEV[c];if(l==null)return c==='्'?'':c;return /[क-ह]/.test(c)&&!/[ा-ौृ्]/.test(a[i+1]||'')?l+'a':l}).join('');
 const sound=t=>t.toLowerCase().replace(/ph/g,'f').replace(/x/g,'ks').replace(/([bcdgjkpst])h/g,'$1').replace(/ee|ea/g,'i').replace(/oo|ou/g,'u').replace(/w/g,'v').replace(/z/g,'j').replace(/y(?=[^aeiou]|$)/g,'i').replace(/ya/g,'a').replace(/(.)\1+/g,'$1').replace(/(..)a$/,'$1');
 const words=t=>t.split(/[^a-z\u0900-\u097f]+/).filter(Boolean),SKIP=new Set('godani son daughter wife child of shri shree so smt ji bhai bhaiya kaka dada'.split(' '));
 const BOOK=P.map(q=>{const n=q.n.toLowerCase(),rest=(of(q).join(' ')+' '+q.near+' '+q.pl).toLowerCase();return{n,rest,kn:words(n).map(sound).join(' '),kr:words(rest).map(sound).join(' ')}});
@@ -425,12 +430,12 @@ function search(t){
   if(people.length&&people.length<8&&kw.join('').length>3)people=[...new Set([...people,...run(kw,'kn','kr',has)])];
   if(!people.length&&!city){people=run(kw,'kn','kr',has);near=!hindi}
   if(!people.length&&!city){const cut=w.map(x=>sound(latin(x).replace(/^(.{3,}?)(bhai|bai|ji|kumar)$/,'$1')));if(cut.join()!==kw.join())people=run(cut,'kn','kr',has),near=false}
-  if(!people.length&&!city&&kw[0].length>2){near=true;people=run(kw,'kn','kr',(a,x)=>a.split(' ').some(y=>{const m=x.length>6?2:1;return far(x,y,m)<=m||y.length>x.length&&x.length>3&&far(x,y.slice(0,x.length),1)<=1}))}
+  if(!people.length&&!city&&kw[0].length>2){near=true;people=run(kw,'kn','kr',(a,x)=>a.split(' ').some(y=>{const m=x.length>6?2:1;return y.includes(x)||far(x,y,m)<=m||y.length>x.length&&x.length>3&&far(x,y.slice(0,x.length),1)<=1}))}
   return{people,near,city}}
 /* a name picker: calls cb(id) */
 function picker(box,id,label,cb,cur,stay){
   const show=i=>{
-    if(i==null){box.innerHTML=`<label for="${id}">${label}</label><input id="${id}" type="search" autocomplete="off" placeholder="Name, then father or city"><div class="res" aria-live="polite"></div>`;
+    if(i==null){box.innerHTML=`<label for="${id}">${label}</label><input id="${id}" type="search" autocomplete="off" placeholder="Name, father or city"><div class="res" aria-live="polite"></div>`;
       const inp=$('input',box),res=$('.res',box);
       inp.oninput=()=>{const{people:h,near,city}=search(inp.value),typed=inp.value.trim();res.innerHTML=(near&&h.length?'<p>Did you mean</p>':'')+(city?`<button data-ct="${esc(city)}">${esc(city)}<small>Everyone in this city</small></button>`:'')+h.slice(0,8).map(k=>card(k).replace('data-p','data-k')).join('')+(near&&h.length&&L[cur]?.id!=='update'?`<button data-nb="${esc(typed)}">Not here? Add ${esc(typed)}<small>Send it to the family on WhatsApp</small></button>`:'')+(h.length>8?`<p>${h.length-8} more. Add the father's name or city.</p>`:typed&&!h.length&&!city?`<p>No such name in the book.</p><button data-ix="${esc((latin(typed)[0]||'').toUpperCase())}">Look in the name index</button>${L[cur]?.id==='update'?'':`<button data-nb="${esc(typed)}">Add this name<small>Send it to the family on WhatsApp</small></button>`}`:'')};
       box.onkeydown=e=>{const a=$$('[data-k],[data-ct],[data-ix],[data-nb]',res),n=a.indexOf(document.activeElement);if(!a.length)return;
@@ -620,7 +625,7 @@ L.push({id:'cover',t:'Home',h:()=>`<div class="hero"><div><h1 lang="hi">गो�
 let own=null,root=null;try{localStorage.removeItem('godani-own')}catch(_){}
 const topOf=i=>{let t=i;for(let n=0;n<3&&P[t].p>=0&&P[P[t].p].c<=60;n++)t=P[t].p;return t};
 /* kept only while the page is open, and only after the reader types a name */
-let me=null;const iam=i=>{if(st.a==null||st.a===me)st.a=i;if(st.line==null||st.line===me)st.line=i;if(st.one==null||st.one===me){st.one=i;st.from=topOf(i)}me=i};
+let me=null;const iam=i=>{if(st.a==null||st.a===me)st.a=i;if(st.line==null||st.line===me)st.line=i;if(st.one==null||st.one===me){st.one=i;st.from=startOf(i)}me=i};
 /* someone with no children in the book: start three generations up, as on the tree page */
 const startOf=i=>P[i].k.length?i:topOf(i);
 function openTree(i,from){own=i;root=from??topOf(i);go('tree')}
@@ -636,7 +641,7 @@ L.push({id:'line',t:'Your line',h:()=>`<h2>Your line from Govindji</h2><div clas
 L.push({id:'related',t:'How are we related?',h:()=>`<h2>How are we related?</h2><div class="pair"><div id="ra"></div><div id="rb"></div></div><div id="rout"></div>`,
  on:e=>{const r=()=>{if(st.a==null||st.b==null){$('#rout',e).innerHTML=WAIT.related(st.a!=null,st.b!=null);return}const x=relate(st.a,st.b),A=[...x.A].reverse(),B=[...x.B].reverse(),g=P[x.c].g,n=Math.max(A.length,B.length);
   const box=(i,c='')=>`<button class="bx ${c}${i===st.a||i===st.b?' me':''}" data-p="${i}">${esc(label(i))}${under2(i).map(t=>`<small>${esc(t)}</small>`).join('')}</button>`,cell=(i,c,more)=>i==null?'<div></div>':`<div class="side ${c}${more!=null?' on':''}">${box(i)}</div>`;
-  const cz=/ \(([^)]*cousin[^)]*)\)$/.exec(x.t),bare=cz?x.t.slice(0,cz.index):x.t,ans=bare.replace(', by generation',''),dg=P[st.a].g-P[st.b].g,elder=dg<0?st.a:st.b,more=[Math.abs(dg)>1&&cz&&!/generations/.test(ans)&&`${P[elder].n} is ${Math.abs(dg)} generations above`,cz&&cz[1][0].toUpperCase()+cz[1].slice(1)].filter(Boolean).map(t=>t+'.').join(' ');
+  const cz=/ \(([^)]*cousin[^)]*)\)$/.exec(x.t),bare=cz?x.t.slice(0,cz.index):x.t,ans=bare.replace(', by generation',''),dg=P[st.a].g-P[st.b].g,elder=dg<0?st.a:st.b,more=[Math.abs(dg)>1&&cz&&!/generations/.test(ans)&&`${P[elder].n} is ${Math.abs(dg)} generations above`].filter(Boolean).map(t=>t+'.').join(' ');
   const lo=A.length>1?25:50,hi=B.length>1?75:50;
  $('#rout',e).innerHTML=`<div class="said"><div>${x.hi?`<p class="kin" lang="hi">${x.hi}</p>`:''}<p class="ans">${esc(ans)}</p>${more?`<p>${esc(more)}</p>`:''}${st.a===st.b||x.c===st.a||x.c===st.b?'':`<p>Nearest shared ancestor: <b>${esc(P[x.c].n)}</b>, ${ord(P[x.c].g)} generation.</p>`}</div><div class="bar"><a class="go" target="_blank" rel="noopener" id="rwa">Send on WhatsApp</a><button class="go alt" id="rlink">${ic('link')}Copy link</button></div></div>${st.a===st.b?'':`<div class="cmp"><small class="g0">${ord(g)}</small><div class="both">${box(x.c,'top')}</div><div class="split" style="margin-left:${lo}%;width:${hi-lo}%;background:linear-gradient(90deg,var(--red) ${lo===50?0:hi===50?100:50}%,var(--grn) 0)"></div>${Array.from({length:n-1},(_,j)=>`<small>${ord(g+j+1)}</small>${cell(A[j+1],'a',A[j+2])}${cell(B[j+1],'b',B[j+2])}`).join('')}</div>`}`;
   mark('related');const u=link(hashOf('related'));$('.said',e).insertAdjacentHTML('afterend',`<div class="bar next"><button class="go alt" data-in="${st.b}">Open ${esc(P[st.b].n)}’s tree</button><button class="go alt" data-clr>Compare two others</button></div>`);$('#rwa',e).href='https://wa.me/?text='+encodeURIComponent(ans+'\n'+(/shared ancestor/.test($('.said',e).textContent)?'Nearest shared ancestor: '+P[x.c].n+'\n':'')+'See both lines: '+u);$('#rlink',e).onclick=()=>copy(u,toast)};
@@ -671,8 +676,8 @@ try{const o=JSON.parse(localStorage.getItem('godani-fixes')||'{}');for(const k i
 const keep=()=>{document.body.classList.toggle('unsent',!!fx.list.length);try{localStorage.setItem('godani-fixes',JSON.stringify(fx))}catch(_){}};
 keep();
 const who=i=>`${P[i].n}, ${sub(P[i])} (no. ${i+1})`;
-const now=(i,w)=>w==='Name'?P[i].n:w==='City'?plc(P[i].pl)||'not given':w==='Father'?(P[i].p>=0?P[P[i].p].n:'none'):w==='Children or siblings'?'children '+(P[i].k.map(k=>P[k].n).join(', ')||'none'):'';
-L.push({id:'update',t:'Add or update a member',h:()=>`<h2>Add or update a member</h2><p>Add people to your list, then send it on WhatsApp. The book is updated by hand after that.</p>
+const now=(i,w)=>w==='Name'?P[i].n:w==='City'?plc(P[i].pl)||'no city yet':w==='Father'?(P[i].p>=0?P[P[i].p].n:'none'):w==='Children or siblings'?'children '+(P[i].k.map(k=>P[k].n).join(', ')||'none'):'';
+L.push({id:'update',t:'Add or update a member',h:()=>`<h2>Add or update a member</h2><p>Make a list here and send it on WhatsApp. Someone in the family then puts it in the book by hand.</p>
 <div class="duo"><div><fieldset><legend>What would you like to do?</legend>${[['add','Add a new member'],['fix','Update a member']].map(m=>`<label><input type="radio" name="fm" id="f-${m[0]}" value="${m[0]}" ${fx.mode===m[0]?'checked':''}><span>${m[1]}</span></label>`).join('')}</fieldset>
 <div id="fwho"></div><form id="fform" autocomplete="off"></form></div>
 <div><div id="yl"><h3>Your list</h3><div id="flist"></div></div>${POT}</div></div>`,
@@ -686,16 +691,16 @@ L.push({id:'update',t:'Add or update a member',h:()=>`<h2>Add or update a member
  const sel=(id,l,a,v)=>`<label for="${id}">${l}</label><select id="${id}">${a.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select>`;
  const inp=(k,l,x='')=>`<label for="f${k}">${l}</label><input id="f${k}" data-k="${k}" value="${esc(fx[k])}" ${x}>`;
  const form=()=>{keep();tr?.light(fx.p??-1,1);if(fx.p==null){F.innerHTML='';return}
-  F.innerHTML=(fx.mode==='add'?sel('frel','The new member is their',REL,fx.rel)+inp('name','Name of the new member')+inp('born','Birth year, if you know it','inputmode="numeric" maxlength="4"')+inp('city','City they live in')
+  F.innerHTML=(fx.mode==='add'?sel('frel',`New member is ${P[fx.p].n}’s`,REL,fx.rel)+inp('name','Name of the new member')+inp('born','Birth year, if you know it','inputmode="numeric" maxlength="4"')+inp('city','City they live in')
    :sel('fwhat','What needs updating?',FIX,fx.what)+(now(fx.p,fx.what)?`<p>The book now says: <b>${esc(now(fx.p,fx.what))}</b></p>`:'')+inp('right','What should it be?'))+`<div class="bar"><button class="go">Add to my list</button></div><p class="msg" role="status"></p>`;
   $$('[data-k]',F).forEach(x=>x.oninput=()=>{fx[x.dataset.k]=x.value;keep()});
   const a=$('#frel',F),b=$('#fwhat',F);if(a)a.onchange=()=>{fx.rel=a.value;keep()};if(b)b.onchange=()=>{fx.what=b.value;form()}};
- const pick=()=>picker($('#fwho',e),'fperson',fx.mode==='add'?'Whose family are they in?':'Who would you like to update?',i=>{fx.p=i;form()},fx.p??undefined);
+ const pick=()=>picker($('#fwho',e),'fperson',fx.mode==='add'?'Father or husband of the new member':'Who would you like to update?',i=>{fx.p=i;form()},fx.p??undefined);
  F.onsubmit=v=>{v.preventDefault();const add=fx.mode==='add',k=add?'name':'right',x=fx[k].trim(),m=t=>$('.msg',F).textContent=t;
   if(!x){m(add?'Enter the name of the new member.':'Enter what it should be.');$('#f'+k,F).focus();return}
   if(add&&fx.born.trim()&&!/^\d{4}$/.test(fx.born.trim())){m('Enter the birth year as four digits, such as 2022.');$('#fborn',F).focus();return}
   fx.list.push(add?`ADD ${x}, ${fx.rel.toLowerCase()} of ${who(fx.p)}${fx.born.trim()?'. Born '+fx.born.trim():''}${fx.city.trim()?'. Lives in '+fx.city.trim():''}`:`UPDATE ${fx.what.toLowerCase()} of ${who(fx.p)}. ${now(fx.p,fx.what)?'Now: '+now(fx.p,fx.what)+'. ':''}Should be: ${x}`);
-  fx.name=fx.born=fx.right='';form();list();toast('Not sent yet. Tap Send on WhatsApp.');T.scrollIntoView({block:'center',behavior:'smooth'})};
+  fx.name=fx.born=fx.right='';form();list();toast('Not sent yet. Tap Send on WhatsApp.');$('#fwa',T).scrollIntoView({block:'end',behavior:'smooth'})};
  $$('[name=fm]',e).forEach(b=>b.onchange=()=>{fx.mode=b.value;pick();form()});pick();form();list()}});
 
 L.push({id:'share',t:'Share with family',h:()=>`<h2>Share with family</h2><div class="duo"><div>
@@ -703,7 +708,7 @@ L.push({id:'share',t:'Share with family',h:()=>`<h2>Share with family</h2><div c
 <div id="sgo"><div class="note" id="smsg"></div><div class="bar"><a class="go" id="swa" target="_blank" rel="noopener">Send on WhatsApp</a><button class="go alt" id="slink">Copy link</button><button class="go alt" id="scopy">Copy message</button></div></div>
 <h3>Send one family as a file</h3><div class="bar"><button class="go alt" data-go="extract">Choose a tree</button></div></div>${POT}</div>`,
  on:e=>{const o=$('#sopt',e),say=toast,tr=beside('.pot canvas',e);let url,text;
- const r=()=>{say('');tr?.light(st.sh==='one'&&st.one!=null?st.one:-1,1);const none=st.sh==='one'&&st.one==null;$('#sgo',e).hidden=none;if(none)return;const q=P[st.one];let h='',t=`गोदानी वंशावली, the Godani family tree. ${P.length.toLocaleString('en-IN')} names across ${MAXG} generations.`;
+ const r=()=>{say('');tr?.light(st.sh==='one'&&st.one!=null?st.one:-1,1);const none=st.sh==='one'&&st.one==null;$('#sgo',e).hidden=none;if(none)return;const q=P[st.one];let h='',t=`गोदानी वंशावली, our family tree. ${P.length.toLocaleString('en-IN')} names, ${MAXG} generations. Find yours:`;
   if(st.sh==='one'){h='p-'+(st.one+1);t=`Godani Vanshavali: ${q.n}, ${sub(q)}.`}
   url=link(h);text=t+'\n'+url;$('#smsg',e).textContent=text;$('#swa',e).href='https://wa.me/?text='+encodeURIComponent(text)};
  const opts=()=>{o.innerHTML='';
@@ -713,31 +718,27 @@ L.push({id:'share',t:'Share with family',h:()=>`<h2>Share with family</h2><div c
 L.push({id:'cities',t:'Cities',h:()=>`<h2>Where the family is</h2><p>Cities are from the 2021 chart.</p><div class="towns">${cities.map(c=>`<details data-c="${esc(c)}"><summary><b>${esc(c)}</b><span>${city[c].l.length?city[c].l.length+(city[c].l.length>1?' live here':' lives here'):city[c].f.length+' came from here'}</span></summary><div class="res"></div></details>`).join('')}</div>`,
  on:e=>$$('details',e).forEach(d=>{const fill=()=>{const c=city[d.dataset.c];if($('.res',d).innerHTML)return;$('.res',d).innerHTML=`<div class="bar"><button class="go alt" data-xc="${esc(d.dataset.c)}">Extract this city’s tree</button></div>`+c.l.map(card).join('')+(c.f.length&&c.l.length?'<p><b>Came from here, living elsewhere</b></p>':'')+c.f.map(card).join('')};d.ontoggle=()=>{if(d.open){fill();st.c=d.dataset.c}else if(st.c===d.dataset.c)st.c=null;mark('cities')};if(d.dataset.c===st.c){fill();d.open=true;requestAnimationFrame(()=>{const l=d.closest('.leaf');if(l&&!l.scrollTop)d.scrollIntoView({block:'start'})})}})});
 /* n dots as one path, filled column by column */
-const spots=(n,rows,k='')=>{const c=Math.ceil(n/rows);let d='';for(let i=0;i<n;i++)d+=`M${(i/rows|0)*10+5} ${i%rows*10+5}h.01`;return`<svg class="sp ${k}" viewBox="0 0 ${c*10} ${rows*10}" style="flex:${c}" aria-hidden="true"><path d="${d}"/></svg>`};
-/* one parent over a row of children */
-const brood=n=>{const w=n*20;return`<svg class="sp fan" viewBox="0 0 ${w} 74" aria-hidden="true"><path class="w" d="${Array.from({length:n},(_,i)=>`M${w/2} 12C${w/2} 44 ${i*20+10} 28 ${i*20+10} 62`).join('')}"/><path d="${Array.from({length:n},(_,i)=>`M${i*20+10} 62h.01`).join('')}"/><path class="y" d="M${w/2} 12h.01"/></svg>`};
+const spots=(n,rows,k='')=>{const c=Math.ceil(n/rows);let d='';for(let i=0;i<n;i++)d+=`M${(i/rows|0)*10+5} ${i%rows*10+5}h.01`;return`<svg class="sp ${k}" viewBox="0 0 ${c*10} ${rows*10}" style="flex:${c}" aria-hidden="true"><path d="${d}"/>${k==='first'?'<path class="y" d="M5 5h.01"/>':''}</svg>`};
 const chain=n=>`<svg class="sp" viewBox="0 0 ${n*20} 20" aria-hidden="true"><path class="w" d="M10 10H${n*20-10}"/><path d="${Array.from({length:n},(_,i)=>`M${i*20+10} 10h.01`).join('')}"/><path class="y" d="M10 10h.01M${n*20-10} 10h.01"/></svg>`;
-const and=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1],num=n=>n.toLocaleString('en-IN'),NUM=['no','one','two','three','four','five','six','seven','eight','nine','ten'],say9=n=>NUM[n]||num(n);
-/* every fact is worked out from the book, so it stays true when names are added */
+const and=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1],num=n=>n.toLocaleString('en-IN'),NUM=['no','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'],say9=n=>NUM[n]||num(n);
+/* what the whole family shares. Every fact is worked out from the book, so it stays true when names are added.
+   Keep it that way: nothing here compares one branch, person or city with another. */
 L.push({id:'facts',t:'Interesting facts',h:()=>{
- const max=f=>P.reduce((m,q)=>f(q)>f(m)?q:m,P[0]),g=Array.from({length:MAXG},(_,i)=>P.filter(q=>q.g===i+1).length),top=Math.max(...g),big=g.indexOf(top)+1;
- const kids=max(q=>q.k.length),grand=q=>q.k.reduce((t,k)=>t+P[k].k.length,0),gp=max(grand),two=P[0].k.map(k=>P[k]);
- const by=new Map();P.forEach(q=>by.set(q.n,(by.get(q.n)||0)+1));const most=Math.max(...by.values()),often=[...by].filter(x=>x[1]===most).map(x=>x[0]),once=[...by.values()].filter(v=>v===1).length;
- let back=null,again=0;P.forEach(q=>{for(let a=q.p,d=1;a>=0;a=P[a].p,d++)if(P[a].n===q.n){again++;if(!back||d>back.d)back={q,d}}});
- const solo=q=>{let n=0;for(let i=q.i;P[i].p>=0&&P[P[i].p].k.length===1;i=P[i].p)n++;return n},one=max(solo),so=solo(one);
- const end=['das','lal','kumar'].map(x=>{const v=g.map((_,i)=>P.filter(q=>q.g===i+1&&q.n.toLowerCase().endsWith(x)).length);return{x,v,at:v.indexOf(Math.max(...v))+1}}),gone=g.findIndex((_,i)=>i>=big&&end.every(z=>!z.v[i]))+1;
- const live=cities.map(c=>[c,city[c].l.length]).sort((a,b)=>b[1]-a[1])[0];
+ const g=Array.from({length:MAXG},(_,i)=>P.filter(q=>q.g===i+1).length),top=Math.max(...g),big=g.indexOf(top)+1;
+ const by=new Map();P.forEach(q=>by.set(q.n,(by.get(q.n)||0)+1));const most=Math.max(...by.values()),often=[...by].filter(x=>x[1]===most).map(x=>x[0]),many=[...by.values()].filter(v=>v>1).length;
+ let back=null;P.forEach(q=>{for(let a=q.p,d=1;a>=0;a=P[a].p,d++)if(P[a].n===q.n&&(!back||d>back.d))back={q,d}});
+ const end=['das','lal','kumar'].map(x=>{const v=g.map((_,i)=>P.filter(q=>q.g===i+1&&q.n.toLowerCase().endsWith(x)).length);return{x,v,at:v.indexOf(Math.max(...v))+1}});
  const f=(k,h,t,pic='',b='')=>`<section class="${k}">${pic}<h3>${h}</h3><p>${t}</p>${b}</section>`,go1=(a,t)=>`<button class="go alt" ${a}>${t}</button>`;
- return `<h2>Interesting facts</h2><p>Worked out from the names in this book.</p><div class="facts">`
- +f('red wide',`Everyone comes from ${say9(two.length)} ${two.length>1?'brothers':'child'}`,`Govindji’s children were ${and(two.map(q=>esc(q.n)))}. ${and(two.map(q=>`${esc(q.n)}’s side has ${num(q.c)} names`))}.`,`<div class="sides">${two.map((q,i)=>spots(q.c,17,i%2?'y':'')).join('')}</div>`)
- +(back?f('mari',`${esc(back.q.n)}, again after ${say9(back.d)} generations`,`${again>1?'The longest wait for a name to come back in the same line.':'The only name in the book that came back in the same line.'} The first ${esc(back.q.n)} is ${back.d} generations above this one.`,chain(back.d+1),go1(`data-ln="${back.q.i}"`,`See ${esc(back.q.n)}’s line`)):'')
- +f('',`${esc(kids.n)} had ${say9(kids.k.length)} children`,`The most in the book. ${esc(sub(kids)).replace(/^c/,'C')}.`,brood(kids.k.length),go1(`data-in="${kids.i}"`,`Open ${esc(kids.n)}’s tree`))
- +f('',`${esc(gp.n)} had ${grand(gp)} grandchildren`,`No one else has as many. ${esc(sub(gp)).replace(/^c/,'C')}.`,spots(grand(gp),2),go1(`data-in="${gp.i}"`,`Open ${esc(gp.n)}’s tree`))
- +f('',`${num(once)} names were given only once`,`The book has ${num(by.size)} different names. The most common ${often.length>1?'are':'is'} ${and(often.map(esc))}, given ${most} times${often.length>1?' each':''}.`,spots(once,12))
- +(so>2?f('',`${say9(so)[0].toUpperCase()+say9(so).slice(1)} generations, one child each`,`In ${esc(one.n)}’s line, only one child is written in each of the last ${say9(so)} generations.`,chain(so+1),go1(`data-ln="${one.i}"`,`See ${esc(one.n)}’s line`)):'')
- +f('',`${esc(live[0])} is home to the most`,`${live[1]} people live there, by the chart drawn in 2021. The book names ${cities.length} cities in all.`,spots(live[1],3),go1('data-go="cities"','See all cities'))
- +f('wide',`From <q>-das</q> to <q>-lal</q> to <q>-kumar</q>`,`Name endings changed with time. ${end.map((z,i)=>`${i?i===end.length-1?'and ':'':'Names ending in '}<q>-${z.x}</q> ${i?'':'are '}most common in the ${ord(z.at)}${i?'':' generation'}`).join(', ')}.${gone?` In the ${ord(gone)}, no name has any of them.`:''}`,`<div class="ends">${end.map(z=>`<div><b>-${z.x}</b>${z.v.map((v,i)=>`<i class="${i+1===z.at?'m':''}" style="--v:${Math.sqrt(v/50)}"></i>`).join('')}</div>`).join('')}<div aria-hidden="true"><b></b>${g.map((_,i)=>`<small>${i+1}</small>`).join('')}</div></div>`)
- +`</div><h3>The ${ord(big)} generation is the largest, with ${num(top)} names</h3><div class="dots">${g.map((v,i)=>`<div class="${v===top?'m':''}"><span>${ord(i+1)}</span><p aria-hidden="true">${'<i></i>'.repeat(v)}</p><b>${v}</b></div>`).join('')}</div>`}});
+ return `<h2>Interesting facts</h2><p>What all of us have in common.</p><div class="facts">`
+ +f('red wide','We all come from Govindji',`${num(P.length)} names, and every line goes back to him. He is the one yellow dot.`,`<div class="sides">${spots(P.length,17,'first')}</div>`)
+ +f('mari','Any two of us are related','Pick any two names in the book. Go up far enough and both lines meet.','<svg class="sp meet" viewBox="0 0 200 74" aria-hidden="true"><path class="w" d="M20 62 60 37 100 12 140 37 180 62"/><path d="M20 62h.01M60 37h.01M140 37h.01M180 62h.01"/><path class="y" d="M100 12h.01"/></svg>',go1('data-go="related"','Try it with two names'))
+ +f('',`${say9(MAXG)[0].toUpperCase()+say9(MAXG).slice(1)} generations, one line`,`The youngest names here are ${MAXG-1} steps from Govindji, and the book has every name in between.`,chain(MAXG),go1('data-go="line"','See your line'))
+ +f('',`One family, ${cities.length} cities`,'Wherever you are, there may be a Godani closer than you think.',spots(cities.length,5),go1('data-go="cities"','Find family in a city'))
+ +f('',`${num(top)} brothers and cousins`,`Everyone in the ${ord(big)} generation is bhai to everyone else in it, from one end of the tree to the other.`,spots(top,10))
+ +f('',`${num(many)} names we share`,`${often.length>1?`${and(often.map(esc))} are`:`${esc(often[0])} is`} shared the most, by ${say9(most)} people${often.length>1?' each':''}.`,spots(many,10),go1('data-go="index"','See all the names'))
+ +(back?f('','A name we kept',`There was a ${esc(back.q.n)} in the ${ord(back.q.g-back.d)} generation. ${say9(back.d)[0].toUpperCase()+say9(back.d).slice(1)} generations later, the same line had a ${esc(back.q.n)} again.`,chain(back.d+1),go1(`data-ln="${back.q.i}"`,`See both ${esc(back.q.n)}s`)):'')
+ +f('wide','First <q>-das</q>, then <q>-lal</q>, then <q>-kumar</q>',`Our names changed together. ${end.map((z,i)=>`<q>-${z.x}</q> ${i?'':'was most common '}in the ${ord(z.at)}${i?'':' generation'}`).join(', then ')}.`,`<div class="ends">${end.map(z=>`<div><b>-${z.x}</b>${z.v.map((v,i)=>`<i class="${i+1===z.at?'m':''}" style="--v:${Math.sqrt(v/50)}"></i>`).join('')}</div>`).join('')}<div aria-hidden="true"><b></b>${g.map((_,i)=>`<small>${i+1}</small>`).join('')}</div></div>`)
+ +`</div><h3>How the family grew</h3><p>One dot for each name, from the chart drawn in 2021.</p><div class="dots">${g.map((v,i)=>`<div class="${v===top?'m':''}"><span>${ord(i+1)}</span><p aria-hidden="true">${'<i></i>'.repeat(v)}</p><b>${v}</b></div>`).join('')}</div>`}});
 L.push({id:'index',t:'Name index',h:()=>`<h2>Name index</h2><div class="ltr">${[...new Set(P.map(q=>q.n.replace('Dr. ','')[0]))].sort().map(l=>`<button aria-pressed="false">${l}</button>`).join('')}</div><div class="idx"></div>`,
  on:e=>{const r=l=>{$$('.ltr button',e).forEach(b=>b.setAttribute('aria-pressed',b.textContent===l));$('.idx',e).innerHTML=P.filter(q=>q.n.replace('Dr. ','')[0]===l).sort((a,b)=>a.n<b.n?-1:a.n>b.n?1:a.g-b.g).map(q=>`<div class="res">${card(q.i)}</div>`).join('')};$('.ltr',e).onclick=v=>{const b=v.target.closest('button');if(b){st.l=b.textContent;r(st.l);mark('index')}};r(st.l)}});
 
@@ -771,7 +772,7 @@ function go(id,after){
 function person(i){
   const q=P[i],sib=q.p>=0?P[q.p].k.filter(k=>k!==i):[],b=a=>a.map(k=>`<button data-p="${k}">${esc(P[k].n)}</button>`).join('');
   const row=(t,v)=>v?`<dt>${t}</dt><dd>${v}</dd>`:'';
-  dlg.innerHTML=`<button class="x" data-x aria-label="Close">${ic('x')}</button><h2>${esc(q.n)}</h2><p>${ord(q.g)} generation${q.a?', marked (A) on the chart':''}${q.e?', line ended':''}</p><dl>${row('Father',q.p>=0&&b([q.p]))}${row('Siblings',b(sib))}${row('Children',b(q.k))}${row('Lives in',esc(plc(q.pl)))}${row('Family',q.c>1&&`${q.c-1} descendants`)}</dl>
+  dlg.innerHTML=`<button class="x" data-x aria-label="Close">${ic('x')}</button><h2>${esc(q.n)}</h2><p>${ord(q.g)} generation${q.a?', marked (A) on the chart':''}${q.e?', line ended':''}</p><dl>${row('Father',q.p>=0&&b([q.p]))}${row('Siblings',b(sib))}${row('Children',b(q.k))}${row('Grandchildren',b(q.k.flatMap(k=>P[k].k)))}${row('Lives in',esc(plc(q.pl)))}${row('Family',q.c>1&&`${q.c-1} descendants`)}</dl>
 <div class="pick"><button class="go" data-in="${i}">Open this tree</button><button class="go alt" data-ex="${i}">Extract this family</button><button class="go alt" data-ln="${i}">Line from Govindji</button><button class="go alt" data-rl="${i}">How are we related?</button><button class="go alt" data-sp="${i}">Share</button><button class="go alt" data-ad="${i}">Add or update a member</button></div>`;
   sheet(dlg);dlg.scrollTop=0;const h=$('h2',dlg);h.id='dt';h.tabIndex=-1;h.focus({preventScroll:true})}
 document.addEventListener('click',ev=>{
