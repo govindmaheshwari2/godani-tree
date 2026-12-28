@@ -256,6 +256,8 @@ fieldset :checked+span{background:var(--hi);color:var(--ink);box-shadow:inset 0 
 @media(max-width:1099px){.ask:has(#fform:not(:empty)) .pot,.ask #yl:not([hidden])+.pot{display:none!important}:is(.seek,.ask) .pot{display:grid;justify-items:center;margin-top:24px;padding:8px 0 44px}:is(.seek,.ask) .pot canvas{width:min(100%,44dvh);aspect-ratio:1;display:block}}
 .big{font:400 clamp(84px,9vw,128px)/.95 "Rozha One",serif;color:var(--red);margin:6px 0 10px;break-after:avoid}
 .pair label,#lp>label,.hd+.in>.ex>div>fieldset:first-child,.hd+.in>.duo>div>fieldset:first-child,#tp>label{margin-top:0}#lout>.cloth{margin-top:0}.hd>p{max-width:92ch}@media(max-width:600px){.pair:has(input)>:last-child label{margin-top:14px}}
+/* while a person is being changed, the old answer steps back */
+.pair:has(input)~#rout .said,.pair:has(input)~#rout .next,.pair:has(input)~#rout .cmp{opacity:.35;pointer-events:none}
 /* large text */
 dialog dl{grid-template-columns:max-content minmax(0,1fr)!important}
 #home{flex:0 1 auto!important;min-width:0;display:block!important;overflow:hidden;text-overflow:ellipsis}
@@ -426,24 +428,26 @@ const words=t=>t.split(/[^a-z\u0900-\u097f]+/).filter(Boolean),SKIP=new Set('god
 const BOOK=P.map(q=>{const n=q.n.toLowerCase(),rest=(of(q).join(' ')+' '+q.near+' '+q.pl).toLowerCase();return{n,rest,kn:words(n).map(sound).join(' '),kr:words(rest).map(sound).join(' ')}});
 const far=(a,b,m)=>{if(Math.abs(a.length-b.length)>m)return m+1;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]};
 /* returns people, best first. near: they only sound or look alike. city: the words name a city, not a person */
+/* older names people still use for a city */
+const OLD=[[/मुंबई|मुम्बई|बंबई|बम्बई|bombay/g,'mumbai'],[/बेंगलुरु|बैंगलोर|बंगलौर|bengaluru/g,'bangalore'],[/मद्रास|चेन्नई|madras/g,'chennai'],[/कलकत्ता|calcutta/g,'kolkata']];
 function search(t){
-  t=t.trim().toLowerCase();const hindi=/[\u0900-\u097f]/.test(t);let w=words(t);const k=w.filter(x=>!SKIP.has(latin(x)));if(k.length)w=k;if(!w.length)return{people:[]};
+  t=OLD.reduce((x,[a,b])=>x.replace(a,b),t.trim().toLowerCase());const hindi=/[\u0900-\u097f]/.test(t);let w=words(t);const k=w.filter(x=>!SKIP.has(latin(x)));if(k.length)w=k;if(!w.length)return{people:[]};
   const run=(w,N,K,on)=>{const hit=[];BOOK.forEach((b,i)=>{const at=w.findIndex(x=>on(b[N],x));if(at<0||!w.every((x,j)=>j===at||on(b[N],x)||on(b[K],x)))return;
     hit.push([(b[N]===w[at]?0:b[N].startsWith(w[at])?1:2)*100+at*60-P[i].g,i])});return hit.sort((a,b)=>a[0]-b[0]).map(h=>h[1])};
   const has=(a,x)=>a.includes(x),kw=w.map(x=>sound(latin(x)));
   let people=hindi?[]:run(w,'n','rest',has),near=false;
-  const city=cities.find(c=>c.toLowerCase()===t)||(people.length?null:cities.find(c=>sound(c.toLowerCase())===kw.join('')||c.toLowerCase().startsWith(w.join(' '))&&w.join('').length>2));
+  let city=cities.find(c=>c.toLowerCase()===t)||(people.length?null:cities.find(c=>sound(c.toLowerCase())===kw.join('')||c.toLowerCase().startsWith(w.join(' '))&&w.join('').length>2));
   if(people.length&&people.length<8&&kw.join('').length>3)people=[...new Set([...people,...run(kw,'kn','kr',has)])];
   if(!people.length&&!city){people=run(kw,'kn','kr',has);near=!hindi}
   if(!people.length&&!city){const cut=w.map(x=>sound(latin(x).replace(/^(.{3,}?)(bhai|bai|ji|kumar)$/,'$1')));if(cut.join()!==kw.join())people=run(cut,'kn','kr',has),near=false}
-  if(!people.length&&!city&&kw[0].length>2){near=true;people=run(kw,'kn','kr',(a,x)=>a.split(' ').some(y=>{const m=x.length>6?2:1;return y.includes(x)||far(x,y,m)<=m||y.length>x.length&&x.length>3&&far(x,y.slice(0,x.length),1)<=1}))}
+  if(!people.length&&!city&&kw[0].length>2){near=true;const q=kw.join(''),sk=x=>x.replace(/n(?=b)/g,'m').replace(/[aeiou]/g,''),z=sk(q);if(q.length>3)city=cities.find(c=>far(sound(c.toLowerCase()),q,1)<=1)||(z.length>2?cities.find(c=>sk(sound(c.toLowerCase()))===z):undefined);people=run(kw,'kn','kr',(a,x)=>a.split(' ').some(y=>{const m=x.length>6?2:1;return y.includes(x)||far(x,y,m)<=m||y.length>x.length&&x.length>3&&far(x,y.slice(0,x.length),1)<=1}))}
   return{people,near,city}}
 /* a name picker: calls cb(id) */
 function picker(box,id,label,cb,cur,stay){
   const show=i=>{
     if(i==null){box.innerHTML=`<label for="${id}">${label}</label><input id="${id}" type="search" autocomplete="off" placeholder="Name, father or city"><div class="res" aria-live="polite"></div>`;
       const inp=$('input',box),res=$('.res',box);
-      inp.oninput=()=>{const{people:h,near,city}=search(inp.value),typed=inp.value.trim();res.innerHTML=(near&&h.length?'<p>Did you mean</p>':'')+(city?`<button data-ct="${esc(city)}">${esc(city)}<small>Everyone in this city</small></button>`:'')+h.slice(0,8).map(k=>card(k).replace('data-p','data-k')).join('')+(near&&h.length&&L[cur]?.id!=='update'?`<button data-nb="${esc(typed)}">Not here? Add ${esc(typed)}<small>Send it to the family on WhatsApp</small></button>`:'')+(h.length>8?`<p>${h.length-8} more. Add the father's name or city.</p>`:typed&&!h.length&&!city?`<p>No such name in the book.</p><button data-ix="${esc((latin(typed)[0]||'').toUpperCase())}">Look in the name index</button>${L[cur]?.id==='update'?'':`<button data-nb="${esc(typed)}">Add this name<small>Send it to the family on WhatsApp</small></button>`}`:'')};
+      inp.oninput=()=>{const{people:h,near,city}=search(inp.value),typed=inp.value.trim();if(typed&&!stay&&matchMedia('(hover:none)').matches)requestAnimationFrame(()=>{if(inp.isConnected&&inp.getBoundingClientRect().top>200)box.scrollIntoView({block:'start'})});res.innerHTML=(near&&h.length?'<p>Did you mean</p>':'')+(city?`<button data-ct="${esc(city)}">${esc(city)}<small>Everyone in this city</small></button>`:'')+h.slice(0,8).map(k=>card(k).replace('data-p','data-k')).join('')+(near&&h.length&&L[cur]?.id!=='update'?`<button data-nb="${esc(typed)}">Not here? Add ${esc(typed)}<small>Send it to the family on WhatsApp</small></button>`:'')+(h.length>8?`<p>${h.length-8} more. Add the father's name or city.</p>`:typed&&!h.length&&!city?`<p>No such name in the book.</p><button data-ix="${esc((latin(typed)[0]||'').toUpperCase())}">Look in the name index</button>${L[cur]?.id==='update'?'':`<button data-nb="${esc(typed)}">Add this name<small>Send it to the family on WhatsApp</small></button>`}`:'')};
       box.onkeydown=e=>{const a=$$('[data-k],[data-ct],[data-ix],[data-nb]',res),n=a.indexOf(document.activeElement);if(!a.length)return;
         if(e.key==='Enter'&&e.target===inp){e.preventDefault();($('[data-k]',res)||$('[data-ct]',res))?.click()}else if(e.key==='ArrowDown'){e.preventDefault();a[Math.min(n+1,a.length-1)].focus()}else if(e.key==='ArrowUp'&&n>=0){e.preventDefault();(a[n-1]||inp).focus()}else if(e.key==='Escape'&&inp.value){e.preventDefault();inp.value='';inp.dispatchEvent(new Event('input',{bubbles:true}));inp.focus()}};
       res.onclick=e=>{const b=e.target.closest('[data-k]');if(b){if(stay){inp.value=P[b.dataset.k].n;res.innerHTML='';inp.blur()}else show(+b.dataset.k);cb(+b.dataset.k);if(document.activeElement===document.body)$('.sel button',box)?.focus({preventScroll:true})}}}
@@ -640,7 +644,7 @@ L.push({id:'cover',t:'Home',h:()=>`<div class="hero"><div><h1 lang="hi">गो�
 let own=null,root=null;try{localStorage.removeItem('godani-own')}catch(_){}
 const topOf=i=>{let t=i;for(let n=0;n<3&&P[t].p>=0&&P[P[t].p].c<=60;n++)t=P[t].p;return t};
 /* kept only while the page is open, and only after the reader types a name */
-let me=null;const iam=i=>{if(own==null||own===me){own=i;root=topOf(i)}if(st.a==null||st.a===me)st.a=i;if(st.line==null||st.line===me)st.line=i;if(st.one==null||st.one===me){st.one=i;st.from=startOf(i)}me=i};
+let me=null;const iam=i=>{own=i;root=topOf(i);const nu=i!==me;if(nu&&st.a!=null&&st.a!==me&&st.a!==i)st.b=null;if(nu||st.a==null)st.a=i;if(nu||st.line==null)st.line=i;if(nu||st.one==null){st.one=i;st.from=startOf(i);st.depth=99;st.top=false}me=i};
 /* someone with no children in the book: start three generations up, as on the tree page */
 const startOf=i=>P[i].k.length?i:topOf(i);
 function openTree(i,from){own=i;root=from??topOf(i);go('tree')}
@@ -702,20 +706,21 @@ L.push({id:'update',t:'Add or update a member',h:()=>`<h2>Add or update a member
   T.innerHTML=`<ol class="todo">${fx.list.map((t,i)=>`<li class="sel"><span>${esc(t)}</span><button data-rf="${i}">Remove</button></li>`).join('')}</ol><label for="fby">Your name, so they know who sent it</label><input id="fby" value="${esc(fx.by)}"><div class="bar"><a class="go" id="fwa" target="_blank" rel="noopener">Send on WhatsApp</a><button class="go alt" id="fcopy">Copy message</button><button class="go alt" id="fclear">Clear list</button></div><p id="fnote">Send it to the family group or to whoever updates the book.</p>`;$('#fwa',T).addEventListener('click',()=>{const n=$('#fnote',T);n.innerHTML='<b>Did you send it?</b><span class="bar"><button class="go" data-sent>Yes, clear my list</button><button class="go alt" data-unsent>Not yet</button></span>';$('[data-sent]',n).onclick=()=>{fx.list=[];list();toast('Thank you.')};$('[data-unsent]',n).onclick=()=>n.textContent='Send it to the family group or to whoever updates the book.'});
   const u=()=>$('#fwa',T).href='https://wa.me/?text='+encodeURIComponent(text());u();
   $('#fby',T).oninput=v=>{fx.by=v.target.value;keep();u()};$('#fcopy',T).onclick=()=>copy(text(),toast);
-  $('#fclear',T).onclick=()=>{fx.list=[];list()};$$('[data-rf]',T).forEach(b=>b.onclick=()=>{fx.list.splice(+b.dataset.rf,1);list()})};
+  $('#fclear',T).onclick=v=>{const b=v.currentTarget;if(b.dataset.sure){fx.list=[];list();toast('List cleared.')}else{b.dataset.sure=1;b.textContent='Tap again to clear';setTimeout(()=>{delete b.dataset.sure;b.textContent='Clear list'},4000)}};$$('[data-rf]',T).forEach(b=>b.onclick=()=>{fx.list.splice(+b.dataset.rf,1);list()})};
  const sel=(id,l,a,v)=>`<label for="${id}">${l}</label><select id="${id}">${a.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select>`;
  const inp=(k,l,x='')=>`<label for="f${k}">${l}</label><input id="f${k}" data-k="${k}" value="${esc(fx[k])}" ${x}>`;
  const form=()=>{keep();tr?.light(fx.p??-1,1);if(fx.p==null){F.innerHTML='';return}
   F.innerHTML=(fx.mode==='add'?sel('frel',`New member is ${P[fx.p].n}’s`,REL,fx.rel)+inp('name','Name of the new member')+inp('born','Birth year, if you know it','inputmode="numeric" maxlength="4"')+inp('city','City they live in')
    :sel('fwhat','What needs updating?',FIX,fx.what)+(now(fx.p,fx.what)?`<p>The book now says: <b>${esc(now(fx.p,fx.what))}</b></p>`:'')+inp('right','What should it be?'))+`<div class="bar"><button class="go">Add to my list</button></div><p class="msg" role="status"></p>`;
-  $$('[data-k]',F).forEach(x=>x.oninput=()=>{fx[x.dataset.k]=x.value;keep()});
+  $$('[data-k]',F).forEach(x=>x.oninput=()=>{fx[x.dataset.k]=x.value;keep();$('.msg',F).textContent='';$('#fwho label',e).textContent=ttl()});
   const a=$('#frel',F),b=$('#fwhat',F);if(a)a.onchange=()=>{fx.rel=a.value;keep()};if(b)b.onchange=()=>{fx.what=b.value;form()}};
- const pick=()=>picker($('#fwho',e),'fperson',fx.mode==='add'?'Father or husband of the new member':'Who would you like to update?',i=>{fx.p=i;form()},fx.p??undefined);
+ const ttl=()=>fx.mode==='add'?'Father or husband of '+(fx.name.trim()||'the new member'):'Who would you like to update?';
+ const pick=()=>picker($('#fwho',e),'fperson',esc(ttl()),i=>{fx.p=i;form()},fx.p??undefined);
  F.onsubmit=v=>{v.preventDefault();const add=fx.mode==='add',k=add?'name':'right',x=fx[k].trim(),m=t=>$('.msg',F).textContent=t;
   if(!x){m(add?'Enter the name of the new member.':'Enter what it should be.');$('#f'+k,F).focus();return}
   if(add&&fx.born.trim()&&!/^\d{4}$/.test(fx.born.trim())){m('Enter the birth year as four digits, such as 2022.');$('#fborn',F).focus();return}
   fx.list.push(add?`ADD ${x}, ${fx.rel.toLowerCase()} of ${who(fx.p)}${fx.born.trim()?'. Born '+fx.born.trim():''}${fx.city.trim()?'. Lives in '+fx.city.trim():''}`:`UPDATE ${fx.what.toLowerCase()} of ${who(fx.p)}. ${now(fx.p,fx.what)?'Now: '+now(fx.p,fx.what)+'. ':''}Should be: ${x}`);
-  fx.name=fx.born=fx.right='';form();list();toast('Not sent yet. Tap Send on WhatsApp.');$('#fwa',T).scrollIntoView({block:'end',behavior:'smooth'})};
+  fx.name=fx.born=fx.right=fx.city='';form();$('#fwho label',e).textContent=ttl();list();toast('Not sent yet. Tap Send on WhatsApp.');$('#fwa',T).scrollIntoView({block:'end',behavior:'smooth'})};
  $$('[name=fm]',e).forEach(b=>b.onchange=()=>{fx.mode=b.value;pick();form()});pick();form();list()}});
 
 L.push({id:'share',t:'Share with family',h:()=>`<h2>Share with family</h2><div class="duo"><div>
