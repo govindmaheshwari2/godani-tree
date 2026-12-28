@@ -744,7 +744,10 @@ document.addEventListener('click',ev=>{
   else if(d.p)person(+d.p);else if(d.go)go(d.go);else if('x' in d)dlg.close();
   else if(d.in)openTree(+d.in);else if('xt' in d){st.mode='one';st.one=own;st.from=root;st.depth=99;st.top=false;go('extract')}else if(d.br)openTree(+d.br,+d.br);else if(d.ex){st.mode='one';st.one=+d.ex;st.from=startOf(st.one);st.depth=99;st.top=false;go('extract')}
   else if(d.xc){st.mode='city';st.city=d.xc;go('extract')}
-  else if(d.ln){st.line=+d.ln;dlg.close();go('line',()=>{})}else if(d.ad){fx.p=+d.ad;dlg.close();go('update',()=>{})}else if(d.sp){st.sh='one';st.one=st.from=+d.sp;st.depth=99;dlg.close();go('share',()=>{})}else if(d.rl){st.b=+d.rl;dlg.close();go('related',()=>{})}
+  else if(d.ln){st.line=+d.ln;dlg.close();go('line',()=>{})}else if(d.ad){fx.p=+d.ad;dlg.close();go('update',()=>{})}else if(d.sp){const i=+d.sp,page=()=>{st.sh='one';st.one=st.from=i;st.depth=99;dlg.close();go('share',()=>{})};
+    /* the phone's own share sheet, with this exact view; the Share page where there is none */
+    const what={title:P[i].n+'’s family tree',text:`Godani Vanshavali: ${P[i].n}, ${sub(P[i])}.`,url:link(!dlg.open&&i===own?hashOf('tree'):'p-'+(i+1))};
+    if(navigator.share)navigator.share(what).catch(x=>{if(x?.name!=='AbortError'&&x?.name!=='InvalidStateError')page()});else page()}else if(d.rl){st.b=+d.rl;dlg.close();go('related',()=>{})}
   else if(b.className==='tog'){const k=b.parentNode.nextElementSibling,o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);k.hidden=o}
   else if('fold' in d){const shut=b.textContent.startsWith('Close');b.textContent=shut?'Open all':'Close all';el.chart?.fold(shut)}
 });
