@@ -186,8 +186,6 @@ ol.des li>small{color:#ffd9cb;font-size:16px}
 /* one dot for each name */
 .dots{margin-top:14px}.dots>div{display:grid;grid-template-columns:3em minmax(0,1fr) 3em;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--fold)}.dots span{color:var(--soft)}.dots b{text-align:end;font-weight:600}
 .dots p{margin:0;max-width:none;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s);width:calc(var(--n)*(var(--d) + var(--s)));max-width:100%;margin:auto;--n:50;--d:3.4px;--s:1.5px}@media(min-width:1000px){.dots p{--n:125;--d:5.5px;--s:3px}}.dots i{width:var(--d);aspect-ratio:1;border-radius:50%;background:light-dark(#c98a9c,#a35d73)}.dots .m i{background:var(--red)}.dots .m :is(span,b){color:var(--red);font-weight:600}
-.bars{margin-top:12px}.bars div{display:grid;grid-template-columns:7.6em minmax(0,1fr);gap:10px;align-items:center;min-height:34px}
-.bars i{font-style:normal;display:flex;align-items:center;gap:8px}.bars i::before{content:"";height:12px;width:calc(var(--p)*.82);border-radius:0 6px 6px 0;background:var(--c,light-dark(#c98a9c,#a35d73));flex:none}.bars .m{--c:var(--red);font-weight:600}
 details{border-bottom:1px solid var(--fold)}summary{list-style:none;padding:11px 34px 11px 0;cursor:pointer;min-height:50px;position:relative}summary::-webkit-details-marker{display:none}summary::after{content:"";position:absolute;right:10px;top:19px;width:8px;height:8px;border:solid var(--red);border-width:0 2px 2px 0;rotate:45deg}details[open] summary::after{rotate:225deg;top:24px}
 summary b{font-weight:600;font-size:18px}summary span{color:var(--soft);font-size:15px;margin-left:8px}
 .ltr{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:4px 0;margin:6px -12px 18px}@media(min-width:1200px){.ltr{grid-template-columns:repeat(24,minmax(0,1fr))}}.ltr button{width:46px;height:46px;text-align:center;font:400 21px/1 "Rozha One",serif;border-radius:50%}.ltr button:hover{background:var(--hi)}.ltr button[aria-pressed=true]{background:var(--cloth);color:var(--mari)}
@@ -231,10 +229,29 @@ dl{display:grid;grid-template-columns:5em minmax(0,1fr);gap:10px 10px;margin:16p
 @media(min-width:1500px){.in{max-width:1500px}.ex{grid-template-columns:420px minmax(0,1fr)}}
 .sel{box-shadow:inset 4px 0 0 light-dark(#0000,#ffb81c)}
 .hero input{background:#fffaf6;color:#2b0a18}.hero input::placeholder{color:#75535f}
+/* a chosen option is marigold, like a chosen person; a button that acts is red */
+fieldset :checked+span{background:var(--hi);color:var(--ink);box-shadow:inset 0 0 0 2px var(--mari)}
+/* the border of the cloth: four tied knots with an open eye, then a plain dot */
+:root{--band:radial-gradient(circle,#0000 0 1.1px,var(--mari) 1.5px 3.1px,#0000 3.6px) 0 -7px/36px 28px round no-repeat,radial-gradient(circle,#0000 0 1.1px,var(--mari) 1.5px 3.1px,#0000 3.6px) 0 7px/36px 28px round no-repeat,radial-gradient(circle,#0000 0 1.1px,var(--mari) 1.5px 3.1px,#0000 3.6px) -7px 0/36px 28px round no-repeat,radial-gradient(circle,#0000 0 1.1px,var(--mari) 1.5px 3.1px,#0000 3.6px) 7px 0/36px 28px round no-repeat,radial-gradient(circle,var(--knot) 0 1.6px,#0000 2.1px) 18px 0/36px 28px round no-repeat}
+.hero::after,.cloth::after{height:28px;background:var(--band)}.hero{padding-bottom:46px}.cloth{padding-bottom:52px}#lout>.cloth{padding-bottom:56px}
+.end{position:relative;height:52px;background:var(--weave),var(--cloth)}.end::after{content:"";position:absolute;inset:12px 0 auto;height:28px;background:var(--band)}
+.cap{text-wrap:balance}@media(max-width:859px){.cloud canvas{width:min(100vw,max(270px,45dvh))}.cap{min-height:52px}}
+@media(min-width:1100px){.cloud canvas{width:min(100%,calc(100dvh - 190px),900px)}}
+.kin{font:400 clamp(52px,6.4vw,84px)/1.05 "Rozha One",serif;margin:0 0 4px!important;color:#760723}
+.idx .res,.towns .res{margin-top:0}.idx .res button,.towns .res button[data-p]{margin-inline:-10px;width:calc(100% + 20px)}
+@media(max-width:600px){.bar:not(.acts)>.go{flex:1 1 auto;padding-inline:10px}}
+/* interesting facts */
+.facts q{quotes:none;white-space:nowrap}.facts{display:grid;gap:14px;margin:18px 0 34px}.facts>section{background:var(--card);border-radius:18px;padding:22px 20px;display:flex;flex-direction:column;align-items:flex-start}.facts h3{font-size:clamp(25px,7vw,30px);line-height:1.14;margin:0;text-wrap:balance}.facts p{margin:8px 0 0;max-width:56ch}.facts .go{margin-top:16px}
+.sp{display:block;width:100%;min-width:0;margin-bottom:20px;overflow:visible}.sp path{fill:none;stroke:var(--red);stroke-width:6.4;stroke-linecap:round}.sp .w{stroke:light-dark(#dcb9c4,#6f3349);stroke-width:1.6}.sp .y{stroke:var(--mari)}section>.sp{max-width:300px}.fan path:not(.w){stroke-width:11}
+.facts .red{background:var(--weave),var(--cloth);color:var(--knot)}.facts .red :is(h3,p){color:inherit}.facts .red h3{color:var(--mari);font-size:clamp(31px,8.6vw,54px)}.sides{display:flex;gap:16px;width:100%}.red .sp path{stroke:var(--knot)}.red .sp.y path{stroke:var(--mari)}
+.facts .mari{background:var(--mari);color:#2b0a18}.facts .mari :is(h3,p){color:#2b0a18}.mari .sp path{stroke:#760723}.mari .sp .w{stroke:#a4660a}.mari .sp .y{stroke:#fff}.mari .sp path:not(.w){stroke-width:11}
+.ends{width:100%;margin-bottom:20px}.ends div{display:grid;grid-template-columns:3.4em repeat(16,minmax(0,1fr));align-items:center;justify-items:center}.ends b{justify-self:start;font-weight:600}.ends i{width:calc(var(--v)*min(100%,46px)*1.25);aspect-ratio:1;border-radius:50%;background:light-dark(#c98a9c,#a35d73);margin:3px 0}.ends .m{background:var(--red)}.ends small{color:var(--soft);font-size:12px}
+@media(min-width:700px){.facts{grid-template-columns:1fr 1fr;gap:18px}.facts .wide{grid-column:1/-1}.facts>section{padding:30px}.facts h3{font-size:32px}.facts>section>.go{margin-top:auto}.facts>section>p:has(+.go){margin-bottom:18px}}
+@media(min-width:1100px){.facts{grid-template-columns:repeat(3,1fr)}.facts .red{padding:40px 44px 44px}}
 @media(max-width:359px){#top{gap:0}#top button{padding-inline:6px}#home{font-size:19px!important}}
 @media(max-height:500px) and (min-width:600px){.hd{padding-block:6px 22px;margin-bottom:10px}.hd .par{margin:0}.th{grid-template-columns:1fr minmax(240px,320px)}.th label{margin:0}}
 /* browsers without light-dark(): anything written with it above needs a plain value here, last */
-@supports not (color:light-dark(red,blue)){.hero{background:var(--weave),radial-gradient(circle at 70% 50%,#ab1238,#0000 62%),var(--cloth)}.bars i::before{background:var(--c,#c98a9c)}.sel{box-shadow:none}}
+@supports not (color:light-dark(red,blue)){.hero{background:var(--weave),radial-gradient(circle at 70% 50%,#ab1238,#0000 62%),var(--cloth)}.facts>section{background:#fff}.facts>.red{background:var(--weave),var(--cloth)}.facts>.mari{background:#ffb81c}.sel{box-shadow:none}}
 </style>
 
 </head>
@@ -362,7 +379,7 @@ function chart(box,root,stop,side,who){
     q.forEach(b=>{const i=b.dataset.p??b.dataset.br,n=T.at[i],w=was[i],p=w||f;if(!p)return;const x=p.x-n.x+T.at[from].x-f.x,y=p.y-n.y+T.at[from].y-f.y;if(w&&!x&&!y)return;b.animate([{transform:`translate(${x}px,${y}px)`,opacity:w?1:0},{transform:'none',opacity:1}],o)});
     [$('svg',s),...s.querySelectorAll('.fd')].forEach(n=>n.animate([{opacity:0},{opacity:0,offset:.35},{opacity:1}],o))};
   draw();if(!side&&who!=null){z=Math.max(1,Math.min(1.35,(v.clientWidth-40)/(T.W+PX+30),(innerHeight-400)/(T.H+PT)));draw()}
-  if(side&&who!=null){z=Math.min(1,Math.max(.75,v.clientWidth/(T.W+PX)));size()}see(root,1);
+  if(side&&who!=null){z=Math.min(1,Math.max(.9,v.clientWidth/(T.W+PX)));size()}see(root,1);
   v.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const q=v.getBoundingClientRect();zoom(z*Math.exp(-e.deltaY/300),e.clientX-q.left,e.clientY-q.top)},{passive:false});
   let z0,px,py;const off=(x,y)=>{const q=v.getBoundingClientRect();return[x-q.left,y-q.top]};
   pinch(v,(x,y)=>{z0=z;[px,py]=off(x,y)},(m,x,y)=>{[x,y]=off(x,y);v.scrollLeft+=px-x;v.scrollTop+=py-y;px=x;py=y;zoom(z0*m,x,y)});
@@ -434,7 +451,8 @@ function relate(a,b){
   else{const d=Math.abs(x-y),[o,j,m]=x<y?[na,nb,x]:[nb,na,y];
     const w=d===1?'kaka or tau':d===2?'dada, by generation':d===3?'par-dada, by generation':`elder by ${d} generations`;
     t=`${o} is ${j}’s ${w}`;if(m>1)t+=` (${ord(m-1)} cousin, ${d===1?'once':d===2?'twice':d+' times'} removed)`}
-  return{t,c,A:A.slice(0,x+1),B:B.slice(0,y+1)}}
+  const d=Math.abs(x-y),hi=a===b?'':!x||!y?['','पिता','दादा','परदादा'][d]||'':['भाई','काका, ताऊ','दादा','परदादा'][d]||'';
+  return{t,c,hi,A:A.slice(0,x+1),B:B.slice(0,y+1)}}
 
 /* ---------- extract ---------- */
 function join(ids){ // smallest tree holding all of ids
@@ -509,7 +527,7 @@ function hashOf(id){
   if(id==='cities'&&st.c)return'cities-'+encodeURIComponent(st.c);
   return id}
 const mark=id=>{if(L[cur]?.id===id)try{history.replaceState(history.state,'','#'+hashOf(id))}catch(_){}};
-const L=[],PAGE={roots:'The first generations',cities:'Cities',numbers:'Family in numbers',index:'Name index',share:'Share with family'};
+const L=[],PAGE={roots:'The first generations',cities:'Cities',facts:'Interesting facts',index:'Name index',share:'Share with family'};
 /* the first page: the whole family as a tree in 3D. Every name is a dot, Govindji is the root, each generation grows up and out.
    It opens seen from above, ring by ring, then swings down to stand as a tree. Drawn on a plain canvas. */
 /* SHAPE holds two places for each person and for the middle of the branch to them: flat rings, and the standing tree.
@@ -588,7 +606,7 @@ const DO=[['related','How are we related?','Choose two people and see both lines
  ['update','Add or update a member','Send a new name or a change on WhatsApp.',knots('M30 11 12 31M30 11v20M30 11l18 20M30 31v18',[[30,11],[12,31],[30,31],[48,31]],'M48 43v14M41 50h14')]];
 L.push({id:'cover',t:'Home',h:()=>`<div class="hero"><div><h1 lang="hi">गोदानी वंशावली</h1><p>${P.length.toLocaleString('en-IN')} names, ${MAXG} generations, all from Govindji.</p><div class="srch" id="fp"></div></div>
 <div class="cloud"><canvas role="img" aria-label="Every name in the family as a dot, on a tree of ${MAXG} generations growing from Govindji"></canvas><div class="cap" aria-live="polite"></div></div></div>
-<div class="do"><div>${DO.map(x=>`<button data-go="${x[0]}">${x[3]}<b>${x[1]}</b><span>${x[2]}</span></button>`).join('')}</div><div class="less">${['roots','cities','numbers','index','share'].map(x=>`<button data-go="${x}">${PAGE[x]}</button>`).join('')}</div></div>${fx.list.length?`<button class="due" data-go="update"><b>You have a change to send</b><span>Open</span></button>`:''}<div class="end"></div>`,
+<div class="do"><div>${DO.map(x=>`<button data-go="${x[0]}">${x[3]}<b>${x[1]}</b><span>${x[2]}</span></button>`).join('')}</div><div class="less">${['facts','roots','cities','index','share'].map(x=>`<button data-go="${x}">${PAGE[x]}</button>`).join('')}</div></div>${fx.list.length?`<button class="due" data-go="update"><b>You have a change to send</b><span>Open</span></button>`:''}<div class="end"></div>`,
  on:e=>{const cv=$('canvas',e),cap=$('.cap',e),c=cloud(cv,matchMedia('(prefers-reduced-motion:reduce)').matches,opened);opened=true;let held=-1;
   const tell=(i,turn)=>{c.light(i,turn);cap.innerHTML=i<0?'Each dot is a person. Drag to turn the tree, tap a dot to see who it is.':`<span><b>${esc(P[i].n)}</b> ${esc(sub(P[i]))}</span>${i===held?`<button class="go" data-in="${i}">Open tree</button>`:''}`};tell(-1);
   const open=i=>{if(e.dataset.off)return;e.dataset.off=1;tell(i);c.dive(i,()=>openTree(i))};
@@ -606,8 +624,8 @@ let me=null;const iam=i=>{if(st.a==null||st.a===me)st.a=i;if(st.line==null||st.l
 /* someone with no children in the book: start three generations up, as on the tree page */
 const startOf=i=>P[i].k.length?i:topOf(i);
 function openTree(i,from){own=i;root=from??topOf(i);go('tree')}
-L.push({id:'tree',t:'Family tree',h:()=>own==null?`<h2>Find your tree</h2><div id="tp" style="max-width:560px"></div>`:`<div class="th"><div><h2>${esc(P[own].n)}’s family tree</h2><div id="tp"><p class="par">${esc(sub(P[own]).replace(/^c/,'C').replace(/^t/,'T'))}<button data-chg>Change</button></p></div></div><div><label for="tfrom">Start the tree from</label><select id="tfrom">${up(own).map((i,d)=>`<option value="${i}" ${i===root?'selected':''}>${esc(P[i].n)}${d?`, ${d===1?'one generation':d+' generations'} up`:''}</option>`).join('')}</select></div></div><div class="acts tools">${act('pdf','Get PDF',`data-pdf="${root}"`,'')}${act('share','Share',`data-sp="${own}"`)}${act('link','Copy link','data-cl')}${act('extract','Extract','data-xt')}</div>${stage(1)}`,
- on:e=>{const pick=()=>picker($('#tp',e),'tname',own==null?'Type your name':'Whose tree?',i=>{if(own==null)iam(i);openTree(i)});if(own==null){pick();return}
+L.push({id:'tree',t:'Family tree',h:()=>own==null?`<h2>Find your tree</h2><div class="duo"><div id="tp"></div>${POT}</div>`:`<div class="th"><div><h2>${esc(P[own].n)}’s family tree</h2><div id="tp"><p class="par">${esc(sub(P[own]).replace(/^c/,'C').replace(/^t/,'T'))}<button data-chg>Change</button></p></div></div><div><label for="tfrom">Start the tree from</label><select id="tfrom">${up(own).map((i,d)=>`<option value="${i}" ${i===root?'selected':''}>${esc(P[i].n)}${d?`, ${d===1?'one generation':d+' generations'} up`:''}</option>`).join('')}</select></div></div><div class="acts tools">${act('pdf','Get PDF',`data-pdf="${root}"`,'')}${act('share','Share',`data-sp="${own}"`)}${act('link','Copy link','data-cl')}${act('extract','Extract','data-xt')}</div>${stage(1)}`,
+ on:e=>{const pick=()=>picker($('#tp',e),'tname',own==null?'Type your name':'Whose tree?',i=>{if(own==null)iam(i);openTree(i)});if(own==null){pick();beside('.pot canvas',e);return}
  $('[data-chg]',e).onclick=()=>{pick();$('#tname',e).focus()};$('#tfrom',e).onchange=v=>openTree(own,+v.target.value);family(e,root,null,own)}});
 L.push({id:'roots',t:'The first generations',h:()=>`<h2>From Govindji to the branches</h2><p>Govindji had two sons, Akheraj and Tharudas. Tap a yellow name to open that branch.</p><div class="bar">${act('pdf','PDF of this chart','data-pdf="roots"','')}${act('pdf','PDF of the whole family','data-pdf="all"')}</div>${stage(1)}`,on:e=>family(e,0,new Set(H))});
 L.push({id:'line',t:'Your line',h:()=>`<h2>Your line from Govindji</h2><div class="ex"><div><div id="lp"></div><div class="bar" id="lbar"><button class="go" id="lcopy">Copy as text</button><button class="go alt" id="lex">Save as image</button></div></div><div id="lout"></div></div>`,
@@ -620,7 +638,7 @@ L.push({id:'related',t:'How are we related?',h:()=>`<h2>How are we related?</h2>
   const box=(i,c='')=>`<button class="bx ${c}${i===st.a||i===st.b?' me':''}" data-p="${i}">${esc(label(i))}${under2(i).map(t=>`<small>${esc(t)}</small>`).join('')}</button>`,cell=(i,c,more)=>i==null?'<div></div>':`<div class="side ${c}${more!=null?' on':''}">${box(i)}</div>`;
   const cz=/ \(([^)]*cousin[^)]*)\)$/.exec(x.t),bare=cz?x.t.slice(0,cz.index):x.t,ans=bare.replace(', by generation',''),dg=P[st.a].g-P[st.b].g,elder=dg<0?st.a:st.b,more=[Math.abs(dg)>1&&cz&&!/generations/.test(ans)&&`${P[elder].n} is ${Math.abs(dg)} generations above`,cz&&cz[1][0].toUpperCase()+cz[1].slice(1)].filter(Boolean).map(t=>t+'.').join(' ');
   const lo=A.length>1?25:50,hi=B.length>1?75:50;
- $('#rout',e).innerHTML=`<div class="said"><div><p class="ans">${esc(ans)}</p>${more?`<p>${esc(more)}</p>`:''}${st.a===st.b||x.c===st.a||x.c===st.b?'':`<p>Nearest shared ancestor: <b>${esc(P[x.c].n)}</b>, ${ord(P[x.c].g)} generation.</p>`}</div><div class="bar"><a class="go" target="_blank" rel="noopener" id="rwa">Send on WhatsApp</a><button class="go alt" id="rlink">${ic('link')}Copy link</button></div></div>${st.a===st.b?'':`<div class="cmp"><small class="g0">${ord(g)}</small><div class="both">${box(x.c,'top')}</div><div class="split" style="margin-left:${lo}%;width:${hi-lo}%;background:linear-gradient(90deg,var(--red) ${lo===50?0:hi===50?100:50}%,var(--grn) 0)"></div>${Array.from({length:n-1},(_,j)=>`<small>${ord(g+j+1)}</small>${cell(A[j+1],'a',A[j+2])}${cell(B[j+1],'b',B[j+2])}`).join('')}</div>`}`;
+ $('#rout',e).innerHTML=`<div class="said"><div>${x.hi?`<p class="kin" lang="hi">${x.hi}</p>`:''}<p class="ans">${esc(ans)}</p>${more?`<p>${esc(more)}</p>`:''}${st.a===st.b||x.c===st.a||x.c===st.b?'':`<p>Nearest shared ancestor: <b>${esc(P[x.c].n)}</b>, ${ord(P[x.c].g)} generation.</p>`}</div><div class="bar"><a class="go" target="_blank" rel="noopener" id="rwa">Send on WhatsApp</a><button class="go alt" id="rlink">${ic('link')}Copy link</button></div></div>${st.a===st.b?'':`<div class="cmp"><small class="g0">${ord(g)}</small><div class="both">${box(x.c,'top')}</div><div class="split" style="margin-left:${lo}%;width:${hi-lo}%;background:linear-gradient(90deg,var(--red) ${lo===50?0:hi===50?100:50}%,var(--grn) 0)"></div>${Array.from({length:n-1},(_,j)=>`<small>${ord(g+j+1)}</small>${cell(A[j+1],'a',A[j+2])}${cell(B[j+1],'b',B[j+2])}`).join('')}</div>`}`;
   mark('related');const u=link(hashOf('related'));$('.said',e).insertAdjacentHTML('afterend',`<div class="bar next"><button class="go alt" data-in="${st.b}">Open ${esc(P[st.b].n)}’s tree</button><button class="go alt" data-clr>Compare two others</button></div>`);$('#rwa',e).href='https://wa.me/?text='+encodeURIComponent(ans+'\n'+(/shared ancestor/.test($('.said',e).textContent)?'Nearest shared ancestor: '+P[x.c].n+'\n':'')+'See both lines: '+u);$('#rlink',e).onclick=()=>copy(u,toast)};
  picker($('#ra',e),'na','First person',i=>{st.a=i;r()},st.a);picker($('#rb',e),'nb','Second person',i=>{st.b=i;r()},st.b);r()}});
 L.push({id:'extract',t:'Extract a tree',h:()=>`<h2>Extract a tree</h2><div class="ex"><div>
@@ -694,9 +712,32 @@ L.push({id:'share',t:'Share with family',h:()=>`<h2>Share with family</h2><div c
  $('#slink',e).onclick=()=>copy(url,say);$('#scopy',e).onclick=()=>copy(text,say)}});
 L.push({id:'cities',t:'Cities',h:()=>`<h2>Where the family is</h2><p>Cities are from the 2021 chart.</p><div class="towns">${cities.map(c=>`<details data-c="${esc(c)}"><summary><b>${esc(c)}</b><span>${city[c].l.length?city[c].l.length+(city[c].l.length>1?' live here':' lives here'):city[c].f.length+' came from here'}</span></summary><div class="res"></div></details>`).join('')}</div>`,
  on:e=>$$('details',e).forEach(d=>{const fill=()=>{const c=city[d.dataset.c];if($('.res',d).innerHTML)return;$('.res',d).innerHTML=`<div class="bar"><button class="go alt" data-xc="${esc(d.dataset.c)}">Extract this city’s tree</button></div>`+c.l.map(card).join('')+(c.f.length&&c.l.length?'<p><b>Came from here, living elsewhere</b></p>':'')+c.f.map(card).join('')};d.ontoggle=()=>{if(d.open){fill();st.c=d.dataset.c}else if(st.c===d.dataset.c)st.c=null;mark('cities')};if(d.dataset.c===st.c){fill();d.open=true;requestAnimationFrame(()=>{const l=d.closest('.leaf');if(l&&!l.scrollTop)d.scrollIntoView({block:'start'})})}})});
-L.push({id:'numbers',t:'Family in numbers',h:()=>{const g=Array.from({length:MAXG},(_,i)=>P.filter(q=>q.g===i+1).length),m=Math.max(...g),big=g.indexOf(m)+1,n=tops(P.map(q=>q.n),12),cc=cities.map(c=>[c,city[c].l.length]).sort((a,b)=>b[1]-a[1]).slice(0,12);
- const b=(r,mx)=>`<div class="bars">${r.map(([l,v])=>`<div class="${v===mx?'m':''}"><span>${esc(l)}</span><i style="--p:${v/mx*100}%">${v}</i></div>`).join('')}</div>`;
- return `<h2>The ${ord(big)} generation is the largest, with ${m} names</h2><p>From the chart drawn in 2021.</p><h3>One dot for each name, by generation</h3><div class="dots">${g.map((v,i)=>`<div class="${v===m?'m':''}"><span>${ord(i+1)}</span><p aria-hidden="true">${'<i></i>'.repeat(v)}</p><b>${v}</b></div>`).join('')}</div><div class="two"><div><h3>Most common names</h3>${b(n,n[0][1])}</div><div><h3>Where they live</h3>${b(cc,cc[0][1])}</div></div>`}});
+/* n dots as one path, filled column by column */
+const spots=(n,rows,k='')=>{const c=Math.ceil(n/rows);let d='';for(let i=0;i<n;i++)d+=`M${(i/rows|0)*10+5} ${i%rows*10+5}h.01`;return`<svg class="sp ${k}" viewBox="0 0 ${c*10} ${rows*10}" style="flex:${c}" aria-hidden="true"><path d="${d}"/></svg>`};
+/* one parent over a row of children */
+const brood=n=>{const w=n*20;return`<svg class="sp fan" viewBox="0 0 ${w} 74" aria-hidden="true"><path class="w" d="${Array.from({length:n},(_,i)=>`M${w/2} 12C${w/2} 44 ${i*20+10} 28 ${i*20+10} 62`).join('')}"/><path d="${Array.from({length:n},(_,i)=>`M${i*20+10} 62h.01`).join('')}"/><path class="y" d="M${w/2} 12h.01"/></svg>`};
+const chain=n=>`<svg class="sp" viewBox="0 0 ${n*20} 20" aria-hidden="true"><path class="w" d="M10 10H${n*20-10}"/><path d="${Array.from({length:n},(_,i)=>`M${i*20+10} 10h.01`).join('')}"/><path class="y" d="M10 10h.01M${n*20-10} 10h.01"/></svg>`;
+const and=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1],num=n=>n.toLocaleString('en-IN'),NUM=['no','one','two','three','four','five','six','seven','eight','nine','ten'],say9=n=>NUM[n]||num(n);
+/* every fact is worked out from the book, so it stays true when names are added */
+L.push({id:'facts',t:'Interesting facts',h:()=>{
+ const max=f=>P.reduce((m,q)=>f(q)>f(m)?q:m,P[0]),g=Array.from({length:MAXG},(_,i)=>P.filter(q=>q.g===i+1).length),top=Math.max(...g),big=g.indexOf(top)+1;
+ const kids=max(q=>q.k.length),grand=q=>q.k.reduce((t,k)=>t+P[k].k.length,0),gp=max(grand),two=P[0].k.map(k=>P[k]);
+ const by=new Map();P.forEach(q=>by.set(q.n,(by.get(q.n)||0)+1));const most=Math.max(...by.values()),often=[...by].filter(x=>x[1]===most).map(x=>x[0]),once=[...by.values()].filter(v=>v===1).length;
+ let back=null,again=0;P.forEach(q=>{for(let a=q.p,d=1;a>=0;a=P[a].p,d++)if(P[a].n===q.n){again++;if(!back||d>back.d)back={q,d}}});
+ const solo=q=>{let n=0;for(let i=q.i;P[i].p>=0&&P[P[i].p].k.length===1;i=P[i].p)n++;return n},one=max(solo),so=solo(one);
+ const end=['das','lal','kumar'].map(x=>{const v=g.map((_,i)=>P.filter(q=>q.g===i+1&&q.n.toLowerCase().endsWith(x)).length);return{x,v,at:v.indexOf(Math.max(...v))+1}}),gone=g.findIndex((_,i)=>i>=big&&end.every(z=>!z.v[i]))+1;
+ const live=cities.map(c=>[c,city[c].l.length]).sort((a,b)=>b[1]-a[1])[0];
+ const f=(k,h,t,pic='',b='')=>`<section class="${k}">${pic}<h3>${h}</h3><p>${t}</p>${b}</section>`,go1=(a,t)=>`<button class="go alt" ${a}>${t}</button>`;
+ return `<h2>Interesting facts</h2><p>Worked out from the names in this book.</p><div class="facts">`
+ +f('red wide',`Everyone comes from ${say9(two.length)} ${two.length>1?'brothers':'child'}`,`Govindji’s children were ${and(two.map(q=>esc(q.n)))}. ${and(two.map(q=>`${esc(q.n)}’s side has ${num(q.c)} names`))}.`,`<div class="sides">${two.map((q,i)=>spots(q.c,17,i%2?'y':'')).join('')}</div>`)
+ +(back?f('mari',`${esc(back.q.n)}, again after ${say9(back.d)} generations`,`${again>1?'The longest wait for a name to come back in the same line.':'The only name in the book that came back in the same line.'} The first ${esc(back.q.n)} is ${back.d} generations above this one.`,chain(back.d+1),go1(`data-ln="${back.q.i}"`,`See ${esc(back.q.n)}’s line`)):'')
+ +f('',`${esc(kids.n)} had ${say9(kids.k.length)} children`,`The most in the book. ${esc(sub(kids)).replace(/^c/,'C')}.`,brood(kids.k.length),go1(`data-in="${kids.i}"`,`Open ${esc(kids.n)}’s tree`))
+ +f('',`${esc(gp.n)} had ${grand(gp)} grandchildren`,`No one else has as many. ${esc(sub(gp)).replace(/^c/,'C')}.`,spots(grand(gp),2),go1(`data-in="${gp.i}"`,`Open ${esc(gp.n)}’s tree`))
+ +f('',`${num(once)} names were given only once`,`The book has ${num(by.size)} different names. The most common ${often.length>1?'are':'is'} ${and(often.map(esc))}, given ${most} times${often.length>1?' each':''}.`,spots(once,12))
+ +(so>2?f('',`${say9(so)[0].toUpperCase()+say9(so).slice(1)} generations, one child each`,`In ${esc(one.n)}’s line, only one child is written in each of the last ${say9(so)} generations.`,chain(so+1),go1(`data-ln="${one.i}"`,`See ${esc(one.n)}’s line`)):'')
+ +f('',`${esc(live[0])} is home to the most`,`${live[1]} people live there, by the chart drawn in 2021. The book names ${cities.length} cities in all.`,spots(live[1],3),go1('data-go="cities"','See all cities'))
+ +f('wide',`From <q>-das</q> to <q>-lal</q> to <q>-kumar</q>`,`Name endings changed with time. ${end.map((z,i)=>`${i?i===end.length-1?'and ':'':'Names ending in '}<q>-${z.x}</q> ${i?'':'are '}most common in the ${ord(z.at)}${i?'':' generation'}`).join(', ')}.${gone?` In the ${ord(gone)}, no name has any of them.`:''}`,`<div class="ends">${end.map(z=>`<div><b>-${z.x}</b>${z.v.map((v,i)=>`<i class="${i+1===z.at?'m':''}" style="--v:${Math.sqrt(v/50)}"></i>`).join('')}</div>`).join('')}<div aria-hidden="true"><b></b>${g.map((_,i)=>`<small>${i+1}</small>`).join('')}</div></div>`)
+ +`</div><h3>The ${ord(big)} generation is the largest, with ${num(top)} names</h3><div class="dots">${g.map((v,i)=>`<div class="${v===top?'m':''}"><span>${ord(i+1)}</span><p aria-hidden="true">${'<i></i>'.repeat(v)}</p><b>${v}</b></div>`).join('')}</div>`}});
 L.push({id:'index',t:'Name index',h:()=>`<h2>Name index</h2><div class="ltr">${[...new Set(P.map(q=>q.n.replace('Dr. ','')[0]))].sort().map(l=>`<button aria-pressed="false">${l}</button>`).join('')}</div><div class="idx"></div>`,
  on:e=>{const r=l=>{$$('.ltr button',e).forEach(b=>b.setAttribute('aria-pressed',b.textContent===l));$('.idx',e).innerHTML=P.filter(q=>q.n.replace('Dr. ','')[0]===l).sort((a,b)=>a.n<b.n?-1:a.n>b.n?1:a.g-b.g).map(q=>`<div class="res">${card(q.i)}</div>`).join('')};$('.ltr',e).onclick=v=>{const b=v.target.closest('button');if(b){st.l=b.textContent;r(st.l);mark('index')}};r(st.l)}});
 
@@ -766,7 +807,7 @@ function route(h){try{h=decodeURIComponent(h)}catch(_){}
   if((m=/^cities-(.+)$/.exec(h))&&cities.includes(m[1])){st.c=m[1];return open('cities')}
   if(m=/^(line|related|extract|index|cities)-/.exec(h))h=m[1];
   const c=/^ch(\d+)$/.exec(h),b=c?H[c[1]-1]:null;if(b!=null){openTree(b,b);return true} /* links shared before chapters were removed */
-  if(h==='contents')h='cover';if(L.some(p=>p.id===h)){go(h);return true}}
+  if(h==='contents')h='cover';if(h==='numbers')h='facts';if(L.some(p=>p.id===h)){go(h);return true}}
 const arrive=y=>{popping=true;route(location.hash.slice(1))||go('cover');popping=false;if(y)el.scrollTop=y};
 addEventListener('popstate',e=>{if(quiet){quiet=false;mark(L[cur].id);return}
   if((dlg.open||menu.open)&&!e.state?.sheet){menu.close();dlg.close();if(e.state)return}if(!e.state)try{history.replaceState({d:1},'')}catch(_){}arrive(e.state?.y);skip()});
