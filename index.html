@@ -57,7 +57,7 @@ label{display:block;font-weight:600;margin:14px 0 4px}
  #tabs button svg{width:24px;height:24px}#tabs [aria-current]{color:var(--red)}
  #tabs button::before{content:"";width:24px;height:6px;margin-bottom:1px}#tabs [aria-current]::before{background:radial-gradient(circle,var(--red) 0 2px,#0000 2.6px) 0 0/8px 6px}
 }
-.unsent [data-more]{position:relative}.unsent [data-more]::before{content:"";position:absolute!important;width:11px!important;height:11px!important;border-radius:50%;background:var(--mari)!important;border:2px solid var(--card);top:9px;left:calc(50% + 10px)}#top [data-more]::before{left:auto;right:-2px}
+
 /* first page */
 #cover{padding:0}
 .hero{position:relative;z-index:2;background:var(--weave),radial-gradient(circle at 70% 50%,light-dark(#ab1238,#74102c),#0000 62%),var(--cloth);color:var(--knot);padding:8px var(--r) 30px var(--l);display:grid}
@@ -85,7 +85,7 @@ label{display:block;font-weight:600;margin:14px 0 4px}
 .do button{color:var(--ink)}.do>div:first-child button{display:grid;grid-template-columns:60px minmax(0,1fr);gap:0 18px;align-items:center;width:100%;padding:16px 0;border-bottom:1px solid var(--fold)}
 .do button svg{width:60px;height:60px;grid-row:1/3;overflow:visible}.do b{font:400 clamp(24px,2.6vw,34px)/1.1 "Rozha One",serif;align-self:end;color:var(--red)}.do button>span{color:var(--soft);align-self:start;line-height:1.35;margin-top:4px}
 @media(min-width:860px){.do{padding-top:36px}.do>div:first-child{display:grid;grid-template-columns:1fr 1fr;gap:16px}.do>div:first-child button{grid-template-columns:96px minmax(0,1fr);gap:0 28px;background:var(--card);border:1px solid var(--fold);border-radius:20px;padding:28px 30px;transition:border-color .15s,translate .15s}.do>div:first-child button:hover{border-color:var(--red);translate:0 -2px}.do button svg{width:92px;height:92px}}
-.due{position:sticky;bottom:0;z-index:3;color:var(--ink);display:flex;justify-content:space-between;gap:14px;width:100%;min-height:54px;align-items:center;background:var(--hi);padding:10px var(--r) 10px var(--l)}.leaf:has(.due) .cap{bottom:66px}.due span{text-decoration:underline;text-underline-offset:4px}
+
 .less{display:flex;flex-wrap:wrap;gap:4px 34px;padding:20px 0 6px}
 .end{height:46px;background:var(--hem),var(--weave),var(--cloth);background-position:0 18px,0 0,0 0,0 0}
 .do svg path{fill:none;stroke:var(--fold);stroke-width:2.5}.do svg path.m{stroke:var(--mari)}.do svg circle{fill:var(--red);transition:r .25s}.do svg .y{fill:var(--mari)}.do svg .g{fill:var(--grn)}.do button:hover circle{r:5.4px}
@@ -96,7 +96,7 @@ label{display:block;font-weight:600;margin:14px 0 4px}
 .alt{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px light-dark(#cfb6bf,#6c4252)}.alt:hover{filter:none;box-shadow:inset 0 0 0 2px var(--red)}
 .cloth .go,.hero .go{background:var(--mari);color:#2b0a18}.cloth .alt{background:none;color:var(--knot);box-shadow:inset 0 0 0 1.5px #ffffff80}
 .bar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
-.todo{list-style:none;padding:0;margin:14px 0}.todo li{margin-top:8px}
+
 .note{background:var(--card);border:1px solid var(--fold);padding:16px 18px;border-radius:4px 16px 16px;white-space:pre-line;overflow-wrap:anywhere;margin-top:18px;max-width:480px}
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:20px}.pick .go{padding-inline:10px;line-height:1.25}.pick>:first-child,.pick>:last-child{grid-column:1/-1}
 /* actions on a tree: a row on wide screens, equal tiles on phones */
@@ -196,7 +196,7 @@ fieldset{border:0;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}
 .ck{display:flex;gap:12px;align-items:center;font-weight:400;min-height:48px}.ck input{width:24px;min-height:24px;accent-color:var(--red);flex:none}
 .ex{display:grid;gap:12px 48px}@media(min-width:860px){.ex{grid-template-columns:340px minmax(0,1fr)}}
 .pic{overflow:auto;max-height:62dvh;border:1px solid var(--fold);border-radius:16px;background:var(--tint);padding:12px;margin-top:18px;overscroll-behavior:contain auto}.pic canvas{display:block;margin:auto;border-radius:4px;box-shadow:0 2px 14px #3d031426}@media(min-width:860px){.pic{max-height:calc(100dvh - 290px);min-height:320px;margin-top:0}}
-.msg{font-weight:600;color:var(--red)}.msg:empty{display:none}
+.msg{font-weight:600;color:var(--red)}.msg:empty{display:none}.again{margin-bottom:26px}
 #toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:9;background:#2b0a18;color:#fff;font-weight:600;padding:12px 20px;border-radius:14px;box-shadow:0 10px 34px #3d031466;width:max-content;max-width:calc(100vw - 32px);opacity:0;transform:translateY(14px);transition:.22s;pointer-events:none;border:1px solid #ffffff2e}#toast.on{opacity:1;transform:none}
 @media(max-width:1099px){#toast{bottom:auto;top:calc(62px + env(safe-area-inset-top,0px));transform:translateY(-14px)}}
 .opts{margin-top:10px}.opts[open]{padding-bottom:8px}
@@ -212,7 +212,7 @@ dl{display:grid;grid-template-columns:5em minmax(0,1fr);gap:10px 10px;margin:16p
 .pull{position:absolute;inset:0;z-index:4;pointer-events:none;background:var(--weave),var(--cloth)}.pull::after{content:"";position:absolute;inset:auto 0 8px;height:10px;background:var(--hem)}
 .fly{position:fixed;z-index:6;left:0;top:0;pointer-events:none;background:var(--mari);box-shadow:0 0 0 3px #fff}
 .lift>*,.lift .hd>*{animation:none!important}.lifting>.hd{z-index:5}.lifting>.hd::after{opacity:0}
-#yl{margin-bottom:26px}#yl h3{margin-top:14px}
+
 /* wide screens: the tree stands beside the words */
 .pot{display:none}
 @media(min-width:1100px){
@@ -257,7 +257,7 @@ fieldset :checked+span::after{content:"";position:absolute;left:50%;bottom:4px;t
 /* pages waiting for a name */
 .rest{display:grid;place-items:center;margin-top:26px;padding:clamp(26px,5vw,56px) 20px calc(clamp(26px,5vw,56px) + 26px)}.rest svg{width:min(100%,520px);max-height:min(46dvh,420px)}.rest path{fill:none;stroke:#ffffff52;stroke-width:1.3}.rest circle{fill:var(--knot)}.rest .y{fill:var(--mari)}.rest .f{stroke:var(--mari);stroke-width:1.3;stroke-dasharray:.1 3.4;stroke-linecap:round;stroke-width:1.8}
 .ex .rest{margin-top:0}
-@media(max-width:1099px){.ask:has(#fform:not(:empty)) .pot,.ask #yl:not([hidden])+.pot{display:none!important}:is(.seek,.ask) .pot{display:grid;justify-items:center;margin-top:24px;padding:8px 0 44px}:is(.seek,.ask) .pot canvas{width:min(100%,44dvh);aspect-ratio:1;display:block}}
+@media(max-width:1099px){.ask:has(#fform:not(:empty)) .pot{display:none!important}:is(.seek,.ask) .pot{display:grid;justify-items:center;margin-top:24px;padding:8px 0 44px}:is(.seek,.ask) .pot canvas{width:min(100%,44dvh);aspect-ratio:1;display:block}}
 .big{font:400 clamp(84px,9vw,128px)/.95 "Rozha One",serif;color:var(--red);margin:6px 0 10px;break-after:avoid}
 .pair label,#lp>label,.hd+.in>.ex>div>fieldset:first-child,.hd+.in>.duo>div>fieldset:first-child,#tp>label{margin-top:0}#lout>.cloth{margin-top:0}.hd>p{max-width:92ch}@media(max-width:600px){.pair:has(input)>:last-child label{margin-top:14px}}
 /* while a person is being changed, the old answer steps back */
@@ -706,7 +706,7 @@ const DO=[['related','How are we related?','Choose two people and see both lines
  ['update','Add or update a member','Send a new name or a change on WhatsApp.',knots('M30 11 12 31M30 11v20M30 11l18 20M30 31v18',[[30,11],[12,31],[30,31],[48,31]],'M48 43v14M41 50h14')]];
 L.push({id:'cover',t:'Home',h:()=>`<div class="hero"><div><h1 lang="hi">गोदानी वंशावली</h1><p>${(P.length+BEFORE.length).toLocaleString('en-IN')} names, ${MAXG+BEFORE.length} generations, one family.</p><div class="srch" id="fp"></div></div>
 <div class="cloud"><canvas role="img" aria-label="Every name in the family as a dot, on a tree growing from Govind ji, with the ${BEFORE.length} names before him as its root"></canvas><div class="cap"></div></div></div>
-<div class="do"><div>${DO.map(x=>`<button data-go="${x[0]}">${x[3]}<b>${x[1]}</b><span>${x[2]}</span></button>`).join('')}</div><div class="less">${['history','facts','roots','cities','index','share'].map(x=>`<button data-go="${x}">${PAGE[x]}</button>`).join('')}</div></div>${fx.list.length?`<button class="due" data-go="update"><b>You have a change to send</b><span>Open</span></button>`:''}<footer class="by">This site is developed and maintained by <b>Govind Godani</b>, son of <b>Ravi Godani</b>.</footer><div class="end"></div>`,
+<div class="do"><div>${DO.map(x=>`<button data-go="${x[0]}">${x[3]}<b>${x[1]}</b><span>${x[2]}</span></button>`).join('')}</div><div class="less">${['history','facts','roots','cities','index','share'].map(x=>`<button data-go="${x}">${PAGE[x]}</button>`).join('')}</div></div><footer class="by">This site is developed and maintained by <b>Govind Godani</b>, son of <b>Ravi Godani</b>.</footer><div class="end"></div>`,
  on:e=>{const cv=$('canvas',e),cap=$('.cap',e),c=cloud(cv,matchMedia('(prefers-reduced-motion:reduce)').matches,opened);opened=true;let held=-1;
   const tell=(i,turn,anew)=>{c.light(i,turn,anew);cap.innerHTML=i<-1?`<span><b>${BEFORE[BEFORE.length+1+i]}</b> ${ord(BEFORE.length+2+i)} generation, before Govind ji</span>${i===held?`<button class="go" data-in="${i}" aria-label="Open ${BEFORE[BEFORE.length+1+i]} in the tree">Open tree</button>`:''}`:i<0?'Each dot is a person, oldest at the root. Drag to turn, tap a dot to see who it is.':`<span><b>${esc(P[i].n)}</b> ${esc(sub(P[i]))}</span>${i===held?`<button class="go" data-in="${i}" aria-label="Open tree of ${esc(P[i].n)}, ${esc(sub(P[i]))}">Open tree</button>`:''}`};tell(-1);
   const open=i=>{if(i<-1)return openBefore(BEFORE.length+1+i);if(e.dataset.off)return;e.dataset.off=1;tell(i);c.dive(i,()=>openTree(i))};
@@ -766,41 +766,37 @@ L.push({id:'extract',t:'Extract a tree',h:()=>`<h2>Extract a tree</h2><div class
   if(k==='link')copy(link(hashOf('extract')),say);else if(k==='png')$('canvas',e).toBlob(d=>d?save(f+'.png',d,say):say('This tree is too large for one image. Save it as a PDF instead.'),'image/png');
   else if(k==='pdf')save(f+'.pdf',asPdf(X,title),say);
   else save(f+'.csv',new Blob([asCsv(X)],{type:'text/csv'}),say)})}});
-/* additions and fixes wait in this browser until they are sent */
+/* a half-filled form is kept in this browser until it is sent */
 const REL=['Son','Daughter','Wife'],FIX=['Name','City','Father','Children or siblings','Something else'];
-const fx={mode:'add',p:null,rel:'Son',what:'Name',name:'',born:'',city:'',right:'',by:'',list:[]};
-try{const o=JSON.parse(localStorage.getItem('godani-fixes')||'{}');for(const k in fx)if(k!=='p'&&typeof o[k]===typeof fx[k])fx[k]=o[k];if(!Array.isArray(fx.list))fx.list=[]}catch(_){}
-const keep=()=>{document.body.classList.toggle('unsent',!!fx.list.length);try{localStorage.setItem('godani-fixes',JSON.stringify(fx))}catch(_){}};
+const fx={mode:'add',p:null,rel:'Son',what:'Name',name:'',born:'',city:'',right:'',by:''};
+try{const o=JSON.parse(localStorage.getItem('godani-fixes')||'{}');for(const k in fx)if(k!=='p'&&typeof o[k]===typeof fx[k])fx[k]=o[k]}catch(_){}
+const keep=()=>{try{localStorage.setItem('godani-fixes',JSON.stringify(fx))}catch(_){}};
 keep();
 const who=i=>`${P[i].n}, ${sub(P[i])} (no. ${i+1})`;
 const now=(i,w)=>w==='Name'?P[i].n:w==='City'?plc(P[i].pl)||'no city yet':w==='Father'?(P[i].p>=0?P[P[i].p].n:'none'):w==='Children or siblings'?'children '+(P[i].k.map(k=>P[k].n).join(', ')||'none'):'';
-L.push({id:'update',t:'Add or update a member',h:()=>`<h2>Add or update a member</h2><p>Make a list here and send it on WhatsApp. Someone in the family then puts it in the book by hand.</p>
+L.push({id:'update',t:'Add or update a member',h:()=>`<h2>Add or update a member</h2><p>Fill this in and send it on WhatsApp. Someone in the family then puts it in the book by hand.</p>
 <div class="duo ask"><div><fieldset><legend>What would you like to do?</legend>${[['add','Add a new member'],['fix','Update a member']].map(m=>`<label><input type="radio" name="fm" id="f-${m[0]}" value="${m[0]}" ${fx.mode===m[0]?'checked':''}><span>${m[1]}</span></label>`).join('')}</fieldset>
 <div id="fwho"></div><form id="fform" autocomplete="off"></form></div>
-<div><div id="yl"><h3>Your list</h3><div id="flist"></div></div>${POT}</div></div>`,
- on:e=>{const F=$('#fform',e),T=$('#flist',e),tr=beside('.pot canvas',e,null,1);
- const text=()=>'Godani Vanshavali: additions and updates\n'+(fx.by.trim()?'From: '+fx.by.trim()+'\n':'')+fx.list.map((t,i)=>`${i+1}. ${t}`).join('\n');
- const refocus=k=>($$('[data-rf]',T)[Math.min(k,fx.list.length-1)]||$('#f-'+fx.mode,e)).focus({preventScroll:true});
- const list=()=>{keep();$('#yl',e).hidden=!fx.list.length;if(!fx.list.length){T.innerHTML='';return}
-  T.innerHTML=`<ol class="todo">${fx.list.map((t,i)=>`<li class="sel"><span>${esc(t)}</span><button data-rf="${i}">Remove</button></li>`).join('')}</ol><label for="fby">Your name, so they know who sent it</label><input id="fby" value="${esc(fx.by)}"><div class="bar"><a class="go" id="fwa" target="_blank" rel="noopener">Send on WhatsApp</a><button class="go alt" id="fcopy">Copy message</button><button class="go alt" id="fclear">Clear list</button></div><p id="fnote">Send it to the family group or to whoever updates the book.</p>`;$('#fwa',T).addEventListener('click',()=>{const n=$('#fnote',T);n.innerHTML='<b>Did you send it?</b><span class="bar"><button class="go" data-sent>Yes, clear my list</button><button class="go alt" data-unsent>Not yet</button></span>';$('[data-sent]',n).onclick=()=>{fx.list=[];list();refocus(0);toast('Thank you.')};$('[data-unsent]',n).onclick=()=>n.textContent='Send it to the family group or to whoever updates the book.'});
-  const u=()=>$('#fwa',T).href='https://wa.me/?text='+encodeURIComponent(text());u();
-  $('#fby',T).oninput=v=>{fx.by=v.target.value;keep();u()};$('#fcopy',T).onclick=()=>copy(text(),toast);
-  $('#fclear',T).onclick=v=>{const b=v.currentTarget;if(b.dataset.sure){fx.list=[];list();refocus(0);toast('List cleared.')}else{b.dataset.sure=1;b.textContent='Tap again to clear';setTimeout(()=>{delete b.dataset.sure;b.textContent='Clear list'},4000)}};$$('[data-rf]',T).forEach(b=>b.onclick=()=>{fx.list.splice(+b.dataset.rf,1);list();refocus(+b.dataset.rf)})};
+<div>${POT}</div></div>`,
+ on:e=>{const F=$('#fform',e),tr=beside('.pot canvas',e,null,1);
  const sel=(id,l,a,v)=>`<label for="${id}">${l}</label><select id="${id}">${a.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select>`;
  const inp=(k,l,x='')=>`<label for="f${k}">${l}</label><input id="f${k}" data-k="${k}" value="${esc(fx[k])}" ${x}>`;
  const form=()=>{keep();tr?.light(fx.p??-1,1);if(fx.p==null){F.innerHTML='';return}
   F.innerHTML=(fx.mode==='add'?sel('frel',`New member is ${P[fx.p].n}’s`,REL,fx.rel)+inp('name','Name of the new member')+inp('born','Birth year, if you know it','inputmode="numeric" maxlength="4"')+inp('city','City they live in')
-   :sel('fwhat','What needs updating?',FIX,fx.what)+(now(fx.p,fx.what)?`<p>The book now says: <b>${esc(now(fx.p,fx.what))}</b></p>`:'')+inp('right','What should it be?'))+`<div class="bar"><button class="go">Add to my list</button></div><p class="msg" role="status"></p>`;
+   :sel('fwhat','What needs updating?',FIX,fx.what)+(now(fx.p,fx.what)?`<p>The book now says: <b>${esc(now(fx.p,fx.what))}</b></p>`:'')+inp('right','What should it be?'))+inp('by','Your name, so they know who sent it')+`<div class="bar"><button class="go">Send on WhatsApp</button></div><p class="msg" role="status"></p><button type="button" class="go alt again" hidden>${fx.mode==='add'?'Add another':'Update something else'}</button>`;
+  $('.again',F).onclick=()=>{form();$('#fwho label',e).textContent=ttl();$(fx.mode==='add'?'#fname':'#fright',F).focus()};
   $$('[data-k]',F).forEach(x=>x.oninput=()=>{fx[x.dataset.k]=x.value;keep();$('.msg',F).textContent='';$('#fwho label',e).textContent=ttl()});
   const a=$('#frel',F),b=$('#fwhat',F);if(a)a.onchange=()=>{fx.rel=a.value;keep()};if(b)b.onchange=()=>{fx.what=b.value;form()}};
  const ttl=()=>fx.mode==='add'?'Father or husband of '+(fx.name.trim()||'the new member'):'Who would you like to update?';
  const pick=()=>picker($('#fwho',e),'fperson',esc(ttl()),i=>{fx.p=i;form()},fx.p??undefined);
- F.onsubmit=v=>{v.preventDefault();const add=fx.mode==='add',k=add?'name':'right',x=fx[k].trim(),m=t=>$('.msg',F).textContent=t;
+ F.onsubmit=v=>{v.preventDefault();const add=fx.mode==='add',k=add?'name':'right',val=k=>$('#f'+k,F).value.trim(),x=val(k),m=t=>$('.msg',F).textContent=t;
   if(!x){m(add?'Enter the name of the new member.':'Enter what it should be.');$('#f'+k,F).focus();return}
-  if(add&&fx.born.trim()&&!/^\d{4}$/.test(fx.born.trim())){m('Enter the birth year as four digits, such as 2022.');$('#fborn',F).focus();return}
-  fx.list.push(add?`ADD ${x}, ${fx.rel.toLowerCase()} of ${who(fx.p)}${fx.born.trim()?'. Born '+fx.born.trim():''}${fx.city.trim()?'. Lives in '+fx.city.trim():''}`:`UPDATE ${fx.what.toLowerCase()} of ${who(fx.p)}. ${now(fx.p,fx.what)?'Now: '+now(fx.p,fx.what)+'. ':''}Should be: ${x}`);
-  fx.name=fx.born=fx.right=fx.city='';form();$('#fwho label',e).textContent=ttl();list();toast('Not sent yet. Tap Send on WhatsApp.');const w=$('#fwa',T);w.focus({preventScroll:true});w.scrollIntoView({block:'end',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
- $$('[name=fm]',e).forEach(b=>b.onchange=()=>{fx.mode=b.value;pick();form()});pick();form();list()}});
+  if(add&&val('born')&&!/^\d{4}$/.test(val('born'))){m('Enter the birth year as four digits, such as 2022.');$('#fborn',F).focus();return}
+  const by=val('by'),t=`Godani Vanshavali: ${add?'new member':'update'}\n${by?`From: ${by}\n`:''}`+(add?`ADD ${x}, ${fx.rel.toLowerCase()} of ${who(fx.p)}${val('born')?'. Born '+val('born'):''}${val('city')?'. Lives in '+val('city'):''}`:`UPDATE ${fx.what.toLowerCase()} of ${who(fx.p)}. ${now(fx.p,fx.what)?'Now: '+now(fx.p,fx.what)+'. ':''}Should be: ${x}`);
+  Object.assign(document.createElement('a'),{href:'https://wa.me/?text='+encodeURIComponent(t),target:'_blank',rel:'noopener'}).click();
+  /* what was typed stays on the screen, in case WhatsApp did not open, but it is not kept for the next visit */
+  fx.name=fx.born=fx.right=fx.city='';keep();m('In WhatsApp, choose the family group and send it.');$('.again',F).hidden=false;$('.again',F).scrollIntoView({block:'end'})};
+ $$('[name=fm]',e).forEach(b=>b.onchange=()=>{fx.mode=b.value;pick();form()});pick();form()}});
 
 L.push({id:'share',t:'Share with family',h:()=>`<h2>Share with family</h2><div class="duo"><div>
 <fieldset><legend>What to share</legend>${[['book','Whole book'],['one','One person']].map(m=>`<label><input type="radio" name="sh" id="s-${m[0]}" value="${m[0]}" ${st.sh===m[0]?'checked':''}><span>${m[1]}</span></label>`).join('')}</fieldset><div id="sopt" style="max-width:480px"></div>
@@ -919,7 +915,7 @@ const book=$('#book'),dlg=$('#dlg');let cur=-1,el=null,popping=false;
 const name=id=>({update:'Add or update'})[id]||L.find(p=>p.id===id).t,TOP=['tree','related','line','extract','update'],TAB=[['cover','Home','home'],['tree','Tree','tree'],['related','Related','related'],['extract','Extract','extract']];
 $('#top').innerHTML=`<button id="prev" aria-label="Back">${ic('back')}</button><button id="home" data-go="cover">Godani Vanshavali</button>${TOP.map(x=>`<button class="pg" data-go="${x}">${name(x)}</button>`).join('')}<button class="pg" data-more>More</button><button id="find">${ic('find')}Find</button>`;
 $('#tabs').innerHTML=TAB.map(x=>`<button data-go="${x[0]}">${ic(x[2])}${x[1]}</button>`).join('')+`<button data-more>${ic('more')}More</button>`;
-$$('[data-more]').forEach(b=>{b.setAttribute('aria-haspopup','listbox');b.onclick=e=>{e.stopPropagation();const shown=$$('[data-go]',b.parentNode).map(x=>x.dataset.go),a=L.filter(p=>!shown.includes(p.id));choose(b,'More pages',a.map(p=>p.t+(p.id==='update'&&fx.list.length?', not sent yet':'')),a.findIndex(p=>p===L[cur]),i=>go(a[i].id))}});
+$$('[data-more]').forEach(b=>{b.setAttribute('aria-haspopup','listbox');b.onclick=e=>{e.stopPropagation();const shown=$$('[data-go]',b.parentNode).map(x=>x.dataset.go),a=L.filter(p=>!shown.includes(p.id));choose(b,'More pages',a.map(p=>p.t),a.findIndex(p=>p===L[cur]),i=>go(a[i].id))}});
 /* each page is a step in the browser's history, so the phone's own Back works too */
 function back(){if(history.state?.d>0)history.back();else go('cover')}
 function go(id,after){
