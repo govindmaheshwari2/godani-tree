@@ -72,6 +72,7 @@ label{display:block;font-weight:600;margin:14px 0 4px}
 .cloud canvas{width:min(100vw,560px);aspect-ratio:1;cursor:grab;display:block;margin:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}.cloud canvas.drag{cursor:grabbing}
 .cap{min-height:58px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 14px;text-align:center;padding:0 18px;color:#ffe3d6;font-size:16px}.cap b{color:var(--mari);font-size:19px}
 .cap .go{min-height:44px;padding-block:7px}
+@media(prefers-reduced-motion:no-preference){.cap:has(.go){animation:in .26s cubic-bezier(.2,.7,.2,1) backwards}}
 @media(max-width:859px){.hero h1{font-size:clamp(48px,14.4vw,84px)}.hero p{font-size:17px;margin-top:6px}.hero label{margin-top:10px}.cloud canvas{width:min(100vw,max(280px,47dvh))}
  .cap:has(.go){position:sticky;bottom:10px;z-index:2;background:var(--deep);border-radius:16px;margin:0 14px;padding:9px 14px;flex-wrap:nowrap;justify-content:space-between;text-align:start;line-height:1.3;box-shadow:0 8px 24px #3d0314a0}.cap:has(.go) b{display:block}.cap .go{flex:none;padding-inline:16px}}
 @media(min-width:860px){
@@ -395,7 +396,7 @@ function chart(box,root,stop,side,who){
   v.addEventListener('click',e=>{if(moved){moved=false;e.stopPropagation();e.preventDefault();return}
     const b=e.target.closest('[data-t]');if(!b)return;e.stopPropagation();const i=+b.dataset.t,n=T.at[i],x=n.x*z-v.scrollLeft,y=n.y*z-v.scrollTop;const was=T.at;shut.has(i)?shut.delete(i):shut.add(i);draw();slide(was,i);v.scrollLeft=T.at[i].x*z-x;if(side){const m=T.at[i];v.scrollTop=m.y*z-y;const r=m.k.length&&(Math.max(...m.k.map(c=>T.at[c].x+T.at[c].w/2))+PX+30)*z-v.scrollLeft-v.clientWidth;if(r>0)v.scrollLeft+=Math.min(r,(m.x-m.w/2+PX)*z-v.scrollLeft-8)}$(`[data-t="${i}"]`,s)?.focus({preventScroll:true})},true);
   return{in:()=>glide(1.25),out:()=>glide(.8),fit:()=>{cancelAnimationFrame(za);const f=Math.min(1,(v.clientWidth-4)/(T.W+PX+30),(v.clientHeight-4)/(T.H+PT));low=Math.min(.12,f);zoom(f);see(root,1)},
-    fold:c=>{shut.clear();if(c)P[root].k.forEach(k=>under(k).forEach(i=>P[i].k.length&&shut.add(i)));if(side)z=1;draw();see(root,1)},
+    fold:c=>{shut.clear();if(c)P[root].k.forEach(k=>under(k).forEach(i=>P[i].k.length&&shut.add(i)));draw();hl>=0&&T.at[hl]?see(hl):see(root,1);v.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'})},
     show:i=>{hl=i;draw();see(i);$(`[data-p="${i}"]`,s)?.focus({preventScroll:true})},again:()=>{draw();hl>=0?see(hl):see(root,1)}}}
 /* top to bottom on wide screens, left to right on phones */
 function family(e,root,stop,who){
@@ -548,17 +549,17 @@ const SHAPE=(()=>{const N=P.length,lf=[],az=[],flat=[],stand=[];for(let i=N;i--;
   P.forEach((q,i)=>{const p=Math.max(0,q.p),t=Math.max(0,(q.g-1.5)/(MAXG-1));let d=dir[i].map((v,j)=>v+dir[p][j]);const n=Math.hypot(...d)||1;d=d.map(v=>v/n);flat.push(q.g<5?flat[i].map((v,j)=>(v+flat[p][j])/2):ring((an[i]+an[p])/2,t));
     const m=tree(d,t),o=stand[i].map((v,j)=>(v+stand[p][j])/2);stand.push(m.map((v,j)=>o[j]+(v-o[j])*.5))});
   return{flat,stand,az}})();
-let opened=false;
+let opened=false,kept=-1; /* the person last lit on Home, while the page is open */
 const FS_='Mukta,system-ui,sans-serif';
 function cloud(cv,calm,again){
-  const ctx=cv.getContext('2d'),TOP2=Math.PI/2,REST=.26,FAR=3.5,N=P.length,sx=new Float32Array(N),sy=new Float32Array(N),sz=new Float32Array(N),sp=new Float32Array(N),mx=new Float32Array(N),my=new Float32Array(N);let up3=calm||again?1:0,grow=1,dive=null,lastPaint=0,turnTill=0;
+  const ctx=cv.getContext('2d'),TOP2=Math.PI/2,REST=.26,FAR=3.5,N=P.length,sx=new Float32Array(N),sy=new Float32Array(N),sz=new Float32Array(N),sp=new Float32Array(N),mx=new Float32Array(N),my=new Float32Array(N);let tag=null,up3=calm||again?1:0,grow=1,dive=null,lastPaint=0,turnTill=0;
   const LIMB=P.map(q=>Math.min(5,Math.round(Math.log2(q.c)/1.6))),idx=P.map((_,i)=>i),clamp=(v,a,b)=>v<a?a:v>b?b:v,ease=t=>t<.5?4*t*t*t:1-(2-2*t)**3/2;
-  let S=0,R=0,lit=-1,front=calm||again?MAXG+1:0,rot=calm||again?.5:-1.1,el=calm||again?REST:TOP2,vel=0,aim=null,drift=!calm,seen=true,f=0,t0=0,last=0,intro=!calm&&!again;
+  let rise=null,S=0,R=0,lit=-1,front=calm||again?MAXG+1:0,rot=calm||again?.5:-1.1,el=calm||again?REST:TOP2,vel=0,aim=null,drift=!calm,seen=true,f=0,t0=0,last=0,intro=!calm&&!again;
   const place=()=>{const ce=Math.cos(el),se=Math.sin(el),cr=Math.cos(rot),sr=Math.sin(rot),cx=S/2,cy=S/2+R*.07*up3,k=up3;
     for(let i=0;i<2*N;i++){const a=SHAPE.flat[i],b=SHAPE.stand[i],X=a[0]+(b[0]-a[0])*k,h=a[1]+(b[1]-a[1])*k,Z=a[2]+(b[2]-a[2])*k,x=X*cr-Z*sr,z=X*sr+Z*cr,d=h*se+z*ce,p=FAR/(FAR-d),px=cx+x*p*R,py=cy-(h*ce-z*se)*p*R;
       if(i<N){sx[i]=px;sy[i]=py;sz[i]=d;sp[i]=p}else{const j=i-N,q=Math.max(0,P[j].p);mx[j]=2*px-(sx[j]+sx[q])/2;my[j]=2*py-(sy[j]+sy[q])/2}}};
   const thread=i=>{const q=P[i].p;ctx.moveTo(sx[q],sy[q]);ctx.quadraticCurveTo(mx[i],my[i],sx[i],sy[i])};
-  const paint=()=>{if(!S)return;place();const D=Math.min(2,devicePixelRatio||1),line=lit<0?null:up(lit),fam=line&&new Set([...line,...under(lit)]);
+  const paint=()=>{if(!S)return;tag=null;place();const D=Math.min(2,devicePixelRatio||1),line=lit<0?null:up(lit),fam=line&&new Set([...line,...under(lit)]);
     ctx.setTransform(D,0,0,D,0,0);ctx.clearRect(0,0,S,S);ctx.lineCap='round';
     if(dive&&lit>=0){const k=ease(dive.k),z=1+1.7*k;ctx.translate(S/2,S/2);ctx.scale(z,z);ctx.translate(-S/2-(sx[lit]-S/2)*k,-S/2-(sy[lit]-S/2)*k)}
     /* the ground under the root */
@@ -575,29 +576,35 @@ function cloud(cv,calm,again){
       for(const[w,c]of[[R*.034,'rgba(255,184,28,.22)'],[Math.max(2.6,R*.012),'#ffb81c']]){ctx.lineWidth=w;ctx.strokeStyle=c;ctx.beginPath();full.forEach(thread);ctx.stroke();if(part){ctx.globalAlpha=n%1;ctx.beginPath();thread(part);ctx.stroke();ctx.globalAlpha=1}}
       ctx.fillStyle='#fff';[pts[0],...full].forEach(i=>{ctx.beginPath();ctx.arc(sx[i],sy[i],Math.max(2.8,R*.011)*sp[i],0,7);ctx.fill()});
       const e=clamp((grow-.85)/.15,0,1);if(e){ctx.fillStyle='#ffb81c';ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(sx[lit],sy[lit],Math.max(7,R*.028)*e,0,7);ctx.fill();ctx.stroke()
-        if(!dive){const z=clamp(R*.075,15,24),r=Math.max(7,R*.028),t=P[lit].n;ctx.globalAlpha=e;ctx.font=`600 ${z}px ${FS_}`;ctx.textAlign='center';ctx.textBaseline='middle';const w=ctx.measureText(t).width+z*1.1,h=z*1.75,x=clamp(sx[lit],w/2+2,S-w/2-2),up2=sy[lit]-r-h-8>0,y=up2?sy[lit]-r-8-h/2:sy[lit]+r+8+h/2;
+        if(!dive){const z=clamp(R*.075,15,24),r=Math.max(7,R*.028),t=P[lit].n;ctx.globalAlpha=e;ctx.font=`600 ${z}px ${FS_}`;ctx.textAlign='center';ctx.textBaseline='middle';const w=ctx.measureText(t).width+z*1.1,h=z*1.75,x=clamp(sx[lit],w/2+2,S-w/2-2),up2=sy[lit]-r-h-8>0,y=up2?sy[lit]-r-8-h/2:sy[lit]+r+8+h/2;tag=[x-w/2,y-h/2,w,h];
           ctx.beginPath();ctx.moveTo(x-w/2+h/2,y-h/2);ctx.arcTo(x+w/2,y-h/2,x+w/2,y+h/2,h/2);ctx.arcTo(x+w/2,y+h/2,x-w/2,y+h/2,h/2);ctx.arcTo(x-w/2,y+h/2,x-w/2,y-h/2,h/2);ctx.arcTo(x-w/2,y-h/2,x+w/2,y-h/2,h/2);ctx.fillStyle='#ffb81c';ctx.fill();ctx.fillStyle='#2b0a18';ctx.fillText(t,x,y+z*.08);ctx.globalAlpha=1}}}};
+  /* diving in: the tree fades, the person's dot stays and grows to the size of the one that flies on */
+  const paint2=()=>{paint();if(!dive||lit<0||!S)return;const D=Math.min(2,devicePixelRatio||1),k=ease(dive.k),z=1+1.7*k,r=Math.max(7,R*.028);
+    ctx.setTransform(D,0,0,D,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='destination-in';ctx.fillStyle=`rgba(0,0,0,${clamp((1-dive.k)*2.2,0,1)})`;ctx.fillRect(0,0,S,S);ctx.globalCompositeOperation='source-over';
+    ctx.fillStyle='#ffb81c';ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(S/2+(sx[lit]-S/2)*(1-k)*z,S/2+(sy[lit]-S/2)*(1-k)*z,r+(26-r)*k,0,7);ctx.fill();ctx.stroke()};
   /* runs only while something is moving and the tree is on screen */
   const step=t=>{f=0;if(!cv.isConnected||!seen)return;const dt=Math.min(50,t-(last||t));last=t;t0||=t;
-    let idle=false;if(grow<1)grow=Math.min(1,grow+dt/650);
-    if(dive){dive.k=Math.min(1,dive.k+dt/420);cv.style.opacity=clamp((1-dive.k)*2.2,0,1);if(dive.k===1){const d=dive.done;dive=null;d();return}}
+    let idle=false;if(rise){rise.k=Math.min(1,rise.k+dt/380);const k=1-(1-rise.k)**3;el=rise.el+(REST-rise.el)*k;up3=rise.up3+(1-rise.up3)*k;front=rise.front+(MAXG+1-rise.front)*k;if(rise.k===1)rise=null}if(grow<1)grow=Math.min(1,grow+dt/650);
+    if(dive){dive.k=Math.min(1,dive.k+dt/420);if(dive.k===1){paint2();const d=dive.done;dive=null;d();return}}
     if(intro){const a=t-t0;front=Math.min(MAXG+1,a/70);const x=clamp((a-1350)/1700,0,1),k=x*ease(x)+(1-x)*0+x*(1-x)*(1-(1-x)**3);el=TOP2+(REST-TOP2)*k;up3=k;rot+=dt*.00022+dt*.0009*Math.sin(Math.PI*x);if(x===1){intro=false;turnTill=t+4000}}
     else if(aim!=null){const d=aim-rot;rot+=d*(1-Math.exp(-dt/170));if(Math.abs(d)<.002){rot=aim;aim=null}}
     else if(vel){rot+=vel*dt;vel*=Math.exp(-dt/420);if(Math.abs(vel)<.00002)vel=0}
-    else if(drift){rot+=dt*.00012;turnTill||=t+4000;if(t>turnTill){drift=false;vel=.00012}idle=grow===1&&!dive}
-    if(!idle||t-lastPaint>30){lastPaint=t;paint()}run()};
-  const run=()=>{if(!f&&seen&&(intro||dive||grow<1||aim!=null||vel||drift))f=requestAnimationFrame(step);else if(!f)last=0};
-  const now2=()=>{if(!f)paint();run()},settle=()=>{if(intro){intro=false;front=MAXG+1;el=REST;up3=1}};
+    else if(drift){rot+=dt*.00012;turnTill||=t+4000;if(t>turnTill){drift=false;vel=.00012}idle=grow===1&&!dive&&!rise}
+    if(!idle||t-lastPaint>30){lastPaint=t;paint2()}run()};
+  const run=()=>{if(!f&&seen&&(intro||rise||dive||grow<1||aim!=null||vel||drift))f=requestAnimationFrame(step);else if(!f)last=0};
+  const now2=()=>{if(!f)paint();run()},settle=()=>{if(intro){intro=false;rise={k:0,el,up3,front}}};
   const size=()=>{const w=cv.clientWidth;if(!w||w===S)return;S=w;R=S*.43;const D=Math.min(2,devicePixelRatio||1);cv.width=cv.height=S*D;paint()};
-  new ResizeObserver(size).observe(cv);new IntersectionObserver(a=>{seen=a[a.length-1].isIntersecting;last=0;run()}).observe(cv);size();run();
+  new ResizeObserver(size).observe(cv);new IntersectionObserver(a=>{seen=a[a.length-1].isIntersecting;last=0;if(!seen&&dive){const d=dive.done;dive=null;d();return}run()}).observe(cv);size();run();
   let d=null,moved=false;
   cv.addEventListener('pointerdown',e=>{if(e.button)return;d=[e.clientX,e.clientY,rot,el,e.timeStamp];moved=false;vel=0});
-  cv.addEventListener('pointermove',e=>{if(!d)return;const x=e.clientX-d[0],y=e.clientY-d[1];if(!moved){if(Math.hypot(x,y)<6)return;moved=true;settle();aim=null;drift=false;d=[e.clientX,e.clientY,rot,el,e.timeStamp];cv.setPointerCapture(e.pointerId);cv.classList.add('drag');return}
-    const r=d[2]-x/R*.95,tm=Math.max(8,e.timeStamp-d[4]);vel=calm?0:clamp((r-rot)/tm,-.006,.006);rot=r;if(e.pointerType==='mouse')el=clamp(d[3]+y/R*.9,-.1,1.3);d[4]=e.timeStamp;if(!f)paint()});
+  cv.addEventListener('pointermove',e=>{if(!d)return;const x=e.clientX-d[0],y=e.clientY-d[1];if(!moved){if(Math.hypot(x,y)<6)return;moved=true;settle();run();aim=null;drift=false;d=[e.clientX,e.clientY,rot,rise?REST:el,e.timeStamp];cv.setPointerCapture(e.pointerId);cv.classList.add('drag');return}
+    const r=d[2]-x/R*.95,tm=Math.max(8,e.timeStamp-d[4]);vel=calm?0:clamp((r-rot)/tm,-.006,.006);rot=r;if(e.pointerType==='mouse'&&!rise)el=clamp(d[3]+y/R*.9,-.1,1.3);d[4]=e.timeStamp;if(!f)paint()});
   const end=e=>{if(!d)return;if(e.timeStamp-d[4]>90)vel=0;d=null;cv.classList.remove('drag');run()};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
   return{moved:()=>moved,busy:()=>!!d||intro,
-    light:(i,turn)=>{if(i===lit&&!turn)return;if(i!==lit&&turn&&!calm)grow=0;else if(i!==lit)grow=1;lit=i;if(i>=0&&turn){settle();drift=false;vel=0;let a=Math.PI/2-.45-SHAPE.az[i]-rot;a-=Math.round(a/(2*Math.PI))*2*Math.PI;if(calm)rot+=a;else aim=rot+a}now2()},
+    light:(i,turn,anew)=>{if(i===lit&&!turn)return;if((anew||i!==lit)&&turn&&!calm)grow=0;else if(i!==lit)grow=1;lit=i;if(i>=0&&turn){settle();drift=false;vel=0;let a=Math.PI/2-.45-SHAPE.az[i]-rot;a-=Math.round(a/(2*Math.PI))*2*Math.PI;if(calm)rot+=a;else aim=rot+a}now2()},
     dive:(i,done)=>{if(calm||!seen||dive){if(!dive)done();return}settle();drift=false;lit=i;grow=1;cv.classList.add('dive');dive={k:0,done:()=>cv.isConnected&&done()};run()},
+    /* the gold name, with room for a finger */
+    onTag:e=>{const q=cv.getBoundingClientRect(),x=e.clientX-q.left,y=e.clientY-q.top;return !!tag&&x>tag[0]-8&&x<tag[0]+tag[2]+8&&y>tag[1]-8&&y<tag[1]+tag[3]+6},
     near:e=>{const q=cv.getBoundingClientRect(),x=e.clientX-q.left,y=e.clientY-q.top;let b=-1,m=22**2;for(let i=0;i<N;i++){const v=(sx[i]-x)**2+(sy[i]-y)**2-sz[i]*14;if(v<m&&(sx[i]-x)**2+(sy[i]-y)**2<484){m=v;b=i}}return b}}}
 /* small drawings made of the same dots and threads */
 const knots=(d,c,m='')=>`<svg viewBox="0 0 60 60" aria-hidden="true"><path d="${d}"/>${m&&`<path class="m" d="${m}"/>`}${c.map(([x,y,k=''])=>`<circle class="${k}" cx="${x}" cy="${y}" r="4.4"/>`).join('')}</svg>`;
@@ -613,19 +620,19 @@ L.push({id:'cover',t:'Home',h:()=>`<div class="hero"><div><h1 lang="hi">गो�
 <div class="cloud"><canvas role="img" aria-label="Every name in the family as a dot, on a tree of ${MAXG} generations growing from Govindji"></canvas><div class="cap" aria-live="polite"></div></div></div>
 <div class="do"><div>${DO.map(x=>`<button data-go="${x[0]}">${x[3]}<b>${x[1]}</b><span>${x[2]}</span></button>`).join('')}</div><div class="less">${['facts','roots','cities','index','share'].map(x=>`<button data-go="${x}">${PAGE[x]}</button>`).join('')}</div></div>${fx.list.length?`<button class="due" data-go="update"><b>You have a change to send</b><span>Open</span></button>`:''}<div class="end"></div>`,
  on:e=>{const cv=$('canvas',e),cap=$('.cap',e),c=cloud(cv,matchMedia('(prefers-reduced-motion:reduce)').matches,opened);opened=true;let held=-1;
-  const tell=(i,turn)=>{c.light(i,turn);cap.innerHTML=i<0?'Each dot is a person. Drag to turn the tree, tap a dot to see who it is.':`<span><b>${esc(P[i].n)}</b> ${esc(sub(P[i]))}</span>${i===held?`<button class="go" data-in="${i}">Open tree</button>`:''}`};tell(-1);
+  const tell=(i,turn,anew)=>{c.light(i,turn,anew);cap.innerHTML=i<0?'Each dot is a person. Drag to turn the tree, tap a dot to see who it is.':`<span><b>${esc(P[i].n)}</b> ${esc(sub(P[i]))}</span>${i===held?`<button class="go" data-in="${i}">Open tree</button>`:''}`};tell(-1);
   const open=i=>{if(e.dataset.off)return;e.dataset.off=1;tell(i);c.dive(i,()=>openTree(i))};
   /* a typed name lights up in the tree and stays there, until Open tree is pressed */
-  const found=i=>{iam(i);held=i;tell(i,1);$('[data-in]',cap).focus({preventScroll:true});const a=cv.getBoundingClientRect(),b=book.getBoundingClientRect();if(a.top<b.top||a.bottom>b.bottom-70)e.scrollBy({top:a.top<b.top?a.top-b.top-10:Math.min(a.top-b.top-10,a.bottom-b.bottom+90),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+  const found=i=>{iam(i);kept=held=i;tell(i,1,1);$('[data-in]',cap).focus({preventScroll:true});const a=cv.getBoundingClientRect(),b=book.getBoundingClientRect();if(a.top<b.top||a.bottom>b.bottom-70)e.scrollBy({top:a.top<b.top?a.top-b.top-10:Math.min(a.top-b.top-10,a.bottom-b.bottom+90),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
   picker($('#fp',e),'fname','Type your name',found,undefined,true);cap.onclick=v=>{const b=v.target.closest('[data-in]');if(b){v.stopPropagation();open(+b.dataset.in)}};
-  cv.onclick=v=>{if(c.moved())return;held=c.near(v);$('#fname',e).value='';$('.res',e).innerHTML='';tell(held,1)};cv.onpointermove=v=>{if(v.pointerType==='mouse'&&held<0&&!c.busy()){const i=c.near(v);if(i!==cv.was)tell(cv.was=i)}};cv.onpointerleave=()=>{if(held<0){cv.was=-1;tell(-1)}};
+  cv.onclick=v=>{if(c.moved())return;if(held>=0&&c.onTag(v))return open(held);const i=c.near(v);if(i===held||i<0&&held>=0)return;kept=held=i;$('#fname',e).value='';$('.res',e).innerHTML='';tell(held,1)};cv.onpointermove=v=>{if(v.pointerType==='mouse'&&held<0&&!c.busy()){const i=c.near(v);if(i!==cv.was)tell(cv.was=i)}};cv.onpointerleave=()=>{if(held<0){cv.was=-1;tell(-1)}};
   const res=$('.res',e),peek=v=>{const b=v.target.closest('[data-k]');if(b){held=-1;tell(+b.dataset.k,1)}};res.addEventListener('pointerover',peek);res.addEventListener('focusin',peek);
-  $('#fname',e).addEventListener('input',()=>{res.style.maxHeight=Math.max(170,book.getBoundingClientRect().bottom-res.getBoundingClientRect().top-14)+'px';const b=$('[data-k]',res);held=-1;tell(b?+b.dataset.k:-1,1)})}});
+  $('#fname',e).addEventListener('input',()=>{res.style.maxHeight=Math.max(170,book.getBoundingClientRect().bottom-res.getBoundingClientRect().top-14)+'px';const b=$('[data-k]',res);kept=held=-1;tell(b?+b.dataset.k:-1,1)});if(kept>=0){held=kept;c.light(kept);tell(kept,1)}}});
 /* the tree being looked at */
 let own=null,root=null;try{localStorage.removeItem('godani-own')}catch(_){}
 const topOf=i=>{let t=i;for(let n=0;n<3&&P[t].p>=0&&P[P[t].p].c<=60;n++)t=P[t].p;return t};
 /* kept only while the page is open, and only after the reader types a name */
-let me=null;const iam=i=>{if(st.a==null||st.a===me)st.a=i;if(st.line==null||st.line===me)st.line=i;if(st.one==null||st.one===me){st.one=i;st.from=startOf(i)}me=i};
+let me=null;const iam=i=>{if(own==null||own===me){own=i;root=topOf(i)}if(st.a==null||st.a===me)st.a=i;if(st.line==null||st.line===me)st.line=i;if(st.one==null||st.one===me){st.one=i;st.from=startOf(i)}me=i};
 /* someone with no children in the book: start three generations up, as on the tree page */
 const startOf=i=>P[i].k.length?i:topOf(i);
 function openTree(i,from){own=i;root=from??topOf(i);go('tree')}
