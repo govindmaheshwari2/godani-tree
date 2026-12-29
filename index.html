@@ -798,7 +798,7 @@ const keep=()=>{try{localStorage.setItem('godani-fixes',JSON.stringify(fx))}catc
 keep();
 const who=i=>`${P[i].n}, ${sub(P[i])} (no. ${i+1})`;
 const now=(i,w)=>w==='Name'?P[i].n:w==='City'?plc(P[i].pl)||'no city yet':w==='Father'?(P[i].p>=0?P[P[i].p].n:'not known yet'):w==='Children or siblings'?'children '+(P[i].k.map(k=>P[k].n).join(', ')||'none'):'';
-L.push({id:'update',t:'Add or update a member',h:()=>`<h2>Add or update a member</h2><p>Fill this in and tap Send. It goes to the person who looks after this book, who then adds it by hand.</p>
+L.push({id:'update',t:'Add or update a member',h:()=>`<h2>Add or update a member</h2><p>Fill this in and tap Send. It is checked before it goes into the book.</p>
 <div class="duo ask"><div><fieldset><legend>What would you like to do?</legend>${[['add','Add a new member'],['fix','Update a member']].map(m=>`<label><input type="radio" name="fm" id="f-${m[0]}" value="${m[0]}" ${fx.mode===m[0]?'checked':''}><span>${m[1]}</span></label>`).join('')}</fieldset>
 <div id="fwho"></div><form id="fform" autocomplete="off"></form></div>
 <div>${POT}</div></div>`,
@@ -817,6 +817,7 @@ L.push({id:'update',t:'Add or update a member',h:()=>`<h2>Add or update a member
   if(!x){m(add?'Enter the son’s name.':'Enter what it should be.');$('#f'+k,F).focus();return}
   if(add&&val('born')&&!/^\d{4}$/.test(val('born'))){m('Enter the birth year as four digits, such as 2022.');$('#fborn',F).focus();return}
   const by=val('by');
+  if(!/\p{L}[\p{L}\p{M}]/u.test(by)){m('Enter your name, so they know who sent it.');$('#fby',F).focus();return}
   const bar=$('.bar',F),b=$('button',bar);b.disabled=true;m('Sending…');
   try{await post([add?'New member':'Update',who(fx.p),add?'Son':fx.what,x,add?val('born'):'',add?val('city'):'',by])}catch(_){b.disabled=false;m('It could not be sent. Check your internet and try again.');return}
   if(!bar.isConnected)return;bar.hidden=true;fx.name=fx.born=fx.right=fx.city='';keep();m('Sent. Thank you!');$('.msg',F).classList.add('ok');const g=$('.again',F);g.hidden=false;g.scrollIntoView({block:'end'})};
